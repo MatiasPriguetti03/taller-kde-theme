@@ -31,9 +31,10 @@ Igual que el sistema de diseño del taller, podés alternar en un segundo entre 
 ```bash
 ./switch-accent.sh emerald
 ./switch-accent.sh plum
+./switch-accent.sh toggle   # alterna automáticamente (también disponible como botón 1-clic en el dock)
 ```
 
-El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema `TallerPlasma` hereda el esquema activo), a Kvantum (`TallerKvantum` / `TallerKvantumPlum`, que el instalador genera con `scripts/make-plum-kvantum.sh`), a Rofi y a Fastfetch. Las apps que ya estaban abiertas toman el nuevo Kvantum al reabrirlas. La decoración de ventanas no cambia: maximizar en esmeralda y cerrar en ciruela son la firma del panda en los dos carriles.
+El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema `TallerPlasma` hereda el esquema activo), a Kvantum (`TallerKvantum` / `TallerKvantumPlum`, que el instalador genera con `scripts/make-plum-kvantum.sh`), al ícono Panda de la barra superior, a Rofi y a Fastfetch. Las apps que ya estaban abiertas toman el nuevo Kvantum al reabrirlas. La decoración de ventanas no cambia: maximizar en esmeralda y cerrar en ciruela son la firma del panda en los dos carriles.
 
 ---
 
@@ -43,8 +44,10 @@ El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema
 |---|---|---|
 | **Esquemas de color KDE** | `colors/TallerFacetado.colors` y `TallerPlum.colors` | `~/.local/share/color-schemes/` |
 | **Decoración de ventanas (Aurorae)** | `aurorae/TallerDeco/` (`dist/TallerDeco.tar.gz`) | `~/.local/share/aurorae/themes/` |
-| **Plasma Desktop Theme** | `plasma/TallerPlasma/` (`dist/TallerPlasma.tar.gz`) | `~/.local/share/plasma/desktoptheme/` |
-| **Kvantum Glassmorphism** | `kvantum/TallerKvantum/` (`dist/TallerKvantum.tar.gz`) | `~/.config/Kvantum/` |
+| **Plasma Desktop Theme (biselado + rombos)** | `plasma/TallerPlasma/` (`dist/TallerPlasma.tar.gz`) | `~/.local/share/plasma/desktoptheme/` |
+| **Kvantum Glassmorphism** | `kvantum/TallerKvantum/` (`dist/TallerKvantum.tar.gz`) + `TallerKvantumPlum` | `~/.config/Kvantum/` |
+| **Íconos vectoriales Panda + Switcher 1-clic** | `icons/taller-*.svg` + `apps/taller-switch-accent.desktop` | `~/.local/share/icons/TallerFacetado/` y `applications/` |
+| **Presets Barra 3 Islas + Placa Dock** | `configs/panel-colorizer-{topbar,dock}.json` | Panel Colorizer + `configs/panel-layout-guide.md` |
 | **Rofi Launcher** | `rofi/config.rasi` | `~/.config/rofi/` |
 | **Konsole** | `konsole/TallerFacetado.{colorscheme,profile}` | `~/.local/share/konsole/` |
 | **Fastfetch (con emblema Panda)** | `fastfetch/config.jsonc` + `panda-emblem*.png` | `~/.config/fastfetch/` |
@@ -54,11 +57,11 @@ El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema
 
 ---
 
-## Layout recomendado (Barra superior + Dock flotante + Krohnkite)
+## Layout recomendado (Barra en 3 Islas + Placa Dock + Krohnkite)
 
-Seguí la guía corta en [`configs/panel-layout-guide.md`](configs/panel-layout-guide.md) para dejar:
-1. **Barra superior translúcida (28–30 px)** con Menú Global, reloj centrado y bandeja minimalista (aprovechando el *progressive blur* ya horneado en `*-topblur.png`).
-2. **Dock flotante inferior (46 px)** con `Icons-Only Task Manager` y *Dodge Windows*.
+Seguí la guía en [`configs/panel-layout-guide.md`](configs/panel-layout-guide.md) y los presets [`panel-colorizer-topbar.json`](configs/panel-colorizer-topbar.json) / [`panel-colorizer-dock.json`](configs/panel-colorizer-dock.json) para dejar:
+1. **Barra superior en 3 islas (30 px):** Panda geométrico + Menú Global · Escritorios + Reloj `ddd d MMM ◆ HH:mm` · Telemetría + Bandeja + botón `◈` de cambio de carril.
+2. **Dock flotante "Placa del Taller" (48 px):** usa el fondo biselado a 45° de `TallerPlasma` con indicadores rombo (`◆`/`◇`) en `tasks.svgz` y *Dodge Windows*.
 3. **Better Blur (`kwin-effects-forceblur`)** usando la lista de clases de [`configs/better-blur-classes.txt`](configs/better-blur-classes.txt).
 4. **Krohnkite** activado en *Scripts de KWin* con gaps de `10 px` para tiling dinámico.
 5. **Íconos monocromáticos**: [YAMIS (Yet Another Monochrome Icon Set)](https://store.kde.org/p/2105677).

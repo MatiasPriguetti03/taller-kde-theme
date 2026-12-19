@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Taller: Alternar Carril
+GenericName=Cambiar acento Esmeralda / Ciruela
+Comment=Alterna el escritorio KDE Plasma 6 entre el carril Esmeralda (#4f7b5c) y el carril Ciruela (#a33d7c)
+Exec=bash -c "$HOME/.local/bin/taller-switch-accent toggle"
+Icon=taller-accent-toggle
+Categories=Settings;DesktopSettings;
+Terminal=false
+StartupNotify=false

@@ -145,6 +145,21 @@ info "Tema Kvantum translúcido instalado: TallerKvantum + TallerKvantumPlum"
 cp "$BASE_DIR/wallpapers/"* "$WALLPAPER_DIR/"
 info "Wallpapers instalados en $WALLPAPER_DIR"
 
+# Iconos vectoriales del Taller (Panda Launcher + Carril Toggle) + lanzador 1-clic
+ICON_DIR="$HOME/.local/share/icons/TallerFacetado"
+HICOLOR_DIR="$HOME/.local/share/icons/hicolor/scalable/apps"
+BIN_DIR="$HOME/.local/bin"
+APP_DIR="$HOME/.local/share/applications"
+mkdir -p "$ICON_DIR" "$HICOLOR_DIR" "$BIN_DIR" "$APP_DIR"
+cp "$BASE_DIR/icons/"*.svg "$ICON_DIR/"
+cp "$BASE_DIR/icons/taller-accent-toggle.svg" "$HICOLOR_DIR/"
+ln -sf "$ICON_DIR/taller-panda-launcher.svg" "$ICON_DIR/taller-panda-active.svg"
+cp "$BASE_DIR/switch-accent.sh" "$BIN_DIR/taller-switch-accent"
+cp "$BASE_DIR/scripts/make-plum-kvantum.sh" "$BIN_DIR/make-plum-kvantum.sh"
+chmod +x "$BIN_DIR/taller-switch-accent" "$BIN_DIR/make-plum-kvantum.sh"
+cp "$BASE_DIR/apps/taller-switch-accent.desktop" "$APP_DIR/"
+info "Íconos geométricos Panda + botón 1-clic 'Taller: Alternar Carril' instalados"
+
 # 4. Instalar Rofi, Konsole, Fastfetch y Starship
 step "4. Instalando perfiles de Rofi, Konsole, Fastfetch y Starship"
 

@@ -57,9 +57,9 @@
        originy="0"
        spacingx="1"
        spacingy="1"
-       empcolor="#0099e5"
+       empcolor="#4f7b5c"
        empopacity="0.30196078"
-       color="#0099e5"
+       color="#4f7b5c"
        opacity="0.14901961"
        empspacing="5"
        enabled="true"
@@ -214,7 +214,7 @@
        id="linearGradient1"
        inkscape:collect="always">
       <stop
-         style="stop-color:#75a5ff;stop-opacity:0.85557973;"
+         style="stop-color:#68a078;stop-opacity:0.85557973;"
          offset="0"
          id="stop1" />
       <stop
@@ -1565,7 +1565,7 @@
        y="-506.00006"
        width="40"
        height="40"
-       style="color:#3daee9;opacity:0.00100002;fill:#000000" />
+       style="color:#4f7b5c;opacity:0.00100002;fill:#000000" />
     <g
        id="common-normal-topleft"
        transform="translate(-608.00043,96.97136)">

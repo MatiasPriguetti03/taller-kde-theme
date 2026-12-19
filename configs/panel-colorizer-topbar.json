@@ -1,0 +1,63 @@
+{
+  "name": "Taller Facetado — Top Bar (3 Islas)",
+  "description": "Barra superior arquitectónica en 3 islas flotantes: Izquierda (Panda + Menú Global), Centro (Fecha/Hora + Escritorios en rombo), Derecha (Telemetría + Bandeja).",
+  "globalSettings": {
+    "nativePanelBackground": {
+      "enabled": false,
+      "opacity": 0.0,
+      "shadow": false
+    },
+    "panel": {
+      "normal": {
+        "enabled": false,
+        "backgroundColor": { "enabled": false, "value": "#00000000" },
+        "radius": { "enabled": true, "topLeft": 0, "topRight": 0, "bottomRight": 0, "bottomLeft": 0 },
+        "margin": { "enabled": true, "side": { "top": 6, "bottom": 0, "left": 10, "right": 10 } }
+      }
+    },
+    "widgets": {
+      "normal": {
+        "enabled": true,
+        "backgroundColor": { "enabled": true, "value": "#121614cc", "sourceType": 1 },
+        "blurBehind": true,
+        "border": {
+          "enabled": true,
+          "width": 1,
+          "color": { "enabled": true, "value": "#39413d" }
+        },
+        "radius": {
+          "enabled": true,
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomRight": 0,
+          "bottomLeft": 0
+        },
+        "padding": {
+          "enabled": true,
+          "side": { "top": 2, "bottom": 2, "left": 10, "right": 10 }
+        },
+        "spacing": 6
+      },
+      "hovered": {
+        "enabled": true,
+        "backgroundColor": { "enabled": true, "value": "#1c221fe0" },
+        "border": {
+          "enabled": true,
+          "width": 1,
+          "color": { "enabled": true, "sourceType": 2, "systemColor": "highlightColor" }
+        }
+      }
+    }
+  },
+  "recommendedWidgets": [
+    "org.kde.plasma.kickoff (icono: ~/.local/share/icons/TallerFacetado/taller-panda-active.svg)",
+    "org.kde.plasma.appmenu (Menú global)",
+    "org.kde.plasma.panelspacer (expandido)",
+    "org.kde.plasma.pager (escritorios — usar estilo minimalista)",
+    "org.kde.plasma.digitalclock (formato: ddd d MMM  ◆  HH:mm)",
+    "org.kde.plasma.panelspacer (expandido)",
+    "org.kde.plasma.systemmonitor.cpu (compacto)",
+    "org.kde.plasma.systemtray",
+    "taller-switch-accent.desktop (lanzador rápido Esmeralda ↔ Ciruela)"
+  ]
+}

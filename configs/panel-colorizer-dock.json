@@ -1,0 +1,38 @@
+{
+  "name": "Taller Facetado — Placa del Taller (Dock)",
+  "description": "Dock flotante arquitectónico obsidiana con filete mineral de 1 px, borde superior de acento dinámico y cero redondeo genérico (usa los biseles a 45° de TallerPlasma).",
+  "globalSettings": {
+    "nativePanelBackground": {
+      "enabled": true,
+      "opacity": 1.0,
+      "shadow": true
+    },
+    "panel": {
+      "normal": {
+        "enabled": false,
+        "comment": "Dejar el fondo nativo de TallerPlasma activo para conservar los biseles reales a 45° arriba-izquierda y abajo-derecha y los indicadores rombo de tasks.svgz"
+      }
+    },
+    "widgets": {
+      "normal": {
+        "enabled": false
+      }
+    }
+  },
+  "recommendedPanelSettings": {
+    "position": "Bottom",
+    "alignment": "Center",
+    "width": "Fit content",
+    "height": 48,
+    "floating": true,
+    "visibility": "Dodge windows",
+    "opacity": "Translucent"
+  },
+  "recommendedWidgets": [
+    "org.kde.plasma.icontasks (Apps base: Dolphin, Konsole, Navegador, IDE, Bambu Studio)",
+    "org.kde.plasma.marginsseparator",
+    "Rofi Launcher (icono rombo o taller-panda-active.svg)",
+    "taller-switch-accent.desktop (icono: ~/.local/share/icons/TallerFacetado/taller-accent-toggle.svg)",
+    "org.kde.plasma.trash"
+  ]
+}

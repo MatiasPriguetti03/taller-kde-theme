@@ -23,6 +23,7 @@ configuration {
     emerald-soft:   rgba(79, 123, 92, 24%);
     emerald-bright: #68a078;
     plum:           #a33d7c;
+    plum-soft:      rgba(163, 61, 124, 24%);
     plum-bright:    #c4569a;
     paper:          #eef0ec;
     cream:          #f5eddb;
