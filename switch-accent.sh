@@ -36,6 +36,14 @@ set_kvantum() {
     kvantummanager --set "$1" >/dev/null 2>&1 || true
 }
 
+set_cursor() {
+    if command -v plasma-apply-cursortheme >/dev/null 2>&1; then
+        plasma-apply-cursortheme "$1" >/dev/null 2>&1 || true
+    elif command -v kwriteconfig6 >/dev/null 2>&1; then
+        kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme "$1"
+    fi
+}
+
 set_rofi_lane() {
     local lane="$1"
     [[ -f "$ROFI_CFG" ]] || return 0
@@ -69,6 +77,7 @@ case "$MODE" in
         echo "◆ Activando carril Esmeralda (Taller / Construcción)..."
         command -v plasma-apply-colorscheme >/dev/null 2>&1 && plasma-apply-colorscheme TallerFacetado
         set_kvantum TallerKvantum
+        set_cursor TallerCursor
         set_rofi_lane emerald
         if [[ -f "$FF_CFG" ]]; then
             sed -i 's/panda-emblem-plum\.png/panda-emblem.png/g' "$FF_CFG"
@@ -85,6 +94,7 @@ case "$MODE" in
         echo "◆ Activando carril Ciruela (Creativo / A tu manera)..."
         command -v plasma-apply-colorscheme >/dev/null 2>&1 && plasma-apply-colorscheme TallerPlum
         set_kvantum TallerKvantumPlum
+        set_cursor TallerCursorPlum
         set_rofi_lane plum
         if [[ -f "$FF_CFG" ]]; then
             sed -i 's/panda-emblem\.png/panda-emblem-plum.png/g' "$FF_CFG"

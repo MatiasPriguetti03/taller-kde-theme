@@ -34,7 +34,7 @@ Igual que el sistema de diseño del taller, podés alternar en un segundo entre 
 ./switch-accent.sh toggle   # alterna automáticamente (también disponible como botón 1-clic en el dock)
 ```
 
-El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema `TallerPlasma` hereda el esquema activo), a Kvantum (`TallerKvantum` / `TallerKvantumPlum`, que el instalador genera con `scripts/make-plum-kvantum.sh`), al ícono Panda de la barra superior, a Rofi y a Fastfetch. Las apps que ya estaban abiertas toman el nuevo Kvantum al reabrirlas. La decoración de ventanas no cambia: maximizar en esmeralda y cerrar en ciruela son la firma del panda en los dos carriles.
+El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema `TallerPlasma` hereda el esquema activo), a Kvantum (`TallerKvantum` / `TallerKvantumPlum`, que el instalador genera con `scripts/make-plum-kvantum.sh`), al cursor (`TallerCursor` / `TallerCursorPlum`), al ícono Panda de la barra superior, a Rofi y a Fastfetch. Las apps que ya estaban abiertas toman el nuevo Kvantum al reabrirlas. La decoración de ventanas no cambia: maximizar en esmeralda y cerrar en ciruela son la firma del panda en los dos carriles.
 
 ---
 
@@ -46,6 +46,7 @@ El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema
 | **Decoración de ventanas (Aurorae)** | `aurorae/TallerDeco/` (`dist/TallerDeco.tar.gz`) | `~/.local/share/aurorae/themes/` |
 | **Plasma Desktop Theme (biselado + rombos)** | `plasma/TallerPlasma/` (`dist/TallerPlasma.tar.gz`) | `~/.local/share/plasma/desktoptheme/` |
 | **Kvantum Glassmorphism** | `kvantum/TallerKvantum/` (`dist/TallerKvantum.tar.gz`) + `TallerKvantumPlum` | `~/.config/Kvantum/` |
+| **Cursores minimalistas (24/32/48 px + animación)** | `cursors/TallerCursor/` y `TallerCursorPlum/` (`dist/`) | `~/.local/share/icons/` |
 | **Íconos vectoriales Panda + Switcher 1-clic** | `icons/taller-*.svg` + `apps/taller-switch-accent.desktop` | `~/.local/share/icons/TallerFacetado/` y `applications/` |
 | **Presets Barra 3 Islas + Placa Dock** | `configs/panel-colorizer-{topbar,dock}.json` | Panel Colorizer + `configs/panel-layout-guide.md` |
 | **Rofi Launcher** | `rofi/config.rasi` | `~/.config/rofi/` |

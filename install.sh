@@ -160,6 +160,12 @@ chmod +x "$BIN_DIR/taller-switch-accent" "$BIN_DIR/make-plum-kvantum.sh"
 cp "$BASE_DIR/apps/taller-switch-accent.desktop" "$APP_DIR/"
 info "Íconos geométricos Panda + botón 1-clic 'Taller: Alternar Carril' instalados"
 
+# Cursores minimalistas Taller Facetado (24/32/48 px, Esmeralda + Ciruela)
+rm -rf "$HOME/.local/share/icons/TallerCursor" "$HOME/.local/share/icons/TallerCursorPlum"
+cp -a "$BASE_DIR/cursors/TallerCursor" "$HOME/.local/share/icons/"
+cp -a "$BASE_DIR/cursors/TallerCursorPlum" "$HOME/.local/share/icons/"
+info "Cursores minimalistas instalados: TallerCursor + TallerCursorPlum"
+
 # 4. Instalar Rofi, Konsole, Fastfetch y Starship
 step "4. Instalando perfiles de Rofi, Konsole, Fastfetch y Starship"
 
@@ -200,6 +206,13 @@ fi
 
 if command -v plasma-apply-desktoptheme >/dev/null 2>&1; then
     plasma-apply-desktoptheme TallerPlasma && info "Plasma Desktop Theme activo: TallerPlasma"
+fi
+
+if command -v plasma-apply-cursortheme >/dev/null 2>&1; then
+    plasma-apply-cursortheme TallerCursor && info "Cursor minimalista activo: TallerCursor"
+elif command -v kwriteconfig6 >/dev/null 2>&1; then
+    kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme TallerCursor
+    info "Cursor minimalista configurado en kcminputrc: TallerCursor"
 fi
 
 if command -v kvantummanager >/dev/null 2>&1; then
