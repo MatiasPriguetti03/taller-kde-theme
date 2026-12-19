@@ -4,9 +4,9 @@
  */
 
 configuration {
-    modi: "drun,run,window";
+    modi: "apps:__HOME__/.local/bin/taller-apps-mode,run,window";
     show-icons: true;
-    display-drun: "◆ APPS";
+    display-apps: "◆ APPS";
     display-run: "◆ CMD";
     display-window: "◆ WIN";
     drun-display-format: "{name}";
@@ -16,8 +16,8 @@ configuration {
 }
 
 * {
-    obsidian:       rgba(17, 20, 19, 90%);
-    surface:        rgba(28, 33, 30, 88%);
+    obsidian:       #111413;
+    surface:        #1c211e;
     hairline:       #39413d;
     emerald:        #4f7b5c;
     emerald-soft:   rgba(79, 123, 92, 24%);
@@ -71,7 +71,7 @@ entry {
 }
 
 listview {
-    lines:            7;
+    lines:            6;
     columns:          1;
     fixed-height:     true;
     spacing:          4px;

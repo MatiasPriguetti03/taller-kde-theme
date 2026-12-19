@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Taller: Buscador
+GenericName=Lanzador de aplicaciones
+Comment=Abre el buscador centrado de Taller Facetado (Rofi)
+Exec=bash -c "$HOME/.local/bin/taller-launcher"
+Icon=taller-panda-active
+NoDisplay=true
+Terminal=false
+StartupNotify=false

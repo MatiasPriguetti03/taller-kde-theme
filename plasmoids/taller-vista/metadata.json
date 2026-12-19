@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "org.taller.vista",
+        "Name": "Taller · Vista general",
+        "Description": "Botón minimalista del panda para abrir la vista global de ventanas",
+        "Icon": "taller-panda-active",
+        "Authors": [{ "Name": "Taller" }],
+        "Category": "Windows and Tasks",
+        "License": "GPL-2.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -9,7 +9,7 @@ Para que la barra superior y el dock no se vean genéricos sino parte directa de
 Para lograr **biseles reales a 45° y borde dinámico de 1 px (Esmeralda / Ciruela)** en las 3 islas sin depender de plugins externos, la forma recomendada en **KDE Plasma 6** es crear **3 paneles superiores flotantes separados** con `Ajustar al contenido` (`Fit content`), altura `34 px` y `Flotante: Activado`:
 
 - **Isla Izquierda (Alineación: Izquierda):**
-  - **Lanzador de aplicaciones** (`Kickoff`) con tu ícono vectorial geométrico `~/.local/share/icons/TallerFacetado/taller-panda-active.svg` (cambia automáticamente entre facetas esmeralda y ciruela al usar `taller-switch-accent`) y etiqueta `TALLER`.
+  - **Taller · Vista general** (`org.taller.vista`): botón minimalista solo con el ícono vectorial del panda (sin etiqueta ni recuadro, con micro-animación al pasar el cursor y cambio automático entre Esmeralda/Ciruela) que abre la Vista general de ventanas (`Overview`). El buscador de apps centrado (Rofi con apps fijas en `~/.config/rofi/pinned.conf`, sin blur de fondo) se abre directamente con la tecla `Meta` (Windows).
   - **Taller · Música** (`org.taller.musica`): reproductor global MPRIS con visualizador de barras (`cava` o fallback real en PipeWire) que aparece solo cuando hay reproducción activa.
 - **Isla Central (Alineación: Centro):**
   - **Taller · Clima** (`org.taller.clima`): ícono + temperatura actual y pronóstico extendido al pasar el mouse o hacer clic.

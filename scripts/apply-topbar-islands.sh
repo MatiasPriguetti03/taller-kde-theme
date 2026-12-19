@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 # Taller Facetado — Configura las 3 islas superiores en KDE Plasma 6
-#   Isla izquierda: Launcher TALLER + Taller · Música (MPRIS + cava)
+#   Isla izquierda: Taller · Vista general (panda minimalista) + Taller · Música (MPRIS + cava)
 #   Isla central:   Taller · Clima + Reloj digital + Campana de notificaciones
 #   Isla derecha:   Taller · Centro de control (Quick Settings) + bandeja mínima
 # =============================================================================
@@ -42,15 +42,16 @@ function removeWidget(panel, type) {
     }
 }
 
-// 1. Isla izquierda: Kickoff + Taller · Música
+// 1. Isla izquierda: Taller · Vista general (panda) + Taller · Música
 var pLeft = findPanelByAlignment("left");
 if (pLeft) {
     removeWidget(pLeft, "org.kde.plasma.appmenu");
-    var wKick = hasWidget(pLeft, "org.kde.plasma.kickoff");
-    var wMus  = hasWidget(pLeft, "org.taller.musica") || pLeft.addWidget("org.taller.musica");
-    if (wKick && wMus) {
+    removeWidget(pLeft, "org.kde.plasma.kickoff");
+    var wVista = hasWidget(pLeft, "org.taller.vista") || pLeft.addWidget("org.taller.vista");
+    var wMus   = hasWidget(pLeft, "org.taller.musica") || pLeft.addWidget("org.taller.musica");
+    if (wVista && wMus) {
         pLeft.currentConfigGroup = ["General"];
-        pLeft.writeConfig("AppletOrder", wKick.id + ";" + wMus.id);
+        pLeft.writeConfig("AppletOrder", wVista.id + ";" + wMus.id);
     }
 }
 
