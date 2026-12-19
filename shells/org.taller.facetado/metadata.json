@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Matías Priguetti — Panda Designs"
+            }
+        ],
+        "Description": "Pantalla de bloqueo de El taller facetado: biseles a 45°, rombos y filetes de 1 px sobre obsidiana, con el acento del carril activo. Todo lo demás lo hereda del escritorio de Plasma.",
+        "EnabledByDefault": true,
+        "Id": "org.taller.facetado",
+        "License": "GPL-2.0+",
+        "Name": "Taller Facetado (pantalla de bloqueo)",
+        "Version": "1.0",
+        "Website": "https://github.com/MatiasPriguetti03/taller-kde-theme"
+    },
+    "X-Plasma-APIVersion": "2",
+    "X-Plasma-FallbackPackage": "org.kde.plasma.desktop"
+}

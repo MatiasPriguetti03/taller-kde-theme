@@ -53,9 +53,26 @@ El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema
 | **Konsole** | `konsole/TallerFacetado.{colorscheme,profile}` | `~/.local/share/konsole/` |
 | **Fastfetch (con emblema Panda)** | `fastfetch/config.jsonc` + `panda-emblem*.png` | `~/.config/fastfetch/` |
 | **Starship Prompt** | `starship/starship.toml` | `~/.config/starship.toml` |
+| **Pantalla de bloqueo facetada** | `shells/org.taller.facetado/` | `~/.local/share/plasma/shells/` + drop-ins en `~/.config/systemd/user/` |
 | **Wallpapers 16:9 + TopBlur** | `wallpapers/` | `~/.local/share/wallpapers/TallerFacetado/` |
 | **Widgets de escritorio facetados** | `plasmoids/taller-{mercados,equipo,panda,reloj}/` | `~/.local/share/plasma/plasmoids/` (con `scripts/install-widgets.sh`) |
 | **Script Progressive Blur** | `scripts/apply-progressive-blur.py` | Procesa cualquier wallpaper futuro para barra transparente |
+
+---
+
+## Pantalla de bloqueo
+
+Reloj fino en Archivo con kicker `◆ SESIÓN BLOQUEADA` y fecha bajo un filete con rombo; al mover el mouse o tocar una tecla, el fondo se desenfoca bajo un velo de obsidiana, el reloj sube y aparece la placa biselada (avatar recortado a 45°, campo de contraseña biselado, botón y faceta con el acento del carril, acciones en mono). Sigue sola al carril Esmeralda o Ciruela y usa el mismo wallpaper del escritorio.
+
+En Plasma 6 el bloqueador toma su diseño del *paquete de shell*, no del tema global. Por eso el instalador agrega un shell mínimo (`org.taller.facetado`) que solo trae `lockscreen/` y hereda todo lo demás, y se lo asigna **solo al bloqueador** con un drop-in de systemd para KWin (`PLASMA_DEFAULT_SHELL`). Otro drop-in deja a plasmashell fijado en `org.kde.plasma.desktop`, así tu escritorio y su layout no cambian. Se activa al volver a iniciar sesión.
+
+Probarla sin bloquear la sesión (se cierra sola a los 15 s):
+
+```bash
+PLASMA_DEFAULT_SHELL=org.taller.facetado timeout 15 /usr/lib/kscreenlocker_greet --testing
+```
+
+Para volver a la de Plasma: borrá `~/.config/systemd/user/plasma-{kwin_wayland,plasmashell}.service.d/taller-lockscreen.conf` y volvé a iniciar sesión.
 
 ---
 
