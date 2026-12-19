@@ -623,14 +623,6 @@ PlasmoidItem {
                         tip: "Alternar carril Esmeralda / Ciruela"
                         onTriggered: root.runCmd("$HOME/.local/bin/taller-switch-accent toggle >/dev/null 2>&1 &")
                     }
-                    HeaderBtn {
-                        iconSource: "configure"
-                        tip: "Preferencias del sistema"
-                        onTriggered: {
-                            root.expanded = false
-                            root.runCmd("systemsettings >/dev/null 2>&1 &")
-                        }
-                    }
                 }
 
                 // ── 2. Grilla 2×2 de Toggles ─────────────────────────────────
@@ -1260,22 +1252,22 @@ PlasmoidItem {
                     }
                 }
 
-                // ── 7. Pie: Teclado + Bloquear + Botón grande de Apagado ─────
+                // ── 7. Pie: Teclado + Ajustes + Bloquear + Apagado ───────────
                 RowLayout {
                     Layout.fillWidth: true
-                    spacing: 8
+                    spacing: 6
 
                     // Teclado (si hay más de un layout)
                     RowLayout {
                         visible: (root.kbState.layouts || []).length > 1
-                        spacing: 5
+                        spacing: 4
 
                         Repeater {
                             model: root.kbState.layouts || []
                             Rectangle {
                                 readonly property bool active: index === root.kbState.index
                                 Layout.preferredHeight: 34
-                                Layout.preferredWidth: kLbl.implicitWidth + 16
+                                Layout.preferredWidth: kLbl.implicitWidth + 14
                                 color: active ? root.cAccentSoft : root.cInset
                                 border.color: active ? root.cAccent : root.cLine
                                 border.width: 1
@@ -1299,9 +1291,55 @@ PlasmoidItem {
 
                     Item { Layout.fillWidth: true }
 
+                    // Botón protagonista de Ajustes
+                    Rectangle {
+                        Layout.preferredWidth: 108
+                        Layout.preferredHeight: 34
+                        color: cfgFootMa.containsMouse
+                            ? root.cAccent
+                            : Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.16)
+                        border.color: cfgFootMa.containsMouse
+                            ? root.cAccent
+                            : Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.70)
+                        border.width: 1
+
+                        Behavior on color { ColorAnimation { duration: 120 } }
+                        Behavior on border.color { ColorAnimation { duration: 120 } }
+
+                        RowLayout {
+                            anchors.centerIn: parent
+                            spacing: 6
+                            Kirigami.Icon {
+                                Layout.preferredWidth: 16; Layout.preferredHeight: 16
+                                source: "configure"
+                                isMask: true
+                                color: cfgFootMa.containsMouse ? root.cInset : root.cAccent
+                            }
+                            Text {
+                                text: "AJUSTES"
+                                color: cfgFootMa.containsMouse ? root.cInset : root.cText
+                                font.family: root.fontMono
+                                font.pixelSize: 11
+                                font.weight: Font.Bold
+                                font.letterSpacing: 0.9
+                            }
+                        }
+
+                        MouseArea {
+                            id: cfgFootMa
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                root.expanded = false
+                                root.runCmd("systemsettings >/dev/null 2>&1 &")
+                            }
+                        }
+                    }
+
                     // Botón Bloquear pantalla
                     Rectangle {
-                        Layout.preferredWidth: 38
+                        Layout.preferredWidth: 34
                         Layout.preferredHeight: 34
                         color: lockFootMa.containsMouse ? root.cAccentSoft : root.cCard
                         border.color: lockFootMa.containsMouse ? root.cAccent : root.cLine
@@ -1336,7 +1374,7 @@ PlasmoidItem {
 
                     // Botón grande de Apagado / Energía
                     Rectangle {
-                        Layout.preferredWidth: 124
+                        Layout.preferredWidth: 112
                         Layout.preferredHeight: 34
                         color: pwrFootMa.containsMouse ? root.cDanger : Qt.rgba(root.cDanger.r, root.cDanger.g, root.cDanger.b, 0.16)
                         border.color: root.cDanger
@@ -1346,9 +1384,9 @@ PlasmoidItem {
 
                         RowLayout {
                             anchors.centerIn: parent
-                            spacing: 7
+                            spacing: 6
                             Kirigami.Icon {
-                                Layout.preferredWidth: 17; Layout.preferredHeight: 17
+                                Layout.preferredWidth: 16; Layout.preferredHeight: 16
                                 source: "system-shutdown"
                                 isMask: true
                                 color: pwrFootMa.containsMouse ? root.cInset : root.cDanger
@@ -1359,7 +1397,7 @@ PlasmoidItem {
                                 font.family: root.fontMono
                                 font.pixelSize: 11
                                 font.weight: Font.Bold
-                                font.letterSpacing: 1.0
+                                font.letterSpacing: 0.9
                             }
                         }
 
