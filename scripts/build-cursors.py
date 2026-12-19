@@ -72,10 +72,14 @@ SYMLINKS = {
         "cross", "tcross", "plus", "cell",
     ],
     "move": [
-        "fleur", "all-scroll", "size_all", "dnd-move", "grabbing", "closedhand",
+        "fleur", "all-scroll", "size_all",
     ],
     "grab": [
         "openhand", "dnd-none",
+    ],
+    "grabbing": [
+        "closedhand", "dnd-move", "9081237383d90e509aa00f00170e968f",
+        "fcf21c00b30f7e3f83fe0dfd12e71cff",
     ],
     "not-allowed": [
         "crossed_circle", "no-drop", "dnd-no-drop", "forbidden",
@@ -386,10 +390,40 @@ def render_move(size, theme):
 
 
 def render_grab(size, theme):
-    """Minimalist hollow diamond frame for open-hand/grab."""
+    """Minimalist open caliper diamond (ready to grab / openhand)."""
     img, draw, s = canvas(size)
-    draw_diamond(draw, s, 0.50, 0.50, 0.29, fill=INK, outline=PAPER, width=1.45)
-    draw_diamond(draw, s, 0.50, 0.50, 0.13, fill=theme["accent"])
+    # Subtle shadow + expanded hollow diamond frame
+    pts = [(0.50, 0.14), (0.86, 0.50), (0.50, 0.86), (0.14, 0.50)]
+    draw_poly(draw, s, [(x + 0.025, y + 0.03) for x, y in pts], fill=SHADOW)
+    draw_diamond(draw, s, 0.50, 0.50, 0.34, fill=INK, outline=PAPER, width=1.45)
+    # Inner dark recess + subtle center accent pip (open/relaxed state)
+    draw_diamond(draw, s, 0.50, 0.50, 0.19, fill=INK_DEEP, outline=HAIRLINE, width=1.0)
+    draw_diamond(draw, s, 0.50, 0.50, 0.08, fill=theme["accent"])
+    return finish(img, size), size // 2, size // 2
+
+
+def render_grabbing(size, theme):
+    """Minimalist clamped facet grip (actively dragging / closedhand / dnd-move)."""
+    img, draw, s = canvas(size)
+    # 4 inward-clamping diagonal chevron brackets around a tight filled accent core
+    w_out = max(2, round(2.8 * s / 24.0))
+    w_in = max(1, round(1.5 * s / 24.0))
+    # Compact solid center diamond (contracted + lit with accent to signal active hold)
+    core = [(0.50, 0.27), (0.73, 0.50), (0.50, 0.73), (0.27, 0.50)]
+    draw_poly(draw, s, [(x + 0.025, y + 0.03) for x, y in core], fill=SHADOW)
+    draw_diamond(draw, s, 0.50, 0.50, 0.23, fill=theme["accent"], outline=PAPER, width=1.5)
+    draw_diamond(draw, s, 0.50, 0.50, 0.09, fill=INK)
+
+    # 4 tight corner grip chevrons hugging the diamond
+    brackets = [
+        [(0.22, 0.34), (0.22, 0.22), (0.34, 0.22)],  # TL
+        [(0.66, 0.22), (0.78, 0.22), (0.78, 0.34)],  # TR
+        [(0.78, 0.66), (0.78, 0.78), (0.66, 0.78)],  # BR
+        [(0.34, 0.78), (0.22, 0.78), (0.22, 0.66)],  # BL
+    ]
+    for col, w in [(INK_DEEP, w_out), (PAPER, w_in)]:
+        for b in brackets:
+            draw.line([pt(s, x, y) for x, y in b], fill=col, width=w, joint="curve")
     return finish(img, size), size // 2, size // 2
 
 
@@ -464,6 +498,7 @@ def build_theme(theme_id: str, theme: dict):
         "crosshair": render_crosshair,
         "move": render_move,
         "grab": render_grab,
+        "grabbing": render_grabbing,
         "not-allowed": render_not_allowed,
         "help": lambda sz, th: render_badge_pointer(sz, th, "help"),
         "copy": lambda sz, th: render_badge_pointer(sz, th, "copy"),
