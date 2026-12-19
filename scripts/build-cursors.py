@@ -245,22 +245,36 @@ def render_default(size, theme):
 
 
 def render_pointer(size, theme):
-    """Minimalist link/action cursor: sleek obsidian arrow with bright emerald/plum facet core."""
+    """Link/action cursor: chamfered obsidian pointing hand with an accent fingertip facet.
+
+    Index finger points up (hotspot on its tip); the other three fingers are folded
+    as stepped 45-degree knuckles and the thumb juts out to the left.
+    """
     img, draw, s = canvas(size)
-    arrow = [
-        (0.14, 0.08),
-        (0.14, 0.78),
-        (0.33, 0.61),
-        (0.66, 0.57),
+    hand = [
+        (0.30, 0.11), (0.34, 0.06), (0.41, 0.06), (0.45, 0.11),   # index tip (chamfered)
+        (0.45, 0.39),                                             # index right edge
+        (0.48, 0.36), (0.55, 0.36), (0.58, 0.39),                 # middle knuckle
+        (0.61, 0.38), (0.67, 0.38), (0.70, 0.41),                 # ring knuckle
+        (0.73, 0.41), (0.78, 0.41), (0.81, 0.45),                 # pinky knuckle
+        (0.81, 0.74),                                             # back of hand
+        (0.71, 0.92), (0.40, 0.92),                               # chamfered wrist
+        (0.31, 0.81),                                             # heel of palm
+        (0.15, 0.63), (0.15, 0.56), (0.20, 0.52),                 # thumb tip
+        (0.30, 0.60),                                             # thumb root
     ]
-    draw_poly(draw, s, [(x + 0.03, y + 0.035) for x, y in arrow], fill=SHADOW)
-    draw_poly(draw, s, arrow, fill=INK, outline=PAPER, width=1.45)
-    # Filled architectural accent facet signaling interactivity
-    inner = [(0.20, 0.21), (0.20, 0.62), (0.32, 0.52), (0.53, 0.50)]
-    draw_poly(draw, s, inner, fill=theme["accent"])
-    # Small orbiting diamond accent
-    draw_diamond(draw, s, 0.55, 0.76, 0.08, fill=theme["accent"], outline=PAPER, width=1.0)
-    return finish(img, size), round(0.14 * size), round(0.08 * size)
+    draw_poly(draw, s, [(x + 0.03, y + 0.035) for x, y in hand], fill=SHADOW)
+    draw_poly(draw, s, hand, fill=INK, outline=PAPER, width=1.45)
+
+    # Folded-finger creases
+    crease_w = max(1, round(1.1 * s / 24.0))
+    for x0, y0 in [(0.58, 0.42), (0.70, 0.44)]:
+        draw.line([pt(s, x0, y0), pt(s, x0, y0 + 0.13)], fill=HAIRLINE, width=crease_w)
+    # Accent facet on the index fingertip signals interactivity
+    draw_poly(draw, s, [(0.345, 0.13), (0.405, 0.13), (0.405, 0.30), (0.345, 0.26)], fill=theme["accent"])
+    # Signature accent pip on the back of the hand
+    draw_diamond(draw, s, 0.58, 0.72, 0.065, fill=theme["accent"])
+    return finish(img, size), round(0.375 * size), round(0.06 * size)
 
 
 def render_text(size, theme):
