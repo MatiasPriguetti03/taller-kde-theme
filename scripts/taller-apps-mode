@@ -1,18 +1,30 @@
 #!/usr/bin/env python3
 """Modo de aplicaciones para Rofi (Taller Facetado).
 
-Muestra primero las aplicaciones predefinidas de ~/.config/rofi/pinned.conf
-y debajo el resto de las aplicaciones del sistema para búsqueda instantánea.
+Orden de aparición:
+  1. Aplicaciones predefinidas de ~/.config/rofi/pinned.conf (en su orden)
+  2. Aplicaciones más usadas (historial propio + KDE kactivitymanagerd)
+  3. Resto de aplicaciones de usuario
+  4. Componentes técnicos / herramientas SDK al final (jconsole, jshell, Qt/V4L2, etc.)
+
+Opcional: ~/.config/rofi/hidden.conf permite ocultar .desktop específicos (uno por línea).
 """
 
+import json
 import os
 import shutil
+import sqlite3
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 HOME = Path.home()
 PINNED_FILE = HOME / ".config/rofi/pinned.conf"
+HIDDEN_FILE = HOME / ".config/rofi/hidden.conf"
+USAGE_FILE = HOME / ".cache/taller-launcher/usage.json"
+KDE_ACTIVITY_DB = HOME / ".local/share/kactivitymanagerd/resources/database"
+
 APP_DIRS = [
     Path("/var/lib/flatpak/exports/share/applications"),
     HOME / ".local/share/flatpak/exports/share/applications",
@@ -30,9 +42,131 @@ EXTRA_META = {
     "discord.desktop": "chat voz llamadas mensajes discord",
 }
 
+# Componentes técnicos / herramientas SDK que se relegan al final salvo que se usen
+LOW_PRIORITY_EXACT = {
+    "assistant.desktop",
+    "designer.desktop",
+    "linguist.desktop",
+    "qdbusviewer.desktop",
+    "qv4l2.desktop",
+    "qvidcap.desktop",
+    "vkcube.desktop",
+    "vkcubepp.desktop",
+    "lstopo.desktop",
+    "cmake-gui.desktop",
+    "cups.desktop",
+    "system-config-printer.desktop",
+    "rofi.desktop",
+    "rofi-theme-selector.desktop",
+    "bssh.desktop",
+    "bvnc.desktop",
+    "org.kde.kmenuedit.desktop",
+}
+
+LOW_PRIORITY_PREFIXES = (
+    "jconsole",
+    "jshell",
+    "java-",
+    "policytool",
+    "avahi-",
+    "qt5-",
+    "qt6-",
+)
+
 
 def sanitize(text: str) -> str:
     return text.replace("\0", "").replace("\x1f", " ").replace("\n", " ").strip()
+
+
+def is_low_priority(desktop_id: str) -> bool:
+    low = desktop_id.lower()
+    if low in LOW_PRIORITY_EXACT:
+        return True
+    return any(low.startswith(p) for p in LOW_PRIORITY_PREFIXES)
+
+
+def load_list_file(path: Path) -> list[str]:
+    if not path.is_file():
+        return []
+    result = []
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        s = line.strip()
+        if s and not s.startswith("#"):
+            result.append(s)
+    return result
+
+
+def load_local_usage() -> dict[str, dict]:
+    if not USAGE_FILE.is_file():
+        return {}
+    try:
+        data = json.loads(USAGE_FILE.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return data
+    except Exception:
+        pass
+    return {}
+
+
+def record_usage(desktop_id: str) -> None:
+    if not desktop_id:
+        return
+    data = load_local_usage()
+    entry = data.get(desktop_id)
+    if not isinstance(entry, dict):
+        entry = {"count": 0, "last": 0}
+    entry["count"] = int(entry.get("count", 0)) + 1
+    entry["last"] = int(time.time())
+    data[desktop_id] = entry
+    try:
+        USAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = USAGE_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        tmp.replace(USAGE_FILE)
+    except OSError:
+        pass
+
+
+def load_kde_usage() -> dict[str, tuple[float, int]]:
+    """Lee puntajes históricos de apps desde kactivitymanagerd (solo lectura)."""
+    scores: dict[str, tuple[float, int]] = {}
+    if not KDE_ACTIVITY_DB.is_file():
+        return scores
+    try:
+        con = sqlite3.connect(f"file:{KDE_ACTIVITY_DB}?mode=ro", uri=True, timeout=0.2)
+        rows = con.execute(
+            "SELECT targettedResource, SUM(cachedScore), MAX(lastUpdate) "
+            "FROM ResourceScoreCache "
+            "WHERE targettedResource LIKE 'applications:%' "
+            "GROUP BY targettedResource"
+        ).fetchall()
+        con.close()
+        for res, score, last_upd in rows:
+            app_id = res[len("applications:"):]
+            scores[app_id] = (float(score or 0.0), int(last_upd or 0))
+    except Exception:
+        pass
+    return scores
+
+
+def compute_usage_scores() -> dict[str, tuple[float, int]]:
+    """Combina uso registrado en Rofi + uso histórico de KDE Plasma."""
+    combined: dict[str, tuple[float, int]] = {}
+    kde = load_kde_usage()
+    local = load_local_usage()
+
+    all_ids = set(kde.keys()) | set(local.keys())
+    for app_id in all_ids:
+        kde_score, kde_last = kde.get(app_id, (0.0, 0))
+        loc = local.get(app_id, {})
+        loc_count = int(loc.get("count", 0)) if isinstance(loc, dict) else 0
+        loc_last = int(loc.get("last", 0)) if isinstance(loc, dict) else 0
+        # Cada lanzamiento desde el buscador pesa más que el histórico base
+        total_score = loc_count * 4.0 + kde_score
+        last_ts = max(loc_last, kde_last)
+        if total_score > 0 or last_ts > 0:
+            combined[app_id] = (total_score, last_ts)
+    return combined
 
 
 def parse_desktop(path: Path) -> dict | None:
@@ -119,18 +253,7 @@ def parse_desktop(path: Path) -> dict | None:
     }
 
 
-def load_pinned() -> list[str]:
-    if not PINNED_FILE.is_file():
-        return []
-    result = []
-    for line in PINNED_FILE.read_text(encoding="utf-8", errors="replace").splitlines():
-        s = line.strip()
-        if s and not s.startswith("#"):
-            result.append(s)
-    return result
-
-
-def load_apps() -> dict[str, dict]:
+def load_apps(hidden_ids: set[str]) -> dict[str, dict]:
     apps: dict[str, dict] = {}
     for directory in APP_DIRS:
         if not directory.is_dir():
@@ -142,9 +265,11 @@ def load_apps() -> dict[str, dict]:
         for entry in entries:
             if entry.suffix != ".desktop":
                 continue
+            if entry.name in hidden_ids:
+                apps.pop(entry.name, None)
+                continue
             parsed = parse_desktop(entry)
             if parsed is None:
-                # Si una entrada del usuario oculta una del sistema, respetarlo
                 apps.pop(entry.name, None)
             else:
                 apps[entry.name] = parsed
@@ -154,6 +279,7 @@ def load_apps() -> dict[str, dict]:
 def launch(desktop_path: str) -> None:
     if not desktop_path or not os.path.exists(desktop_path):
         return
+    record_usage(Path(desktop_path).name)
     kioclient = shutil.which("kioclient")
     if kioclient:
         cmd = [kioclient, "exec", desktop_path]
@@ -175,8 +301,10 @@ def main() -> None:
         launch(info)
         return
 
-    apps = load_apps()
-    pinned_ids = load_pinned()
+    hidden_ids = set(load_list_file(HIDDEN_FILE))
+    apps = load_apps(hidden_ids)
+    pinned_ids = load_list_file(PINNED_FILE)
+    usage = compute_usage_scores()
 
     out = ["\0prompt\x1f◆ APPS\n"]
     seen: set[str] = set()
@@ -191,14 +319,27 @@ def main() -> None:
         parts.append("\x1f".join(meta_fields))
         out.append("".join(parts) + "\n")
 
+    # 1. Apps predefinidas primero
     for pid in pinned_ids:
         app = apps.get(pid)
         if app and pid not in seen:
             emit(app)
             seen.add(pid)
 
+    # 2. Resto ordenado por: usadas (más usadas primero) → apps normales → componentes técnicos
+    def sort_key(app: dict):
+        aid = app["id"]
+        score, last_ts = usage.get(aid, (0.0, 0))
+        if score > 0 or last_ts > 0:
+            tier = 0
+        elif is_low_priority(aid):
+            tier = 2
+        else:
+            tier = 1
+        return (tier, -score, -last_ts, app["name"].casefold())
+
     rest = [app for aid, app in apps.items() if aid not in seen]
-    rest.sort(key=lambda a: a["name"].casefold())
+    rest.sort(key=sort_key)
     for app in rest:
         emit(app)
 
