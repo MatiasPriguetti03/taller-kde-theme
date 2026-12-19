@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "org.taller.equipo",
+        "Name": "Taller · Equipo",
+        "Description": "CPU, GPU, memoria y temperaturas",
+        "Icon": "utilities-system-monitor",
+        "Authors": [{ "Name": "Taller" }],
+        "Category": "System Information",
+        "License": "GPL-2.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

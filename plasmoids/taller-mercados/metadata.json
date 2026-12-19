@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "org.taller.mercados",
+        "Name": "Taller · Mercados",
+        "Description": "Cripto y ETFs con gráficas en tiempo real",
+        "Icon": "office-chart-line",
+        "Authors": [{ "Name": "Taller" }],
+        "Category": "Online Services",
+        "License": "GPL-2.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

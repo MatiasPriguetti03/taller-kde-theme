@@ -54,7 +54,32 @@ El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema
 | **Fastfetch (con emblema Panda)** | `fastfetch/config.jsonc` + `panda-emblem*.png` | `~/.config/fastfetch/` |
 | **Starship Prompt** | `starship/starship.toml` | `~/.config/starship.toml` |
 | **Wallpapers 16:9 + TopBlur** | `wallpapers/` | `~/.local/share/wallpapers/TallerFacetado/` |
+| **Widgets de escritorio facetados** | `plasmoids/taller-{mercados,equipo,panda,reloj}/` | `~/.local/share/plasma/plasmoids/` (con `scripts/install-widgets.sh`) |
 | **Script Progressive Blur** | `scripts/apply-progressive-blur.py` | Procesa cualquier wallpaper futuro para barra transparente |
+
+---
+
+## Widgets de escritorio
+
+Cuatro plasmoides nativos de Plasma 6 con la misma tarjeta biselada del tema (esquinas a 45°, una faceta de acento y verde/ciruela para bien/alerta):
+
+| Widget | Qué muestra | Datos |
+|---|---|---|
+| **Taller · Mercados** | Cripto y ETFs con gráficas en tiempo real (1D · 1S · 1M · 6M · 1A), valor de tu cartera, variación del día, ganancia total y una línea con tu precio promedio de compra | Binance (WebSocket, sin clave) y Yahoo Finance |
+| **Taller · Equipo** | CPU y GPU en indicadores hexagonales, temperaturas, RAM, VRAM, consumo y ventilador de la GPU | Sensores de Plasma (`ksystemstats`) |
+| **Taller · Panda de foco** | Pomodoro: cada bloque terminado enciende facetas del panda de Panda Designs; con 8 bloques queda completo | Local, con aviso por `notify-send` |
+| **Taller · Reloj y agenda** | Hora, fecha y tus próximos eventos con cuenta regresiva | Dirección secreta iCal de Google Calendar (u otro `.ics`) |
+
+```bash
+./scripts/install-widgets.sh            # instala o actualiza los cuatro
+./scripts/install-widgets.sh --restart  # además reinicia plasmashell para cargar la versión nueva
+```
+
+Después: clic derecho en el escritorio → **Agregar widgets** → «Taller · …». Cada uno se configura con clic derecho → **Configurar**:
+
+- **Mercados:** símbolos de cripto (pares contra USDT) y de ETFs/acciones, y tus tenencias con el formato `BTC=0.05@2400; SPY=3` (cantidad y, opcional, US$ invertidos). Las tenencias quedan solo en la configuración local de Plasma.
+- **Reloj y agenda:** pegá la *Dirección secreta en formato iCal* de tu calendario (Google Calendar → Configuración → tu calendario → Integrar el calendario). No uses la dirección pública: solo funciona con calendarios públicos.
+- **Panda de foco:** duración de los bloques y de los descansos.
 
 ---
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="cryptoSymbols" type="String"><default>BTC,ETH,SOL</default></entry>
+    <entry name="etfSymbols" type="String"><default>SPY,QQQ,VOO</default></entry>
+    <entry name="holdings" type="String"><default></default></entry>
+    <entry name="etfInterval" type="Int"><default>30</default></entry>
+  </group>
+</kcfg>

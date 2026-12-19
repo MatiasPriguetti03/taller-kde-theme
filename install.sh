@@ -83,6 +83,10 @@ if ! $SKIP_DEPS && command -v pacman >/dev/null 2>&1; then
     command -v fastfetch >/dev/null 2>&1      || PKGS_TO_INSTALL+=(fastfetch)
     command -v starship >/dev/null 2>&1       || PKGS_TO_INSTALL+=(starship)
     fc-list | grep -qi "JetBrainsMono"        || PKGS_TO_INSTALL+=(ttf-jetbrains-mono-nerd)
+    # Widgets de escritorio: precios en vivo (curl + WebSocket), agenda (python) y avisos del panda
+    command -v curl >/dev/null 2>&1           || PKGS_TO_INSTALL+=(curl)
+    command -v notify-send >/dev/null 2>&1    || PKGS_TO_INSTALL+=(libnotify)
+    pacman -Q qt6-websockets >/dev/null 2>&1  || PKGS_TO_INSTALL+=(qt6-websockets)
 
     if (( ${#PKGS_TO_INSTALL[@]} > 0 )); then
         info "Paquetes recomendados faltantes: ${PKGS_TO_INSTALL[*]}"
@@ -170,6 +174,14 @@ mkdir -p "$HOME/.icons"
 ln -sfn "$HOME/.local/share/icons/TallerCursor" "$HOME/.icons/TallerCursor"
 ln -sfn "$HOME/.local/share/icons/TallerCursorPlum" "$HOME/.icons/TallerCursorPlum"
 info "Cursores minimalistas instalados: TallerCursor + TallerCursorPlum"
+
+# Widgets de escritorio facetados (Mercados, Equipo, Panda de foco, Reloj y agenda)
+if "$BASE_DIR/scripts/install-widgets.sh" >/dev/null; then
+    info "Widgets de escritorio instalados: Mercados, Equipo, Panda de foco y Reloj y agenda"
+    muted "Agregalos con clic derecho en el escritorio → Agregar widgets → «Taller · …»"
+else
+    warn "No se pudieron instalar los widgets (¿falta kpackagetool6?)"
+fi
 
 # 4. Instalar Rofi, Konsole, Fastfetch y Starship
 step "4. Instalando perfiles de Rofi, Konsole, Fastfetch y Starship"

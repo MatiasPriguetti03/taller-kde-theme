@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "org.taller.reloj",
+        "Name": "Taller · Reloj y agenda",
+        "Description": "Hora, fecha y tus próximos eventos de Google Calendar",
+        "Icon": "view-calendar-day",
+        "Authors": [{ "Name": "Taller" }],
+        "Category": "Date and Time",
+        "License": "GPL-2.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
