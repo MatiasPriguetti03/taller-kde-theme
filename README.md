@@ -58,13 +58,13 @@ El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema
 
 ---
 
-## Layout recomendado (Barra en 3 Islas + Placa Dock + Krohnkite)
+## Layout recomendado (Barra en 3 Islas + Placa Dock + Mouse/Tiling)
 
-Seguí la guía en [`configs/panel-layout-guide.md`](configs/panel-layout-guide.md) y los presets [`panel-colorizer-topbar.json`](configs/panel-colorizer-topbar.json) / [`panel-colorizer-dock.json`](configs/panel-colorizer-dock.json) para dejar:
-1. **Barra superior en 3 islas (30 px):** Panda geométrico + Menú Global · Escritorios + Reloj `ddd d MMM ◆ HH:mm` · Telemetría + Bandeja + botón `◈` de cambio de carril.
-2. **Dock flotante "Placa del Taller" (48 px):** usa el fondo biselado a 45° de `TallerPlasma` con indicadores rombo (`◆`/`◇`) en `tasks.svgz` y *Dodge Windows*.
-3. **Better Blur (`kwin-effects-forceblur`)** usando la lista de clases de [`configs/better-blur-classes.txt`](configs/better-blur-classes.txt).
-4. **Krohnkite** activado en *Scripts de KWin* con gaps de `10 px` para tiling dinámico.
+Seguí la guía en [`configs/panel-layout-guide.md`](configs/panel-layout-guide.md) para dejar:
+1. **Barra superior en 3 islas nativas biseladas (34 px):** 3 paneles superiores flotantes (`Izquierda`, `Centro`, `Derecha`, *Ajustar al contenido*) que usan directamente los biseles a 45° y el borde dinámico de `TallerPlasma` (sin depender de plugins externos): Panda + `TALLER` + Menú Global · Paginador + Reloj `ddd d MMM ◆ HH:mm` · Bandeja del sistema. *(Alternativa con un solo panel: presets `configs/panel-colorizer-*.json` con Panel Colorizer).*
+2. **Dock flotante "Placa del Taller" (52 px):** usa el fondo biselado a 45° de `TallerPlasma` (incluye variantes `translucent/` y `solid/` para evitar el fallback a Breeze en Plasma 6), indicadores biselados con margen interno y barra de acento de `2 px` en `tasks.svgz`, botón 1-clic `◈` de cambio de carril y *Dodge Windows*.
+3. **Better Blur (`kwin-effects-forceblur` / `better-blur-dx`)** usando la lista de clases de [`configs/better-blur-classes.txt`](configs/better-blur-classes.txt).
+4. **Organización de ventanas:** ventanas flotantes con mouse usando las zonas nativas de Plasma 6 (`Shift + arrastrar`, editables con `Meta+T`), o **Krohnkite** en *Scripts de KWin* con gaps de `10 px` si preferís tiling dinámico por teclado.
 5. **Íconos monocromáticos**: [YAMIS (Yet Another Monochrome Icon Set)](https://store.kde.org/p/2105677).
 
 ---
