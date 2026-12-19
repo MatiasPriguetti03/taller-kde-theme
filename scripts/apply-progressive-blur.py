@@ -10,13 +10,16 @@ def main():
     p.add_argument("input", help="Path to source wallpaper")
     p.add_argument("output", help="Path to output PNG")
     p.add_argument("--height", type=float, default=0.075, help="Fraction of height for top blur fade (default 0.075)")
-    p.add_argument("--radius", type=int, default=18, help="Gaussian blur radius (default 18)")
+    p.add_argument("--radius", type=int, default=None,
+                   help="Gaussian blur radius in px (default: 18 at 1344 px wide, scaled to the image width)")
     args = p.parse_args()
 
     img = Image.open(args.input).convert("RGBA")
     w, h = img.size
     band_h = max(48, int(h * args.height))
-    blurred = img.filter(ImageFilter.GaussianBlur(radius=args.radius))
+    # Keep the same look at any resolution: the original 18 px was tuned for 1344 px wide.
+    radius = args.radius if args.radius is not None else max(1, round(18 * w / 1344))
+    blurred = img.filter(ImageFilter.GaussianBlur(radius=radius))
     glaze = Image.new("RGBA", (w, h), (11, 13, 12, 115))
     blurred_dark = Image.alpha_composite(blurred, glaze)
 

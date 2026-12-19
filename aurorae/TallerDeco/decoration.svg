@@ -1378,32 +1378,26 @@
        id="shadow-bottomleft" />
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 0 a 8.99988,8.99988 135.00027 0 1 8.999945,-8.99986 l 9.5e-5,0 z"
+       d="M 10,10 H 19 V 19 H 10 Z"
        class="ColorScheme-Background"
        id="path63-3"
        style="color:#161a18;opacity:1;fill:#000000;fill-opacity:0.75;stroke:none"
        sodipodi:nodetypes="ccccccc"
-       inkscape:path-effect="#path-effect16-7"
-       inkscape:original-d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 l 2e-5,-8.999925 9.00002,6.5e-5 z"
        transform="rotate(-90,41.999977,42.000043)" />
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 h -7.5e-5 A 8.999945,8.999945 135.00006 0 0 10,18.99999 l 0,10e-6 2.00002,6.5e-5 -1,1e-6 a 8,8 135 0 1 8,-8 L 19,10 Z"
+       d="M 10,10 H 19 V 11 H 11 V 19 H 10 Z"
        id="path1-2"
        style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#0d0f0e;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
        sodipodi:nodetypes="ccccccccc"
-       transform="rotate(-90,41.999977,42.000043)"
-       inkscape:path-effect="#path-effect22"
-       inkscape:original-d="m 19.00002,10.000065 h -9 L 10,19 l 2.00002,6.5e-5 -1,1e-6 v -8 h 8 L 19,10 Z" />
+       transform="rotate(-90,41.999977,42.000043)" />
     <path
        inkscape:connector-curvature="0"
-       d="m 11.00002,19.000066 h 2 a 6,6 135 0 1 6,-6 v -2 a 8,8 135 0 0 -8,8 z"
+       d="M 11,11 H 19 V 13 H 13 V 19 H 11 Z"
        id="rect4410-56-5-6"
        style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#39413d;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
        sodipodi:nodetypes="ccccccc"
-       transform="rotate(-90,41.999977,42.000043)"
-       inkscape:path-effect="#path-effect23-0"
-       inkscape:original-d="m 11.00002,11.000066 v 8 h 2 v -6 h 6 v -2 z" />
+       transform="rotate(-90,41.999977,42.000043)" />
   </g>
   <g
      id="decoration-left"
@@ -1550,32 +1544,26 @@
        id="shadow-bottomright" />
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 0 a 8.99988,8.99988 135.00027 0 1 8.999945,-8.99986 l 9.5e-5,0 z"
+       d="M 19,10 H 17 L 10,17 V 19 H 19 Z"
        class="ColorScheme-Background"
        id="path63-0"
        style="color:#161a18;opacity:1;fill:#000000;fill-opacity:0.75;stroke:none"
        sodipodi:nodetypes="ccccccc"
-       transform="rotate(180,42.00001,42.000033)"
-       inkscape:original-d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 l 2e-5,-8.999925 9.00002,6.5e-5 z"
-       inkscape:path-effect="#path-effect16-2" />
+       transform="rotate(180,42.00001,42.000033)" />
     <path
        inkscape:connector-curvature="0"
-       d="m 11.00002,19.000066 h 2 a 6,6 135 0 1 6,-6 v -2 a 8,8 135 0 0 -8,8 z"
+       d="M 19,11 H 17.414 L 11,17.414 V 19 H 13 V 18.243 L 18.243,13 H 19 Z"
        id="rect4410-56-5"
        style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#39413d;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
        sodipodi:nodetypes="ccccccc"
-       transform="rotate(180,42.00001,42.000033)"
-       inkscape:path-effect="#path-effect23"
-       inkscape:original-d="m 11.00002,11.000066 v 8 h 2 v -6 h 6 v -2 z" />
+       transform="rotate(180,42.00001,42.000033)" />
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 h -7.5e-5 A 8.999945,8.999945 135.00006 0 0 10,18.99999 l 0,10e-6 2.00002,6.5e-5 -1,1e-6 a 8,8 135 0 1 8,-8 L 19,10 Z"
+       d="M 19,10 H 17 L 10,17 V 19 H 11 V 17.414 L 17.414,11 H 19 Z"
        id="path1-2-3"
        style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#0d0f0e;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
        sodipodi:nodetypes="ccccccccc"
-       transform="rotate(180,42.00001,42.000033)"
-       inkscape:path-effect="#path-effect22-3"
-       inkscape:original-d="m 19.00002,10.000065 h -9 L 10,19 l 2.00002,6.5e-5 -1,1e-6 v -8 h 8 L 19,10 Z" />
+       transform="rotate(180,42.00001,42.000033)" />
   </g>
   <g
      id="decoration-top">
@@ -1630,32 +1618,26 @@
        id="shadow-topright" />
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 0 a 8.99988,8.99988 135.00027 0 1 8.999945,-8.99986 l 9.5e-5,0 z"
+       d="M 10,10 H 19 V 19 H 10 Z"
        class="ColorScheme-Background"
        id="path63-6"
        style="color:#161a18;opacity:1;fill:#000000;fill-opacity:0.75;stroke:none"
        sodipodi:nodetypes="ccccccc"
-       inkscape:path-effect="#path-effect16-6"
-       inkscape:original-d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 l 2e-5,-8.999925 9.00002,6.5e-5 z"
        transform="rotate(90,42.000043,42.000023)" />
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 h -7.5e-5 A 8.999945,8.999945 135.00006 0 0 10,18.99999 l 0,10e-6 2.00002,6.5e-5 -1,1e-6 a 8,8 135 0 1 8,-8 L 19,10 Z"
+       d="M 10,10 H 19 V 11 H 11 V 19 H 10 Z"
        id="path1-2-7"
        style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#0d0f0e;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
        sodipodi:nodetypes="ccccccccc"
-       transform="rotate(90,42.000043,42.000023)"
-       inkscape:path-effect="#path-effect22-5"
-       inkscape:original-d="m 19.00002,10.000065 h -9 L 10,19 l 2.00002,6.5e-5 -1,1e-6 v -8 h 8 L 19,10 Z" />
+       transform="rotate(90,42.000043,42.000023)" />
     <path
        inkscape:connector-curvature="0"
-       d="m 11.00002,19.000066 h 2 a 6,6 135 0 1 6,-6 v -2 a 8,8 135 0 0 -8,8 z"
+       d="M 11,11 H 19 V 13 H 13 V 19 H 11 Z"
        id="rect4410-56-5-6-7"
        style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#39413d;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
        sodipodi:nodetypes="ccccccc"
-       transform="rotate(90,42.000043,42.000023)"
-       inkscape:path-effect="#path-effect23-0-6"
-       inkscape:original-d="m 11.00002,11.000066 v 8 h 2 v -6 h 6 v -2 z" />
+       transform="rotate(90,42.000043,42.000023)" />
   </g>
   <g
      id="decoration-topleft"
@@ -1668,30 +1650,24 @@
        sodipodi:nodetypes="cccccccc" />
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 0 a 8.99988,8.99988 135.00027 0 1 8.999945,-8.99986 l 9.5e-5,0 z"
+       d="M 19,10 H 17 L 10,17 V 19 H 19 Z"
        class="ColorScheme-Background"
        id="path63"
        style="color:#161a18;opacity:1;fill:#000000;fill-opacity:0.75;stroke:none"
-       sodipodi:nodetypes="ccccccc"
-       inkscape:path-effect="#path-effect16"
-       inkscape:original-d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 l 2e-5,-8.999925 9.00002,6.5e-5 z" />
+       sodipodi:nodetypes="ccccccc" />
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 h -6.5e-5 A 8.999955,8.999955 135.00006 0 0 10,19 v 0 l 2.00002,6.5e-5 h -1 a 8,8 135 0 1 8,-8 L 19,10 Z"
+       d="M 19,10 H 17 L 10,17 V 19 H 11 V 17.414 L 17.414,11 H 19 Z"
        id="path1"
        style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#0d0f0e;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
-       sodipodi:nodetypes="cccccccccc"
-       inkscape:path-effect="#path-effect18"
-       inkscape:original-d="m 19.00002,10.000065 h -9 L 10,19 l 2.00002,6.5e-5 h -1 v -8 h 8 v 0 L 19,10 Z" />
+       sodipodi:nodetypes="cccccccccc" />
     <path
        inkscape:connector-curvature="0"
-       d="m 11.00002,19.000066 h 2 a 6,6 135 0 1 6,-6 v -2 a 8,8 135 0 0 -8,8 z"
+       d="M 19,11 H 17.414 L 11,17.414 V 19 H 13 V 18.243 L 18.243,13 H 19 Z"
        id="rect4410-56-5-6-2"
        style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#39413d;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
        sodipodi:nodetypes="ccccccc"
-       transform="translate(0)"
-       inkscape:path-effect="#path-effect23-0-0"
-       inkscape:original-d="m 11.00002,11.000066 v 8 h 2 v -6 h 6 v -2 z" />
+       transform="translate(0)" />
   </g>
   <rect
      y="19"
@@ -1708,13 +1684,11 @@
      inkscape:label="mask-topright">
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 0 a 8.99988,8.99988 135.00027 0 1 8.999945,-8.99986 l 9.5e-5,0 z"
+       d="M 10,10 H 19 V 19 H 10 Z"
        class="ColorScheme-Background"
        id="path63-6-8"
        style="color:#161a18;opacity:0.8;fill:#121514;fill-opacity:1;stroke:none"
        sodipodi:nodetypes="ccccccc"
-       inkscape:path-effect="#path-effect16-6-3"
-       inkscape:original-d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 l 2e-5,-8.999925 9.00002,6.5e-5 z"
        transform="rotate(90,42.000043,42.000023)" />
   </g>
   <g
@@ -1747,13 +1721,11 @@
      inkscape:label="mask-topleft">
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 0 a 8.99988,8.99988 135.00027 0 1 8.999945,-8.99986 l 9.5e-5,0 z"
+       d="M 19,10 H 17 L 10,17 V 19 H 19 Z"
        class="ColorScheme-Background"
        id="path63-9"
        style="color:#161a18;opacity:0.8;fill:#121514;fill-opacity:1;stroke:none"
-       sodipodi:nodetypes="ccccccc"
-       inkscape:path-effect="#path-effect16-5"
-       inkscape:original-d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 l 2e-5,-8.999925 9.00002,6.5e-5 z" />
+       sodipodi:nodetypes="ccccccc" />
   </g>
   <g
      id="mask-bottomright"
@@ -1761,13 +1733,11 @@
      inkscape:label="mask-bottomright">
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 0 a 8.99988,8.99988 135.00027 0 1 8.999945,-8.99986 l 9.5e-5,0 z"
+       d="M 19,10 H 17 L 10,17 V 19 H 19 Z"
        class="ColorScheme-Background"
        id="path63-0-0"
        style="color:#161a18;opacity:0.8;fill:#121514;fill-opacity:1;stroke:none"
        sodipodi:nodetypes="ccccccc"
-       inkscape:path-effect="#path-effect16-2-4"
-       inkscape:original-d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 l 2e-5,-8.999925 9.00002,6.5e-5 z"
        transform="rotate(180,42.00001,42.000033)" />
   </g>
   <g
@@ -1800,13 +1770,11 @@
      inkscape:label="mask-bottomleft">
     <path
        inkscape:connector-curvature="0"
-       d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 0 a 8.99988,8.99988 135.00027 0 1 8.999945,-8.99986 l 9.5e-5,0 z"
+       d="M 10,10 H 19 V 19 H 10 Z"
        class="ColorScheme-Background"
        id="path63-3-7"
        style="color:#161a18;opacity:0.8;fill:#121514;fill-opacity:1;stroke:none"
        sodipodi:nodetypes="ccccccc"
-       inkscape:path-effect="#path-effect16-7-4"
-       inkscape:original-d="m 19.00002,10.000065 v 9 L 10,19 v -10e-6 l 2e-5,-8.999925 9.00002,6.5e-5 z"
        transform="rotate(-90,41.999977,42.000043)" />
   </g>
 </svg>
