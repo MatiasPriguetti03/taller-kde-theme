@@ -135,7 +135,8 @@ info "Decoración de ventanas biselada instalada: TallerDeco"
 
 rm -rf "$PLASMA_DIR/TallerPlasma"
 cp -r "$BASE_DIR/plasma/TallerPlasma" "$PLASMA_DIR/"
-info "Estilo de escritorio Plasma instalado: TallerPlasma"
+rm -f "$HOME/.cache/plasma_theme_TallerPlasma"*.kcache "$HOME/.cache/plasma-svgelements-TallerPlasma"*
+info "Estilo de escritorio Plasma instalado: TallerPlasma (caché SVG refrescada)"
 
 rm -rf "$KVANTUM_DIR/TallerKvantum"
 cp -r "$BASE_DIR/kvantum/TallerKvantum" "$KVANTUM_DIR/"
@@ -161,9 +162,13 @@ cp "$BASE_DIR/apps/taller-switch-accent.desktop" "$APP_DIR/"
 info "Íconos geométricos Panda + botón 1-clic 'Taller: Alternar Carril' instalados"
 
 # Cursores minimalistas Taller Facetado (24/32/48 px, Esmeralda + Ciruela)
+# Se enlazan también en ~/.icons/ porque plasma-apply-cursortheme/libxcursor busca allí por defecto
 rm -rf "$HOME/.local/share/icons/TallerCursor" "$HOME/.local/share/icons/TallerCursorPlum"
 cp -a "$BASE_DIR/cursors/TallerCursor" "$HOME/.local/share/icons/"
 cp -a "$BASE_DIR/cursors/TallerCursorPlum" "$HOME/.local/share/icons/"
+mkdir -p "$HOME/.icons"
+ln -sfn "$HOME/.local/share/icons/TallerCursor" "$HOME/.icons/TallerCursor"
+ln -sfn "$HOME/.local/share/icons/TallerCursorPlum" "$HOME/.icons/TallerCursorPlum"
 info "Cursores minimalistas instalados: TallerCursor + TallerCursorPlum"
 
 # 4. Instalar Rofi, Konsole, Fastfetch y Starship

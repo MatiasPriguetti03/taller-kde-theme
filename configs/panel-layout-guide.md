@@ -1,49 +1,52 @@
 # Barra Superior y Dock — Identidad "Taller Facetado" (CachyOS KDE Plasma 6)
 
-Para que la barra superior y el dock no se vean genéricos sino parte directa del sistema de **Panda Designs** (*biseles a 45°, rombos `◆`, filetes de 1 px y doble carril Esmeralda/Ciruela*), `TallerPlasma` ya trae biseles reales en `panel-background.svgz`, popups con filete de acento en `dialogs/background.svgz` e indicadores rombo en `tasks.svgz`.
+Para que la barra superior y el dock no se vean genéricos sino parte directa del sistema de **Panda Designs** (*biseles a 45°, rombos `◆`, filetes de 1 px y doble carril Esmeralda/Ciruela*), `TallerPlasma` ya trae biseles reales en `panel-background.svgz`, popups con filete de acento en `dialogs/background.svgz` e indicadores biselados con barra de acento en `tasks.svgz`.
 
 ---
 
-## 1. Barra Superior — "Cabecera en 3 Islas" (30 px)
+## 1. Barra Superior — "Cabecera en 3 Islas" (34 px)
 
-En lugar de una tira plana genérica de punta a punta, dividila en **3 cápsulas flotantes** separadas por espaciadores:
+Para lograr **biseles reales a 45° y borde dinámico de 1 px (Esmeralda / Ciruela)** en las 3 islas sin depender de plugins externos, la forma recomendada en **KDE Plasma 6** es crear **3 paneles superiores flotantes separados** con `Ajustar al contenido` (`Fit content`), altura `34 px` y `Flotante: Activado`:
 
-- **Isla Izquierda (Marca + Contexto):**
-  - **Lanzador de aplicaciones** con tu ícono vectorial geométrico: `~/.local/share/icons/TallerFacetado/taller-panda-active.svg` (cambia automáticamente entre facetas esmeralda y ciruela al usar `switch-accent.sh`).
-  - **Menú Global** (`Global Menu`) o título de ventana activa en `JetBrainsMono Nerd Font`.
-- **Isla Central (Placa Horaria + Escritorios):**
-  - **Paginador de escritorios** (`Pager`) compacto.
-  - **Reloj digital** con formato personalizado: `ddd d MMM  ◆  HH:mm` en `Archivo SemiBold`.
-- **Isla Derecha (Telemetría + Bandeja):**
-  - Monitor compacto CPU/RAM + **Bandeja del sistema** (`System Tray`).
-  - Botón 1-clic **Taller: Alternar Carril** (icono `◈`, alterna Esmeralda ↔ Ciruela).
+- **Isla Izquierda (Alineación: Izquierda):**
+  - **Lanzador de aplicaciones** (`Kickoff`) con tu ícono vectorial geométrico `~/.local/share/icons/TallerFacetado/taller-panda-active.svg` (cambia automáticamente entre facetas esmeralda y ciruela al usar `taller-switch-accent`) y etiqueta `TALLER`.
+  - **Menú Global** (`Global Menu`).
+- **Isla Central (Alineación: Centro):**
+  - **Paginador de escritorios** (`Pager`) compacto *(se muestra automáticamente al tener más de 1 escritorio virtual)*.
+  - **Reloj digital** con formato personalizado: `ddd d MMM  ◆  HH:mm` en `Archivo SemiBold` (`10 pt`).
+- **Isla Derecha (Alineación: Derecha):**
+  - **Bandeja del sistema** (`System Tray`).
 
-### Cómo activarla en 30 segundos
-1. En el panel superior: clic derecho → **Mostrar configuración del panel** → Altura `30 px`, Flotante `Desactivado` (o `Activado` si usás las 3 islas).
-2. Instalá **Panel Colorizer** desde *Obtener nuevos elementos gráficos* y aplicá los valores de [`configs/panel-colorizer-topbar.json`](panel-colorizer-topbar.json):
-   - Desactivá el fondo nativo del panel para que cada grupo de widgets flote como **isla obsidiana translúcida con filete `#39413d` de 1 px** y borde activo al pasar el puntero en el color del carril.
-   - Si preferís no instalar Panel Colorizer, dejá el fondo nativo de `TallerPlasma` (ya aplica obsidiana translúcida + filete inferior de 1 px con acento dinámico sobre el `*-topblur.png`).
+> **Nota técnica (Plasma 6):** `TallerPlasma` incluye `panel-background.svgz`, `tasks.svgz` y `dialogs/background.svgz` dentro de `widgets/`, `translucent/widgets/` y `solid/widgets/` para evitar que Plasma 6 haga fallback al estilo redondeado de Breeze en paneles translúcidos. Además, las sombras de esquina se limpiaron para eliminar artefactos cuadrados y costuras internas en las esquinas de `10×10`.
+
+### Alternativa con un solo panel (Panel Colorizer)
+Si preferís un único panel superior continuo simulando 3 islas rectangulares, podés usar **Panel Colorizer** con [`configs/panel-colorizer-topbar.json`](panel-colorizer-topbar.json) (requiere el paquete compilado con plugin C++ en Plasma 6).
 
 ---
 
-## 2. Dock Flotante — "Placa del Taller" (48 px)
+## 2. Dock Flotante — "Placa del Taller" (52 px)
 
-El dock abandona por completo el rectángulo redondeado genérico: **usa directamente el `panel-background.svgz` biselado de `TallerPlasma`**, que corta a 45° las esquinas arriba-izquierda y abajo-derecha (exactamente como las ventanas `TallerDeco`), dibuja un filete superior en tu color de acento y usa **rombos (`◆` / `◇`)** en `tasks.svgz` para las apps activas y abiertas.
+El dock abandona por completo el rectángulo redondeado genérico: **usa directamente el `panel-background.svgz` biselado de `TallerPlasma`**, que corta a 45° las esquinas arriba-izquierda y abajo-derecha (exactamente como las ventanas `TallerDeco`), dibuja un borde completo de `1 px` en tu color de acento dinámico y usa indicadores biselados en `tasks.svgz` con margen interno de `2 px` y barra inferior continua de `2 px` (sin rombos duplicados al estirarse):
+- **App activa:** marco biselado brillante + tinte translúcido + barra inferior de `2 px`.
+- **App abierta sin foco:** marco mineral sutil + barra inferior de acento.
+- **Hover:** marco biselado iluminado con tinte papel suave.
+- **Minimizada:** barra inferior gris mineral.
+- **Atención:** marco y barra en mostaza (`#e2b13c`).
 
 1. Clic derecho en el escritorio → **Añadir panel → Panel vacío** (Abajo):
    - **Alineación**: Centro · **Ancho**: `Ajustar al contenido` (`Fit content`)
-   - **Altura**: `48 px` · **Flotante**: `Activado`
+   - **Altura**: `52 px` · **Flotante**: `Activado`
    - **Visibilidad**: `Esquivar ventanas` (`Dodge windows`)
    - **Opacidad**: `Translúcida` (dejar el fondo nativo de `TallerPlasma` activo — **no** taparlo con bordes redondeados).
-2. **Estructura en 3 zonas con separadores de margen:**
-   - **Zona 1 — Taller y Dev:** `Icons-Only Task Manager` (Dolphin, Konsole, Zen/Navegador, IDE, Bambu Studio / diseño).
+2. **Estructura con separador de margen:**
+   - **Zona 1 — Taller y Dev:** `Icons-Only Task Manager` (Dolphin, Konsole, Navegador, IDE, etc.).
    - **Separador** (`Margins Separator`).
-   - **Zona 2 — Acción rápida:** Lanzador **Rofi** + **Taller: Alternar Carril** (`taller-switch-accent.desktop`, ícono `◈` que cambia todo el escritorio entre Esmeralda y Ciruela con un clic).
-   - **Zona 3 — Utilidades:** Papelera o acceso directo a tu carpeta de proyectos.
+   - **Zona 2 — Acción rápida:** **Taller: Alternar Carril** (`taller-switch-accent.desktop`, ícono `◈` que cambia todo el escritorio entre Esmeralda y Ciruela con un clic).
 
 ---
 
-## 3. Tiling y Vidrio (Krohnkite + Better Blur)
-- **Krohnkite (Plasma 6):** *Preferencias del sistema → Scripts de KWin* → gaps `10 px` (deja respirar los biseles a 45° de `TallerDeco` y el dock flotante).
-- **Better Blur (`kwin-effects-forceblur`):** pegá las clases de [`configs/better-blur-classes.txt`](better-blur-classes.txt). Blur `10–12`, ruido `1`.
-- **Íconos monocromáticos:** **YAMIS (Yet Another Monochrome Icon Set)** para que el contraste de los rombos de acento destaque limpio.
+## 3. Ventanas, Vidrio e Íconos
+- **Ventanas con mouse (sin tiling forzado):** Plasma 6 trae zonas de mosaico nativas activables solo cuando querés arrastrando una ventana con **`Shift + mouse`** (podés personalizar las zonas con `Meta+T`).
+- **Tiling dinámico opcional (Krohnkite):** si preferís tiling automático por teclado, activá **Krohnkite** en *Preferencias del sistema → Scripts de KWin* con gaps de `10 px`.
+- **Better Blur (`kwin-effects-forceblur` / `better-blur-dx`):** pegá las clases de [`configs/better-blur-classes.txt`](better-blur-classes.txt). Blur `10–12`, ruido `1`.
+- **Íconos monocromáticos:** **YAMIS (Yet Another Monochrome Icon Set)** en `~/.local/share/icons/yet-another-monochrome-icon-set` para que herede el esquema de color activo y destaque limpio sobre los paneles obsidiana.
