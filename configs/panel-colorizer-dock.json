@@ -10,7 +10,7 @@
     "panel": {
       "normal": {
         "enabled": false,
-        "comment": "Dejar el fondo nativo de TallerPlasma activo para conservar los biseles reales a 45° arriba-izquierda y abajo-derecha y los indicadores rombo de tasks.svgz"
+        "comment": "Dejar el fondo nativo de TallerPlasma activo para conservar los biseles reales a 45° arriba-izquierda y abajo-derecha y los indicadores de línea de tasks.svgz"
       }
     },
     "widgets": {

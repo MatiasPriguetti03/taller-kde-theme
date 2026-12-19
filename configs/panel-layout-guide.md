@@ -1,6 +1,6 @@
 # Barra Superior y Dock — Identidad "Taller Facetado" (CachyOS KDE Plasma 6)
 
-Para que la barra superior y el dock no se vean genéricos sino parte directa del sistema de **Panda Designs** (*biseles a 45°, rombos `◆`, filetes de 1 px y doble carril Esmeralda/Ciruela*), `TallerPlasma` ya trae biseles reales en `panel-background.svgz`, popups con filete de acento en `dialogs/background.svgz` e indicadores biselados con barra de acento en `tasks.svgz`.
+Para que la barra superior y el dock no se vean genéricos sino parte directa del sistema de **Panda Designs** (*biseles a 45°, rombos `◆`, filetes de 1 px y doble carril Esmeralda/Ciruela*), `TallerPlasma` ya trae biseles reales en `panel-background.svgz`, popups con filete de acento en `dialogs/background.svgz` e indicadores de tarea limpios (línea de `2 px` sin cajas) en `tasks.svgz`.
 
 ---
 
@@ -26,12 +26,12 @@ Si preferís un único panel superior continuo simulando 3 islas rectangulares, 
 
 ## 2. Dock Flotante — "Placa del Taller" (52 px)
 
-El dock abandona por completo el rectángulo redondeado genérico: **usa directamente el `panel-background.svgz` biselado de `TallerPlasma`**, que corta a 45° las esquinas arriba-izquierda y abajo-derecha (exactamente como las ventanas `TallerDeco`), dibuja un borde completo de `1 px` en tu color de acento dinámico y usa indicadores biselados en `tasks.svgz` con margen interno de `2 px` y barra inferior continua de `2 px` (sin rombos duplicados al estirarse):
-- **App activa:** marco biselado brillante + tinte translúcido + barra inferior de `2 px`.
-- **App abierta sin foco:** marco mineral sutil + barra inferior de acento.
-- **Hover:** marco biselado iluminado con tinte papel suave.
-- **Minimizada:** barra inferior gris mineral.
-- **Atención:** marco y barra en mostaza (`#e2b13c`).
+El dock abandona por completo el rectángulo redondeado genérico: **usa directamente el `panel-background.svgz` biselado de `TallerPlasma`**, que corta a 45° las esquinas arriba-izquierda y abajo-derecha (exactamente como las ventanas `TallerDeco`), dibuja un borde completo de `1 px` en tu color de acento dinámico y en `tasks.svgz` marca las ventanas con una línea de `2 px` en el borde, sin cajas, para que las apps abiertas y las fijadas se vean parejas:
+- **App con foco:** tinte biselado suave del acento + línea en el acento claro del carril (`ButtonHover`: `#68a078` / `#c4569a`).
+- **App abierta sin foco:** solo una línea papel al 45 %.
+- **Hover:** tinte papel muy leve con el bisel a 45°.
+- **Minimizada:** línea papel al 22 %.
+- **Atención:** tinte y línea en mostaza (`#e2b13c`).
 
 1. Clic derecho en el escritorio → **Añadir panel → Panel vacío** (Abajo):
    - **Alineación**: Centro · **Ancho**: `Ajustar al contenido` (`Fit content`)
@@ -39,7 +39,7 @@ El dock abandona por completo el rectángulo redondeado genérico: **usa directa
    - **Visibilidad**: `Esquivar ventanas` (`Dodge windows`)
    - **Opacidad**: `Translúcida` (dejar el fondo nativo de `TallerPlasma` activo — **no** taparlo con bordes redondeados).
 2. **Estructura con separador de margen:**
-   - **Zona 1 — Taller y Dev:** `Icons-Only Task Manager` (Dolphin, Konsole, Navegador, IDE, etc.).
+   - **Zona 1 — Taller y Dev:** `Icons-Only Task Manager` (Dolphin, Konsole, Navegador, IDE, etc.). Fijá las apps **dentro** del gestor de tareas (clic derecho en la app abierta → *Fijar en el gestor de tareas*), no como widgets de ícono sueltos: un ícono suelto no sabe si la app está abierta, la duplica en el dock y al hacer clic abre otra instancia.
    - **Separador** (`Margins Separator`).
    - **Zona 2 — Acción rápida:** **Taller: Alternar Carril** (`taller-switch-accent.desktop`, ícono `◈` que cambia todo el escritorio entre Esmeralda y Ciruela con un clic).
 
