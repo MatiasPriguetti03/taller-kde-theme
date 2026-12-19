@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "org.taller.panda",
+        "Name": "Taller · Panda de foco",
+        "Description": "Pomodoro: cada bloque terminado enciende una faceta del panda",
+        "Icon": "chronometer",
+        "Authors": [{ "Name": "Taller" }],
+        "Category": "Utilities",
+        "License": "GPL-2.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
