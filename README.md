@@ -33,6 +33,8 @@ Igual que el sistema de diseño del taller, podés alternar en un segundo entre 
 ./switch-accent.sh plum
 ```
 
+El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema `TallerPlasma` hereda el esquema activo), a Kvantum (`TallerKvantum` / `TallerKvantumPlum`, que el instalador genera con `scripts/make-plum-kvantum.sh`), a Rofi y a Fastfetch. Las apps que ya estaban abiertas toman el nuevo Kvantum al reabrirlas. La decoración de ventanas no cambia: maximizar en esmeralda y cerrar en ciruela son la firma del panda en los dos carriles.
+
 ---
 
 ## Qué incluye este paquete
@@ -68,6 +70,8 @@ Seguí la guía corta en [`configs/panel-layout-guide.md`](configs/panel-layout-
 ```bash
 python3 scripts/apply-progressive-blur.py mi-fondo.jpg mi-fondo-topblur.png
 ```
+
+El radio del blur escala con el ancho de la imagen, así que el resultado se ve igual en 1080p que en 4K. Los wallpapers incluidos miden 1344×756: para pantallas 1440p o 4K conviene re-exportarlos desde el original a 3840×2160 y regenerar los `-topblur.png` con este script.
 
 ---
 

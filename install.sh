@@ -139,7 +139,8 @@ info "Estilo de escritorio Plasma instalado: TallerPlasma"
 
 rm -rf "$KVANTUM_DIR/TallerKvantum"
 cp -r "$BASE_DIR/kvantum/TallerKvantum" "$KVANTUM_DIR/"
-info "Tema Kvantum translúcido instalado: TallerKvantum"
+"$BASE_DIR/scripts/make-plum-kvantum.sh" "$BASE_DIR/kvantum/TallerKvantum" "$KVANTUM_DIR" >/dev/null
+info "Tema Kvantum translúcido instalado: TallerKvantum + TallerKvantumPlum"
 
 cp "$BASE_DIR/wallpapers/"* "$WALLPAPER_DIR/"
 info "Wallpapers instalados en $WALLPAPER_DIR"
