@@ -16,8 +16,8 @@ Para lograr **biseles reales a 45° y borde dinámico de 1 px (Esmeralda / Cirue
   - **Reloj digital** con formato personalizado: `ddd d MMM  ◆  HH:mm` en `Archivo SemiBold` (`10 pt`).
   - **Notificaciones** (`org.kde.plasma.notifications`): campana / No Molestar en el extremo de la isla central.
 - **Isla Derecha (Alineación: Derecha):**
-  - **Taller · Centro de control** (`org.taller.control`): píldora compacta (micrófono solo si está en uso/muteado, volumen con scroll, red + VPN, Bluetooth + batería de periféricos, Caffeine y layout `US`/`ES`) y menú **Quick Settings** facetado al hacer clic.
-  - **Bandeja del sistema** (`System Tray`) reducida a lo residual (apps en segundo plano como Discord/Steam/Bitwarden).
+  - **Bandeja del sistema** (`System Tray`) colapsada a una flechita discreta (todos los íconos de apps en segundo plano como Discord/Steam/Claude/portapapeles quedan ocultos hasta hacer clic).
+  - **Taller · Centro de control** (`org.taller.control`): botón minimalista de switches (con micro-animación, rueda de volumen y badge de micrófono solo cuando está en uso/muteado) que despliega un panel modular sin scroll con toggles (Wi-Fi/Ethernet, Bluetooth con lista y batería, No Molestar, Caffeine), Audio/Salidas/Micrófono, Brillo + Luz nocturna, atajos editables (`~/.config/taller-control/shortcuts.json`), teclado `US`/`ES`, Bloquear y botón protagonista **APAGAR**. También se abre automáticamente llevando el cursor a la esquina superior derecha mediante el script de KWin `taller-control-edge` (o con `Meta+Shift+C`).
 
 > **Nota técnica (Plasma 6):** `TallerPlasma` incluye `panel-background.svgz`, `tasks.svgz` y `dialogs/background.svgz` dentro de `widgets/`, `translucent/widgets/` y `solid/widgets/` para evitar que Plasma 6 haga fallback al estilo redondeado de Breeze en paneles translúcidos. Además, las sombras de esquina se limpiaron para eliminar artefactos cuadrados y costuras internas en las esquinas de `10×10`.
 

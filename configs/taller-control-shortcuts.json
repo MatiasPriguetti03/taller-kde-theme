@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Captura",
+    "icon": "spectacle",
+    "command": "spectacle -r"
+  },
+  {
+    "label": "Terminal",
+    "icon": "utilities-terminal",
+    "command": "konsole"
+  },
+  {
+    "label": "Archivos",
+    "icon": "system-file-manager",
+    "command": "dolphin"
+  },
+  {
+    "label": "Monitor",
+    "icon": "utilities-system-monitor",
+    "command": "plasma-systemmonitor"
+  }
+]
