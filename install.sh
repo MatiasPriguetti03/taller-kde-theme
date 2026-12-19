@@ -79,7 +79,7 @@ if ! $SKIP_DEPS && command -v pacman >/dev/null 2>&1; then
     step "1. Dependencias base para CachyOS / Arch Linux"
     PKGS_TO_INSTALL=()
     command -v kvantummanager >/dev/null 2>&1 || PKGS_TO_INSTALL+=(kvantum)
-    command -v rofi >/dev/null 2>&1           || PKGS_TO_INSTALL+=(rofi-wayland)
+    command -v rofi >/dev/null 2>&1           || PKGS_TO_INSTALL+=(rofi)
     command -v fastfetch >/dev/null 2>&1      || PKGS_TO_INSTALL+=(fastfetch)
     command -v starship >/dev/null 2>&1       || PKGS_TO_INSTALL+=(starship)
     fc-list | grep -qi "JetBrainsMono"        || PKGS_TO_INSTALL+=(ttf-jetbrains-mono-nerd)
@@ -250,11 +250,12 @@ if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [[ -f "$SELECTED_WA
     plasma-apply-wallpaperimage "$SELECTED_WALL" && info "Wallpaper aplicado: $(basename "$SELECTED_WALL")"
 fi
 
-# Recargar KWin sin cerrar sesión
+# Recargar KWin y caché de aplicaciones sin cerrar sesión
 if command -v qdbus6 >/dev/null 2>&1; then
     qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
     info "KWin recargado."
 fi
+command -v kbuildsycoca6 >/dev/null 2>&1 && kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
 
 # 6. Extras opcionales para CachyOS (Krohnkite Plasma 6 + Better Blur)
 step "6. Extras recomendados para Plasma 6 (Krohnkite Tiling + Better Blur)"
