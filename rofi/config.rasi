@@ -1,0 +1,137 @@
+/* Taller Facetado — Rofi Launcher Theme (CachyOS KDE Plasma 6)
+ * Identidad: Obsidiana mineral, verde esmeralda (#4f7b5c) y ciruela (#a33d7c)
+ * Tipografia: Archivo + JetBrainsMono Nerd Font
+ */
+
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    display-drun: "◆ APPS";
+    display-run: "◆ CMD";
+    display-window: "◆ WIN";
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font 11";
+    icon-theme: "YAMIS";
+    terminal: "konsole";
+}
+
+* {
+    obsidian:       rgba(17, 20, 19, 90%);
+    surface:        rgba(28, 33, 30, 88%);
+    hairline:       #39413d;
+    emerald:        #4f7b5c;
+    emerald-soft:   rgba(79, 123, 92, 24%);
+    emerald-bright: #68a078;
+    plum:           #a33d7c;
+    plum-bright:    #c4569a;
+    paper:          #eef0ec;
+    cream:          #f5eddb;
+    muted:          #848d87;
+
+    background-color: transparent;
+    text-color:       @paper;
+}
+
+window {
+    width:            560px;
+    background-color: @obsidian;
+    border:           1px solid;
+    border-color:     @emerald;
+    border-radius:    2px;
+    padding:          0px;
+}
+
+mainbox {
+    spacing:          12px;
+    padding:          18px;
+    children:         [ "inputbar", "listview", "mode-switcher" ];
+}
+
+inputbar {
+    background-color: @surface;
+    border:           1px solid;
+    border-color:     @hairline;
+    border-radius:    2px;
+    padding:          10px 14px;
+    spacing:          10px;
+    children:         [ "prompt", "entry" ];
+}
+
+prompt {
+    text-color:       @plum-bright;
+    font:             "Archivo SemiBold 11";
+}
+
+entry {
+    placeholder:       "Buscar en el taller...";
+    placeholder-color: @muted;
+    text-color:        @cream;
+    cursor:            text;
+}
+
+listview {
+    lines:            7;
+    columns:          1;
+    fixed-height:     true;
+    spacing:          4px;
+    scrollbar:        true;
+}
+
+scrollbar {
+    width:            3px;
+    handle-width:     3px;
+    handle-color:     @emerald;
+    background-color: rgba(57, 65, 61, 35%);
+    margin:           0px 0px 0px 8px;
+}
+
+element {
+    padding:          10px 12px;
+    spacing:          12px;
+    border-radius:    2px;
+    border:           1px solid;
+    border-color:     transparent;
+    children:         [ "element-icon", "element-text" ];
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @paper;
+}
+
+element selected.normal {
+    background-color: @emerald-soft;
+    border-color:     @emerald;
+    text-color:       @cream;
+}
+
+element-icon {
+    size:             22px;
+    vertical-align:   0.5;
+}
+
+element-text {
+    vertical-align:   0.5;
+    text-color:       inherit;
+}
+
+mode-switcher {
+    spacing:          8px;
+}
+
+button {
+    padding:          7px 10px;
+    background-color: @surface;
+    border:           1px solid;
+    border-color:     @hairline;
+    border-radius:    2px;
+    text-color:       @muted;
+    font:             "Archivo SemiBold 10";
+}
+
+button selected {
+    background-color: @emerald;
+    border-color:     @emerald-bright;
+    text-color:       @cream;
+}

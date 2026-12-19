@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Matias Priguetti (Panda Designs)"
+            }
+        ],
+        "Description": "45-degree chamfered obsidian, emerald and plum Aurorae window decoration",
+        "Id": "TallerDeco",
+        "License": "MIT",
+        "Name": "TallerDeco",
+        "Version": "1.0"
+    }
+}

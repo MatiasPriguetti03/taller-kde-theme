@@ -1,0 +1,46 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "auto",
+    "source": "~/.config/fastfetch/panda-emblem.png",
+    "width": 26,
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": "  ◆  ",
+    "color": {
+      "keys": "#68a078",
+      "title": "#c4569a",
+      "separator": "#4f7b5c"
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "format": "{#38;2;245;237;219}{user-name}{#38;2;196;86;154}@{#38;2;104;160;120}{host-name}"
+    },
+    {
+      "type": "custom",
+      "format": "{#38;2;57;65;61}────────────────────────────────────────"
+    },
+    { "type": "os",       "key": "OS      " },
+    { "type": "kernel",   "key": "KERNEL  " },
+    { "type": "de",       "key": "DE      " },
+    { "type": "wm",       "key": "WM      " },
+    { "type": "shell",    "key": "SHELL   " },
+    { "type": "terminal", "key": "TERM    " },
+    { "type": "cpu",      "key": "CPU     " },
+    { "type": "gpu",      "key": "GPU     " },
+    { "type": "memory",   "key": "RAM     " },
+    { "type": "uptime",   "key": "UPTIME  " },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "diamond"
+    }
+  ]
+}

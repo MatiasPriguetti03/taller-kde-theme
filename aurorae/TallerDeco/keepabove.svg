@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="100" viewBox="0 0 44 100">
+  <g id="active-center" transform="translate(0,0)">
+    <rect x="0" y="0" width="44" height="13" fill="none"/>
+    <polygon points="4,1 43,1 43,9 40,12 1,12 1,4" fill="#2b322e" stroke="#e2b13c" stroke-width="0.9"/>
+    <polygon points="4.6,1.6 42.4,1.6 42.4,8.6 39.6,11.4 1.6,11.4 1.6,4.4" fill="none" stroke="#eef0ec" stroke-opacity="0.14" stroke-width="0.5"/>
+    
+  </g>
+  <g id="hover-center" transform="translate(0,20)">
+    <rect x="0" y="0" width="44" height="13" fill="none"/>
+    <polygon points="4,1 43,1 43,9 40,12 1,12 1,4" fill="#e2b13c" stroke="#f5eddb" stroke-width="0.9"/>
+    <polygon points="4.6,1.6 42.4,1.6 42.4,8.6 39.6,11.4 1.6,11.4 1.6,4.4" fill="none" stroke="#eef0ec" stroke-opacity="0.35" stroke-width="0.5"/>
+    <polygon points="22,3.5 25,6.5 22,9.5 19,6.5" fill="#f5eddb" opacity="0.92"/>
+  </g>
+  <g id="pressed-center" transform="translate(0,40)">
+    <rect x="0" y="0" width="44" height="13" fill="none"/>
+    <polygon points="4,1 43,1 43,9 40,12 1,12 1,4" fill="#9c7822" stroke="#e2b13c" stroke-width="0.9"/>
+    <polygon points="4.6,1.6 42.4,1.6 42.4,8.6 39.6,11.4 1.6,11.4 1.6,4.4" fill="none" stroke="#eef0ec" stroke-opacity="0.08" stroke-width="0.5"/>
+    <polygon points="22,3.5 25,6.5 22,9.5 19,6.5" fill="#f5eddb" opacity="0.92"/>
+  </g>
+  <g id="inactive-center" transform="translate(0,60)">
+    <rect x="0" y="0" width="44" height="13" fill="none"/>
+    <polygon points="4,1 43,1 43,9 40,12 1,12 1,4" fill="#212624" stroke="#333b37" stroke-width="0.9"/>
+    <polygon points="4.6,1.6 42.4,1.6 42.4,8.6 39.6,11.4 1.6,11.4 1.6,4.4" fill="none" stroke="#eef0ec" stroke-opacity="0.06" stroke-width="0.5"/>
+    
+  </g>
+  <g id="deactivated-center" transform="translate(0,80)">
+    <rect x="0" y="0" width="44" height="13" fill="none"/>
+    <polygon points="4,1 43,1 43,9 40,12 1,12 1,4" fill="#1a1e1c" stroke="#262b28" stroke-width="0.9"/>
+    <polygon points="4.6,1.6 42.4,1.6 42.4,8.6 39.6,11.4 1.6,11.4 1.6,4.4" fill="none" stroke="#eef0ec" stroke-opacity="0.04" stroke-width="0.5"/>
+    
+  </g>
+</svg>

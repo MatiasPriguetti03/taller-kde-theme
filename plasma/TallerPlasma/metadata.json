@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Matias Priguetti (Panda Designs)"
+            }
+        ],
+        "Category": "",
+        "Description": "Taller Facetado \u2014 Obsidian, Emerald & Plum translucent theme for KDE Plasma 6",
+        "EnabledByDefault": true,
+        "Id": "TallerPlasma",
+        "License": "MIT",
+        "Name": "TallerPlasma",
+        "Version": "1.0",
+        "Website": "https://github.com/MatiasPriguetti03/taller-kde-theme"
+    },
+    "X-Plasma-API": "5.0"
+}

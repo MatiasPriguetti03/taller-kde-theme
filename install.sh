@@ -1,0 +1,251 @@
+#!/usr/bin/env bash
+# =============================================================================
+# Taller Facetado — Instalador para CachyOS / Arch Linux (KDE Plasma 6)
+# Identidad visual: Obsidiana mineral, Verde Esmeralda (#4f7b5c) y Ciruela (#a33d7c)
+# =============================================================================
+set -euo pipefail
+
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Colores ANSI (paleta Taller Facetado)
+C_EMERALD='\033[38;2;104;160;120m'
+C_PLUM='\033[38;2;196;86;154m'
+C_MUSTARD='\033[38;2;226;177;60m'
+C_MUTED='\033[38;2;132;141;135m'
+C_CREAM='\033[38;2;245;237;219m'
+C_RESET='\033[0m'
+
+info()  { echo -e "${C_EMERALD}◆${C_RESET} $*"; }
+step()  { echo -e "\n${C_PLUM}▸${C_RESET} ${C_CREAM}$*${C_RESET}"; }
+warn()  { echo -e "${C_MUSTARD}◇${C_RESET} $*"; }
+muted() { echo -e "${C_MUTED}  $*${C_RESET}"; }
+
+AUTO_YES=false
+SKIP_DEPS=false
+WALLPAPER_CHOICE="obsidian"
+
+for arg in "$@"; do
+    case "$arg" in
+        -y|--yes)       AUTO_YES=true ;;
+        --skip-deps)    SKIP_DEPS=true ;;
+        --panda)        WALLPAPER_CHOICE="panda" ;;
+        --obsidian)     WALLPAPER_CHOICE="obsidian" ;;
+        -h|--help)
+            echo "Uso: ./install.sh [--yes] [--skip-deps] [--obsidian|--panda]"
+            echo "  --yes         Aceptar defaults sin preguntar"
+            echo "  --skip-deps   Omitir instalación de paquetes con pacman/paru"
+            echo "  --obsidian    Usar fondo Taller Obsidian TopBlur (default)"
+            echo "  --panda       Usar fondo Taller Panda Studio TopBlur"
+            exit 0
+            ;;
+    esac
+done
+
+ask_yn() {
+    local prompt="$1"
+    local default="${2:-N}"
+    if $AUTO_YES; then
+        [[ "$default" == "Y" ]] && return 0 || return 1
+    fi
+    local hint="[y/N]"
+    [[ "$default" == "Y" ]] && hint="[Y/n]"
+    read -r -p "$(echo -e "${C_MUSTARD}?${C_RESET} ${prompt} ${hint}: ")" ans
+    ans="${ans:-$default}"
+    [[ "$ans" =~ ^[YySs]$ ]]
+}
+
+backup_file() {
+    local target="$1"
+    if [[ -f "$target" ]]; then
+        local bak="${target}.bak.$(date +%Y%m%d-%H%M%S)"
+        cp "$target" "$bak"
+        muted "Respaldo guardado en: $bak"
+    fi
+}
+
+echo -e "${C_EMERALD}╔══════════════════════════════════════════════════════════╗${C_RESET}"
+echo -e "${C_EMERALD}║${C_RESET}  ${C_CREAM}TALLER FACETADO${C_RESET} ${C_PLUM}◆${C_RESET} ${C_MUTED}KDE Plasma 6 Theme for CachyOS${C_RESET}       ${C_EMERALD}║${C_RESET}"
+echo -e "${C_EMERALD}╚══════════════════════════════════════════════════════════╝${C_RESET}"
+
+# Detectar gestor de paquetes (CachyOS trae pacman + paru por defecto)
+AUR_HELPER=""
+if command -v paru >/dev/null 2>&1; then
+    AUR_HELPER="paru"
+elif command -v yay >/dev/null 2>&1; then
+    AUR_HELPER="yay"
+fi
+
+if ! $SKIP_DEPS && command -v pacman >/dev/null 2>&1; then
+    step "1. Dependencias base para CachyOS / Arch Linux"
+    PKGS_TO_INSTALL=()
+    command -v kvantummanager >/dev/null 2>&1 || PKGS_TO_INSTALL+=(kvantum)
+    command -v rofi >/dev/null 2>&1           || PKGS_TO_INSTALL+=(rofi-wayland)
+    command -v fastfetch >/dev/null 2>&1      || PKGS_TO_INSTALL+=(fastfetch)
+    command -v starship >/dev/null 2>&1       || PKGS_TO_INSTALL+=(starship)
+    fc-list | grep -qi "JetBrainsMono"        || PKGS_TO_INSTALL+=(ttf-jetbrains-mono-nerd)
+
+    if (( ${#PKGS_TO_INSTALL[@]} > 0 )); then
+        info "Paquetes recomendados faltantes: ${PKGS_TO_INSTALL[*]}"
+        if ask_yn "¿Instalar estos paquetes con pacman ahora?" "Y"; then
+            sudo pacman -S --needed --noconfirm "${PKGS_TO_INSTALL[@]}"
+        else
+            warn "Instalación de paquetes omitida. Podés instalarlos luego con: sudo pacman -S ${PKGS_TO_INSTALL[*]}"
+        fi
+    else
+        info "Todas las dependencias base (kvantum, rofi, fastfetch, starship, JetBrainsMono) ya están instaladas."
+    fi
+fi
+
+# 2. Tipografía Archivo (identidad Panda Designs)
+step "2. Tipografía Archivo + JetBrainsMono"
+FONT_DIR="$HOME/.local/share/fonts"
+mkdir -p "$FONT_DIR/Archivo"
+if ! fc-list | grep -qi "Archivo"; then
+    info "Descargando tipografía Archivo Variable..."
+    TMP_FONT="$(mktemp -d)"
+    if curl -fsSL "https://github.com/Omnibus-Type/Archivo/raw/master/fonts/variable/Archivo%5Bwdth%2Cwght%5D.ttf" -o "$TMP_FONT/Archivo-Variable.ttf" 2>/dev/null; then
+        cp "$TMP_FONT/Archivo-Variable.ttf" "$FONT_DIR/Archivo/"
+        fc-cache -f "$FONT_DIR" >/dev/null 2>&1 || true
+        info "Archivo Variable instalada en $FONT_DIR/Archivo/"
+    else
+        warn "No se pudo descargar Archivo automáticamente. Podés instalarla desde AUR: ${AUR_HELPER:-paru} -S ttf-archivo"
+    fi
+    rm -rf "$TMP_FONT"
+else
+    info "Fuente Archivo ya disponible en el sistema."
+fi
+
+# 3. Instalar componentes KDE Plasma 6
+step "3. Instalando tema KDE Plasma 6 (Colores, Aurorae, Plasma, Kvantum)"
+COLOR_DIR="$HOME/.local/share/color-schemes"
+AURORAE_DIR="$HOME/.local/share/aurorae/themes"
+PLASMA_DIR="$HOME/.local/share/plasma/desktoptheme"
+KVANTUM_DIR="$HOME/.config/Kvantum"
+WALLPAPER_DIR="$HOME/.local/share/wallpapers/TallerFacetado"
+
+mkdir -p "$COLOR_DIR" "$AURORAE_DIR" "$PLASMA_DIR" "$KVANTUM_DIR" "$WALLPAPER_DIR"
+
+cp "$BASE_DIR/colors/TallerFacetado.colors" "$COLOR_DIR/"
+cp "$BASE_DIR/colors/TallerPlum.colors" "$COLOR_DIR/"
+info "Esquemas de color instalados: TallerFacetado (Esmeralda) y TallerPlum (Ciruela)"
+
+rm -rf "$AURORAE_DIR/TallerDeco"
+cp -r "$BASE_DIR/aurorae/TallerDeco" "$AURORAE_DIR/"
+info "Decoración de ventanas biselada instalada: TallerDeco"
+
+rm -rf "$PLASMA_DIR/TallerPlasma"
+cp -r "$BASE_DIR/plasma/TallerPlasma" "$PLASMA_DIR/"
+info "Estilo de escritorio Plasma instalado: TallerPlasma"
+
+rm -rf "$KVANTUM_DIR/TallerKvantum"
+cp -r "$BASE_DIR/kvantum/TallerKvantum" "$KVANTUM_DIR/"
+info "Tema Kvantum translúcido instalado: TallerKvantum"
+
+cp "$BASE_DIR/wallpapers/"* "$WALLPAPER_DIR/"
+info "Wallpapers instalados en $WALLPAPER_DIR"
+
+# 4. Instalar Rofi, Konsole, Fastfetch y Starship
+step "4. Instalando perfiles de Rofi, Konsole, Fastfetch y Starship"
+
+# Rofi
+mkdir -p "$HOME/.config/rofi"
+backup_file "$HOME/.config/rofi/config.rasi"
+cp "$BASE_DIR/rofi/config.rasi" "$HOME/.config/rofi/config.rasi"
+info "Rofi configurado (~/.config/rofi/config.rasi)"
+
+# Konsole
+mkdir -p "$HOME/.local/share/konsole"
+cp "$BASE_DIR/konsole/TallerFacetado.colorscheme" "$HOME/.local/share/konsole/"
+cp "$BASE_DIR/konsole/TallerFacetado.profile" "$HOME/.local/share/konsole/"
+info "Konsole configurado (esquema + perfil TallerFacetado)"
+
+# Fastfetch
+mkdir -p "$HOME/.config/fastfetch"
+backup_file "$HOME/.config/fastfetch/config.jsonc"
+cp "$BASE_DIR/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+cp "$BASE_DIR/fastfetch/panda-emblem.png" "$HOME/.config/fastfetch/"
+cp "$BASE_DIR/fastfetch/panda-emblem-plum.png" "$HOME/.config/fastfetch/"
+info "Fastfetch configurado con emblema geométrico Panda (~/.config/fastfetch/)"
+
+# Starship (opcional para no pisar prompt existente sin permiso)
+if ask_yn "¿Aplicar el preset Taller Facetado para Starship (~/.config/starship.toml)?" "Y"; then
+    mkdir -p "$HOME/.config"
+    backup_file "$HOME/.config/starship.toml"
+    cp "$BASE_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
+    info "Starship configurado (~/.config/starship.toml)"
+fi
+
+# 5. Aplicar el tema automáticamente en KDE Plasma 6
+step "5. Aplicando tema en KDE Plasma 6"
+
+if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
+    plasma-apply-colorscheme TallerFacetado && info "Color scheme activo: TallerFacetado"
+fi
+
+if command -v plasma-apply-desktoptheme >/dev/null 2>&1; then
+    plasma-apply-desktoptheme TallerPlasma && info "Plasma Desktop Theme activo: TallerPlasma"
+fi
+
+if command -v kvantummanager >/dev/null 2>&1; then
+    kvantummanager --set TallerKvantum >/dev/null 2>&1 || true
+    info "Kvantum activo: TallerKvantum"
+fi
+
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+    # Estilo de aplicaciones = kvantum
+    kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle kvantum
+    # Decoración de ventanas = Aurorae TallerDeco
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__TallerDeco
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft ""
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX"
+    # Tipografías: Archivo para UI + JetBrainsMono para código/terminal
+    kwriteconfig6 --file kdeglobals --group General --key font "Archivo,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group General --key menuFont "Archivo,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group General --key toolBarFont "Archivo,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group General --key fixed "JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group WM --key activeFont "JetBrainsMono Nerd Font,9,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
+    # Perfil por defecto de Konsole
+    kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "TallerFacetado.profile"
+    info "KWin (TallerDeco), widgetStyle (kvantum) y tipografías aplicadas via kwriteconfig6"
+fi
+
+# Aplicar wallpaper elegido (versión progressive top-blur para la barra superior transparente)
+if [[ "$WALLPAPER_CHOICE" == "panda" ]]; then
+    SELECTED_WALL="$WALLPAPER_DIR/taller-panda-studio-topblur.png"
+else
+    SELECTED_WALL="$WALLPAPER_DIR/taller-obsidian-topblur.png"
+fi
+
+if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [[ -f "$SELECTED_WALL" ]]; then
+    plasma-apply-wallpaperimage "$SELECTED_WALL" && info "Wallpaper aplicado: $(basename "$SELECTED_WALL")"
+fi
+
+# Recargar KWin sin cerrar sesión
+if command -v qdbus6 >/dev/null 2>&1; then
+    qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+    info "KWin recargado."
+fi
+
+# 6. Extras opcionales para CachyOS (Krohnkite Plasma 6 + Better Blur)
+step "6. Extras recomendados para Plasma 6 (Krohnkite Tiling + Better Blur)"
+
+if [[ -n "$AUR_HELPER" ]]; then
+    if ask_yn "¿Instalar Better Blur (kwin-effects-forceblur) vía $AUR_HELPER para vidrio translúcido en ventanas?" "N"; then
+        "$AUR_HELPER" -S --needed kwin-effects-forceblur || warn "Podés instalarlo manualmente luego con: $AUR_HELPER -S kwin-effects-forceblur"
+    fi
+    if ask_yn "¿Instalar Krohnkite (tiling dinámico para Plasma 6) vía $AUR_HELPER?" "N"; then
+        "$AUR_HELPER" -S --needed kwin-scripts-krohnkite || warn "Podés instalarlo desde Preferencias del sistema → Scripts de KWin → Obtener nuevos"
+    fi
+else
+    muted "No se detectó paru/yay; podés instalar kwin-effects-forceblur y krohnkite desde Preferencias del sistema."
+fi
+
+echo ""
+echo -e "${C_EMERALD}════════════════════════════════════════════════════════════${C_RESET}"
+echo -e "  ${C_CREAM}Taller Facetado instalado correctamente en CachyOS KDE${C_RESET}"
+echo -e "${C_EMERALD}════════════════════════════════════════════════════════════${C_RESET}"
+echo -e "  ${C_EMERALD}◆${C_RESET} Cambiar acento rápido: ${C_CREAM}./switch-accent.sh emerald${C_RESET} | ${C_PLUM}./switch-accent.sh plum${C_RESET}"
+echo -e "  ${C_EMERALD}◆${C_RESET} Guía de barra superior + dock flotante: ${C_CREAM}configs/panel-layout-guide.md${C_RESET}"
+echo -e "  ${C_EMERALD}◆${C_RESET} Clases para Better Blur: ${C_CREAM}configs/better-blur-classes.txt${C_RESET}"
+echo -e "  ${C_MUSTARD}◇${C_RESET} Tip: si algún icono/ventana no refresca al instante, cerrá sesión y volvé a entrar."
