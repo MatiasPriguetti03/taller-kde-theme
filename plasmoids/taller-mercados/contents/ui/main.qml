@@ -205,7 +205,13 @@ PlasmoidItem {
         modelRev++
     }
     onRangeChanged: if (sel) fetchSeries(sel.sym, sel.kind, range)
-    onSelectedChanged: if (sel && range !== "1D") fetchSeries(sel.sym, sel.kind, range)
+    // Leer del modelo, no de `sel`: al ejecutarse este manejador el binding de `sel`
+    // todavía apunta al activo anterior, y se pedía la serie equivocada.
+    onSelectedChanged: {
+        if (range === "1D" || assetModel.count === 0) return
+        var o = assetModel.get(Math.min(selected, assetModel.count - 1))
+        fetchSeries(o.sym, o.kind, range)
+    }
     Component.onCompleted: Qt.callLater(rebuild)
 
     ListModel { id: assetModel }
