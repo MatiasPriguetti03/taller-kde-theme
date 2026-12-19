@@ -184,6 +184,15 @@ else
     warn "No se pudieron instalar los widgets (¿falta kpackagetool6?)"
 fi
 
+# Atajos por defecto del Centro de control + Script KWin de esquina superior derecha
+mkdir -p "$HOME/.config/taller-control" "$HOME/.local/share/kwin/scripts"
+if [[ ! -f "$HOME/.config/taller-control/shortcuts.json" ]]; then
+    cp "$BASE_DIR/configs/taller-control-shortcuts.json" "$HOME/.config/taller-control/shortcuts.json"
+fi
+rm -rf "$HOME/.local/share/kwin/scripts/taller-control-edge"
+cp -r "$BASE_DIR/kwin/scripts/taller-control-edge" "$HOME/.local/share/kwin/scripts/"
+info "Atajos del Centro de control y esquina activa superior derecha instalados"
+
 # 4. Instalar Rofi, Konsole, Fastfetch y Starship
 step "4. Instalando perfiles de Rofi, Konsole, Fastfetch y Starship"
 
@@ -260,6 +269,8 @@ if command -v kwriteconfig6 >/dev/null 2>&1; then
     kwriteconfig6 --file kdeglobals --group General --key toolBarFont "Archivo,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1"
     kwriteconfig6 --file kdeglobals --group General --key fixed "JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
     kwriteconfig6 --file kdeglobals --group WM --key activeFont "JetBrainsMono Nerd Font,9,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
+    # Script KWin: esquina superior derecha abre el Centro de control
+    kwriteconfig6 --file kwinrc --group Plugins --key taller-control-edgeEnabled true
     # Perfil por defecto de Konsole
     kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "TallerFacetado.profile"
     info "KWin (TallerDeco), widgetStyle (kvantum) y tipografías aplicadas via kwriteconfig6"

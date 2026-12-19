@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Taller"
+            }
+        ],
+        "Description": "Abre el Centro de Control de Taller al llevar el cursor a la esquina superior derecha",
+        "Icon": "preferences-system-windows-script-test",
+        "Id": "taller-control-edge",
+        "License": "GPL-2.0+",
+        "Name": "Taller · Esquina Centro de Control",
+        "Version": "1.0"
+    },
+    "X-KWin-Border-Activate": "true",
+    "X-Plasma-API": "javascript"
+}

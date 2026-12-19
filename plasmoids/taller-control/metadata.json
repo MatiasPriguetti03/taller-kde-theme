@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "org.taller.control",
+        "Name": "Taller · Centro de control",
+        "Description": "Isla derecha compacta (audio, mic, red, BT con batería, VPN, Caffeine, teclado) y panel Quick Settings estilo Taller",
+        "Icon": "configure",
+        "Authors": [{ "Name": "Taller" }],
+        "Category": "System Information",
+        "License": "GPL-2.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

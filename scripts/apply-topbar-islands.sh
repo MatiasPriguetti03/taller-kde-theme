@@ -66,19 +66,20 @@ if (pCenter) {
     pCenter.writeConfig("AppletOrder", wClima.id + ";" + wClock.id + ";" + wNotif.id);
 }
 
-// 3. Isla derecha: Taller · Centro de control + Bandeja mínima
+// 3. Isla derecha: Flechita discreta de bandeja + Taller · Centro de control
 var pRight = findPanelByAlignment("right");
 if (pRight) {
     var wCtrl = hasWidget(pRight, "org.taller.control") || pRight.addWidget("org.taller.control");
+    wCtrl.globalShortcut = "Meta+Shift+C";
     var wTray = hasWidget(pRight, "org.kde.plasma.systemtray");
     if (wTray) {
         wTray.currentConfigGroup = ["General"];
         wTray.writeConfig("extraItems", "org.kde.kdeconnect,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier");
-        wTray.writeConfig("hiddenItems", "org.kde.kdeconnect,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier");
+        wTray.writeConfig("hiddenItems", "org.kde.kdeconnect,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,Claude_status_icon_1,Cachy-Update,steam,discord1,Discord,chrome_status_icon_1");
         wTray.writeConfig("shownItems", "");
         wTray.writeConfig("showAllItems", false);
         pRight.currentConfigGroup = ["General"];
-        pRight.writeConfig("AppletOrder", wCtrl.id + ";" + wTray.id);
+        pRight.writeConfig("AppletOrder", wTray.id + ";" + wCtrl.id);
     }
 }
 '
