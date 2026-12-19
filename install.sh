@@ -187,11 +187,19 @@ fi
 # 4. Instalar Rofi, Konsole, Fastfetch y Starship
 step "4. Instalando perfiles de Rofi, Konsole, Fastfetch y Starship"
 
-# Rofi
-mkdir -p "$HOME/.config/rofi"
+# Rofi (buscador centrado con apps predefinidas en ~/.config/rofi/pinned.conf)
+mkdir -p "$HOME/.config/rofi" "$HOME/.local/share/kglobalaccel"
 backup_file "$HOME/.config/rofi/config.rasi"
-cp "$BASE_DIR/rofi/config.rasi" "$HOME/.config/rofi/config.rasi"
-info "Rofi configurado (~/.config/rofi/config.rasi)"
+sed "s|__HOME__|$HOME|g" "$BASE_DIR/rofi/config.rasi" > "$HOME/.config/rofi/config.rasi"
+if [[ ! -f "$HOME/.config/rofi/pinned.conf" ]]; then
+    cp "$BASE_DIR/rofi/pinned.conf" "$HOME/.config/rofi/pinned.conf"
+fi
+cp "$BASE_DIR/scripts/taller-apps-mode" "$BIN_DIR/taller-apps-mode"
+cp "$BASE_DIR/scripts/taller-launcher" "$BIN_DIR/taller-launcher"
+chmod +x "$BIN_DIR/taller-apps-mode" "$BIN_DIR/taller-launcher"
+cp "$BASE_DIR/apps/taller-launcher.desktop" "$APP_DIR/taller-launcher.desktop"
+ln -sf "$APP_DIR/taller-launcher.desktop" "$HOME/.local/share/kglobalaccel/taller-launcher.desktop"
+info "Rofi centrado + modo apps fijas instalado (~/.config/rofi/pinned.conf)"
 
 # Konsole
 mkdir -p "$HOME/.local/share/konsole"

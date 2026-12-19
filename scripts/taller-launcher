@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Toggle del buscador centrado de Taller Facetado (Rofi)
+set -euo pipefail
+
+if pgrep -x rofi >/dev/null 2>&1; then
+    pkill -x rofi || true
+    exit 0
+fi
+
+exec rofi -show apps
