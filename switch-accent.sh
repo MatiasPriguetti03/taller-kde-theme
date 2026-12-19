@@ -82,6 +82,7 @@ case "$MODE" in
         if [[ -f "$FF_CFG" ]]; then
             sed -i 's/panda-emblem-plum\.png/panda-emblem.png/g' "$FF_CFG"
             sed -i 's/"keys": "#c4569a"/"keys": "#68a078"/g' "$FF_CFG"
+            sed -i 's/"separator": "#a33d7c"/"separator": "#4f7b5c"/g' "$FF_CFG"
         fi
         if [[ -f "$ICON_DIR/taller-panda-launcher.svg" ]]; then
             ln -sf "$ICON_DIR/taller-panda-launcher.svg" "$ICON_DIR/taller-panda-active.svg"
@@ -99,6 +100,7 @@ case "$MODE" in
         if [[ -f "$FF_CFG" ]]; then
             sed -i 's/panda-emblem\.png/panda-emblem-plum.png/g' "$FF_CFG"
             sed -i 's/"keys": "#68a078"/"keys": "#c4569a"/g' "$FF_CFG"
+            sed -i 's/"separator": "#4f7b5c"/"separator": "#a33d7c"/g' "$FF_CFG"
         fi
         if [[ -f "$ICON_DIR/taller-panda-launcher-plum.svg" ]]; then
             ln -sf "$ICON_DIR/taller-panda-launcher-plum.svg" "$ICON_DIR/taller-panda-active.svg"
