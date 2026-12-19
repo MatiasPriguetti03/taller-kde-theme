@@ -151,6 +151,29 @@ info "Tema Kvantum translúcido instalado: TallerKvantum + TallerKvantumPlum"
 cp "$BASE_DIR/wallpapers/"* "$WALLPAPER_DIR/"
 info "Wallpapers instalados en $WALLPAPER_DIR"
 
+# Pantalla de bloqueo facetada. En Plasma 6 el bloqueador toma su QML del
+# paquete de shell (no del tema global): instalamos uno mínimo que solo trae
+# lockscreen/ y hereda todo lo demás de org.kde.plasma.desktop.
+SHELL_DIR="$HOME/.local/share/plasma/shells"
+mkdir -p "$SHELL_DIR"
+rm -rf "$SHELL_DIR/org.taller.facetado"
+cp -r "$BASE_DIR/shells/org.taller.facetado" "$SHELL_DIR/"
+# Solo el bloqueador lo usa: kscreenlocker_greet lo lanza KWin y hereda su
+# PLASMA_DEFAULT_SHELL. plasmashell queda fijado en el shell de siempre para
+# que su layout (plasma-org.kde.plasma.desktop-appletsrc) no cambie nunca.
+SYSTEMD_USER_DIR="$HOME/.config/systemd/user"
+mkdir -p "$SYSTEMD_USER_DIR/plasma-kwin_wayland.service.d" "$SYSTEMD_USER_DIR/plasma-plasmashell.service.d"
+cat > "$SYSTEMD_USER_DIR/plasma-kwin_wayland.service.d/taller-lockscreen.conf" <<'UNIT'
+[Service]
+Environment=PLASMA_DEFAULT_SHELL=org.taller.facetado
+UNIT
+cat > "$SYSTEMD_USER_DIR/plasma-plasmashell.service.d/taller-lockscreen.conf" <<'UNIT'
+[Service]
+Environment=PLASMA_DEFAULT_SHELL=org.kde.plasma.desktop
+UNIT
+command -v systemctl >/dev/null 2>&1 && systemctl --user daemon-reload >/dev/null 2>&1 || true
+info "Pantalla de bloqueo facetada instalada (se activa al volver a iniciar sesión)"
+
 # Iconos vectoriales del Taller (Panda Launcher + Carril Toggle) + lanzador 1-clic
 ICON_DIR="$HOME/.local/share/icons/TallerFacetado"
 HICOLOR_DIR="$HOME/.local/share/icons/hicolor/scalable/apps"
@@ -285,6 +308,15 @@ fi
 
 if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [[ -f "$SELECTED_WALL" ]]; then
     plasma-apply-wallpaperimage "$SELECTED_WALL" && info "Wallpaper aplicado: $(basename "$SELECTED_WALL")"
+fi
+
+# La pantalla de bloqueo usa el mismo fondo, sin el top-blur (ahí no hay barra).
+LOCK_WALL="${SELECTED_WALL%-topblur.png}.jpg"
+if command -v kwriteconfig6 >/dev/null 2>&1 && [[ -f "$LOCK_WALL" ]]; then
+    kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
+    kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$LOCK_WALL"
+    kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key PreviewImage "file://$LOCK_WALL"
+    info "Fondo de la pantalla de bloqueo: $(basename "$LOCK_WALL")"
 fi
 
 # Recargar KWin y caché de aplicaciones sin cerrar sesión
