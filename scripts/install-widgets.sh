@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Taller Facetado — Instala o actualiza los widgets de escritorio (plasmoides)
-#   Mercados · Equipo · Panda de foco · Reloj y agenda
+# Taller Facetado — Instala o actualiza los widgets de escritorio y barra (plasmoides)
+#   Mercados · Equipo · Panda de foco · Reloj y agenda · Música · Clima · Centro de control
 # Uso: ./scripts/install-widgets.sh [--restart]
 #   --restart  reinicia plasmashell para cargar de inmediato una versión nueva
 # =============================================================================

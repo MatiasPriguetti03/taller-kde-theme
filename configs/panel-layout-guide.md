@@ -10,12 +10,14 @@ Para lograr **biseles reales a 45° y borde dinámico de 1 px (Esmeralda / Cirue
 
 - **Isla Izquierda (Alineación: Izquierda):**
   - **Lanzador de aplicaciones** (`Kickoff`) con tu ícono vectorial geométrico `~/.local/share/icons/TallerFacetado/taller-panda-active.svg` (cambia automáticamente entre facetas esmeralda y ciruela al usar `taller-switch-accent`) y etiqueta `TALLER`.
-  - **Menú Global** (`Global Menu`).
+  - **Taller · Música** (`org.taller.musica`): reproductor global MPRIS con visualizador de barras (`cava` o fallback real en PipeWire) que aparece solo cuando hay reproducción activa.
 - **Isla Central (Alineación: Centro):**
-  - **Paginador de escritorios** (`Pager`) compacto *(se muestra automáticamente al tener más de 1 escritorio virtual)*.
+  - **Taller · Clima** (`org.taller.clima`): ícono + temperatura actual y pronóstico extendido al pasar el mouse o hacer clic.
   - **Reloj digital** con formato personalizado: `ddd d MMM  ◆  HH:mm` en `Archivo SemiBold` (`10 pt`).
+  - **Notificaciones** (`org.kde.plasma.notifications`): campana / No Molestar en el extremo de la isla central.
 - **Isla Derecha (Alineación: Derecha):**
-  - **Bandeja del sistema** (`System Tray`).
+  - **Taller · Centro de control** (`org.taller.control`): píldora compacta (micrófono solo si está en uso/muteado, volumen con scroll, red + VPN, Bluetooth + batería de periféricos, Caffeine y layout `US`/`ES`) y menú **Quick Settings** facetado al hacer clic.
+  - **Bandeja del sistema** (`System Tray`) reducida a lo residual (apps en segundo plano como Discord/Steam/Bitwarden).
 
 > **Nota técnica (Plasma 6):** `TallerPlasma` incluye `panel-background.svgz`, `tasks.svgz` y `dialogs/background.svgz` dentro de `widgets/`, `translucent/widgets/` y `solid/widgets/` para evitar que Plasma 6 haga fallback al estilo redondeado de Breeze en paneles translúcidos. Además, las sombras de esquina se limpiaron para eliminar artefactos cuadrados y costuras internas en las esquinas de `10×10`.
 
