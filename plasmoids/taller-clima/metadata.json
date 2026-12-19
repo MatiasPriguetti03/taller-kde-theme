@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "org.taller.clima",
+        "Name": "Taller · Clima",
+        "Description": "Clima minimalista para la isla central con pronóstico por horas y 5 días",
+        "Icon": "weather-clear",
+        "Authors": [{ "Name": "Taller" }],
+        "Category": "Environment and Weather",
+        "License": "GPL-2.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
