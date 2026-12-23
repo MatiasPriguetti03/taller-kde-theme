@@ -34,7 +34,7 @@ PlasmoidItem {
     property int modelRev: 0
     property bool dirty: false
     property int selected: 0
-    property string range: "1D"
+    property string range: "1M"
     property int reqId: 0
     property var pending: ({})
     property string updatedAt: "—"
