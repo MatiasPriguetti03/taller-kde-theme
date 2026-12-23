@@ -398,7 +398,6 @@ PlasmoidItem {
                         points: root.sel ? (root.series[root.sel.sym + "|" + root.range] || []) : []
                         rev: root.dataRev
                         lineWidth: 1.8
-                        showBaseline: true
                         guideColor: root.cText
                         refColor: root.cText
                         refValue: {
