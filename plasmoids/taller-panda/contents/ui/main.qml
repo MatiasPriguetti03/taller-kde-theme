@@ -10,12 +10,13 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation
 
-    readonly property color cBg: "#E6131615"
-    readonly property color cLine: "#2C3330"
+    readonly property color cBg: "#E61A201D"
+    readonly property color cLine: "#39443E"
     readonly property color cText: "#F5EDDB"
-    readonly property color cDim: "#8E968F"
-    readonly property color cPlum: "#C4569A"
-    readonly property color cSage: "#6BA77C"
+    readonly property color cDim: "#A3ADA6"
+    // El acento es el del carril activo; el contraste, el del otro carril
+    readonly property color cAccent: Kirigami.Theme.hoverColor
+    readonly property color cContrast: cAccent.r > cAccent.g ? "#7DBB90" : "#E285BF"
     readonly property string fontFamily: Kirigami.Theme.defaultFont.family
 
     // ── Estado ──────────────────────────────────────────────────
@@ -119,9 +120,9 @@ PlasmoidItem {
             anchors.fill: parent
             cut: btn.primary ? 9 : 7
             padding: 0
-            fillColor: btn.primary ? Qt.rgba(root.cPlum.r, root.cPlum.g, root.cPlum.b, area.containsMouse ? 0.38 : 0.24)
-                                   : (area.containsMouse ? "#1F2523" : "#171B19")
-            strokeColor: btn.primary ? root.cPlum : root.cLine
+            fillColor: btn.primary ? Qt.rgba(root.cContrast.r, root.cContrast.g, root.cContrast.b, area.containsMouse ? 0.38 : 0.24)
+                                   : (area.containsMouse ? "#39443E" : "#222925")
+            strokeColor: btn.primary ? root.cContrast : root.cLine
         }
         Kirigami.Icon {
             anchors.centerIn: parent
@@ -149,7 +150,7 @@ PlasmoidItem {
         padding: 18
         fillColor: root.cBg
         strokeColor: root.cLine
-        accent: root.phase === "focus" ? root.cPlum : root.cSage
+        accent: root.phase === "focus" ? root.cContrast : root.cAccent
         accentSize: 30
 
         ColumnLayout {
@@ -163,17 +164,17 @@ PlasmoidItem {
                     text: "FOCO"
                     color: root.cDim
                     font.family: root.fontFamily
-                    font.pixelSize: 11
+                    font.pixelSize: 12
                     font.weight: Font.DemiBold
-                    font.letterSpacing: 3
+                    font.letterSpacing: 0.6
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: Math.min(root.count, 8) + " / 8 hoy" + (root.count > 8 ? "  +" + (root.count - 8) : "")
-                    color: root.count >= 8 ? root.cSage : root.cDim
+                    color: root.count >= 8 ? root.cAccent : root.cDim
                     font.family: root.fontFamily
-                    font.pixelSize: 10
-                    font.letterSpacing: 1
+                    font.pixelSize: 12
+                    font.letterSpacing: 0.3
                     font.features: ({ "tnum": 1 })
                 }
             }
@@ -185,8 +186,8 @@ PlasmoidItem {
                 lit: root.count
                 active: root.running && root.phase === "focus"
                 progress: root.phase === "focus" ? 1 - root.remaining / root.phaseLength("focus") : 0
-                sage: root.cSage
-                plum: root.cPlum
+                sage: root.cAccent
+                plum: root.cContrast
                 line: root.cLine
             }
 
@@ -204,10 +205,10 @@ PlasmoidItem {
                 Layout.topMargin: -6
                 text: (root.phase === "focus" ? "BLOQUE DE FOCO" : root.phase === "long" ? "DESCANSO LARGO" : "DESCANSO")
                       + (root.running ? "" : "  ·  EN PAUSA")
-                color: root.phase === "focus" ? root.cPlum : root.cSage
+                color: root.phase === "focus" ? root.cContrast : root.cAccent
                 font.family: root.fontFamily
-                font.pixelSize: 10
-                font.letterSpacing: 2
+                font.pixelSize: 12
+                font.letterSpacing: 0.6
             }
 
             RowLayout {

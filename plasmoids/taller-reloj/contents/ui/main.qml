@@ -10,13 +10,14 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation
 
-    readonly property color cBg: "#E6131615"
-    readonly property color cInset: "#B30F1211"
-    readonly property color cLine: "#2C3330"
+    readonly property color cBg: "#E61A201D"
+    readonly property color cInset: "#B30E1211"
+    readonly property color cLine: "#39443E"
     readonly property color cText: "#F5EDDB"
-    readonly property color cDim: "#8E968F"
-    readonly property color cPlum: "#C4569A"
-    readonly property color cSage: "#6BA77C"
+    readonly property color cDim: "#A3ADA6"
+    // El acento es el del carril activo; el contraste, el del otro carril
+    readonly property color cAccent: Kirigami.Theme.hoverColor
+    readonly property color cContrast: cAccent.r > cAccent.g ? "#7DBB90" : "#E285BF"
     readonly property string fontFamily: Kirigami.Theme.defaultFont.family
 
     property var now: new Date()
@@ -115,7 +116,7 @@ PlasmoidItem {
         padding: 18
         fillColor: root.cBg
         strokeColor: root.cLine
-        accent: root.featuredNow ? root.cPlum : root.cSage
+        accent: root.featuredNow ? root.cContrast : root.cAccent
         accentSize: 30
 
         ColumnLayout {
@@ -127,9 +128,9 @@ PlasmoidItem {
                 text: root.now.toLocaleDateString(Qt.locale(), "dddd d 'de' MMMM").toUpperCase()
                 color: root.cDim
                 font.family: root.fontFamily
-                font.pixelSize: 11
+                font.pixelSize: 12
                 font.weight: Font.DemiBold
-                font.letterSpacing: 3
+                font.letterSpacing: 0.6
             }
 
             // Hora
@@ -150,7 +151,7 @@ PlasmoidItem {
                     spacing: 6
                     Rectangle {
                         width: 8; height: 8; rotation: 45
-                        color: root.cPlum
+                        color: root.cContrast
                         opacity: root.now.getSeconds() % 2 ? 1 : 0.35
                         Behavior on opacity { NumberAnimation { duration: 400 } }
                     }
@@ -172,7 +173,7 @@ PlasmoidItem {
                 cut: 10
                 padding: 14
                 fillColor: root.cInset
-                strokeColor: root.featuredNow ? root.cPlum : root.cLine
+                strokeColor: root.featuredNow ? root.cContrast : root.cLine
 
                 ColumnLayout {
                     id: feat
@@ -185,11 +186,11 @@ PlasmoidItem {
                               : root.featured ? root.countdown(root.featured)
                               : root.status ? root.status.toUpperCase()
                               : root.loaded ? "SIN EVENTOS" : "CARGANDO…"
-                        color: root.featuredNow || root.status ? root.cPlum : root.cSage
+                        color: root.featuredNow || root.status ? root.cContrast : root.cAccent
                         font.family: root.fontFamily
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                         font.weight: Font.DemiBold
-                        font.letterSpacing: 2
+                        font.letterSpacing: 0.6
                     }
                     Text {
                         Layout.fillWidth: true
@@ -216,7 +217,7 @@ PlasmoidItem {
                               : ""
                         color: root.cDim
                         font.family: root.fontFamily
-                        font.pixelSize: 11
+                        font.pixelSize: 12
                     }
                     // Avance del evento en curso
                     Item {
@@ -227,7 +228,7 @@ PlasmoidItem {
                         Rectangle { anchors.fill: parent; color: root.cLine }
                         Rectangle {
                             height: parent.height
-                            color: root.cPlum
+                            color: root.cContrast
                             width: root.featured && root.featuredNow
                                    ? parent.width * Math.min(1, (root.now.getTime() - root.featured.start) / (root.featured.end - root.featured.start))
                                    : 0
@@ -259,8 +260,8 @@ PlasmoidItem {
                         text: root.dayLabel(row.modelData.start).toUpperCase()
                         color: root.cDim
                         font.family: root.fontFamily
-                        font.pixelSize: 9
-                        font.letterSpacing: 2
+                        font.pixelSize: 11
+                        font.letterSpacing: 0.6
                     }
                     RowLayout {
                         anchors.left: parent.left
@@ -279,9 +280,9 @@ PlasmoidItem {
                         }
                         Rectangle {
                             width: 6; height: 6; rotation: 45
-                            color: row.modelData.allDay ? root.cSage : root.cLine
+                            color: row.modelData.allDay ? root.cAccent : root.cLine
                             border.width: 1
-                            border.color: row.modelData.allDay ? root.cSage : root.cDim
+                            border.color: row.modelData.allDay ? root.cAccent : root.cDim
                         }
                         Text {
                             Layout.fillWidth: true

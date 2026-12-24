@@ -30,12 +30,12 @@ Si preferís un único panel superior continuo simulando 3 islas rectangulares, 
 
 ## 2. Dock Flotante — "Placa del Taller" (52 px)
 
-El dock abandona por completo el rectángulo redondeado genérico: **usa directamente el `panel-background.svgz` biselado de `TallerPlasma`**, que corta a 45° las esquinas arriba-izquierda y abajo-derecha (exactamente como las ventanas `TallerDeco`), dibuja un borde completo de `1 px` en tu color de acento dinámico y en `tasks.svgz` marca las ventanas con una línea de `2 px` en el borde, sin cajas, para que las apps abiertas y las fijadas se vean parejas:
-- **App con foco:** tinte biselado suave del acento + línea en el acento claro del carril (`ButtonHover`: `#68a078` / `#c4569a`).
-- **App abierta sin foco:** solo una línea papel al 45 %.
+El dock abandona por completo el rectángulo redondeado genérico: **usa directamente el `panel-background.svgz` biselado de `TallerPlasma`**, que corta a 45° las esquinas arriba-izquierda y abajo-derecha (exactamente como las ventanas `TallerDeco`), tiene cantos neutros de `1 px` y en `tasks.svgz` reserva el acento para la app activa:
+- **App con foco:** placa biselada en relieve con la faceta encendida del carril (`ButtonHover`: `#7dbb90` / `#e285bf`).
+- **App abierta sin foco:** un rombo papel debajo del ícono.
 - **Hover:** tinte papel muy leve con el bisel a 45°.
-- **Minimizada:** línea papel al 22 %.
-- **Atención:** tinte y línea en mostaza (`#e2b13c`).
+- **Minimizada:** el mismo rombo, atenuado.
+- **Atención:** placa y faceta en mostaza (`#e2b13c`).
 
 1. Clic derecho en el escritorio → **Añadir panel → Panel vacío** (Abajo):
    - **Alineación**: Centro · **Ancho**: `Ajustar al contenido` (`Fit content`)
@@ -53,4 +53,4 @@ El dock abandona por completo el rectángulo redondeado genérico: **usa directa
 - **Ventanas con mouse (sin tiling forzado):** Plasma 6 trae zonas de mosaico nativas activables solo cuando querés arrastrando una ventana con **`Shift + mouse`** (podés personalizar las zonas con `Meta+T`).
 - **Tiling dinámico opcional (Krohnkite):** si preferís tiling automático por teclado, activá **Krohnkite** en *Preferencias del sistema → Scripts de KWin* con gaps de `10 px`.
 - **Better Blur (`kwin-effects-forceblur` / `better-blur-dx`):** pegá las clases de [`configs/better-blur-classes.txt`](better-blur-classes.txt). Blur `10–12`, ruido `1`.
-- **Íconos monocromáticos:** **YAMIS (Yet Another Monochrome Icon Set)** en `~/.local/share/icons/yet-another-monochrome-icon-set` para que herede el esquema de color activo y destaque limpio sobre los paneles obsidiana.
+- **Íconos:** `TallerIcons` (carpetas y archivos del Taller) sobre **YAMIS (Yet Another Monochrome Icon Set)** en `~/.local/share/icons/yet-another-monochrome-icon-set` para que herede el esquema de color activo y destaque limpio sobre los paneles obsidiana.

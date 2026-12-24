@@ -42,7 +42,7 @@ FocusScope {
             font.family: Taller.fontMono
             font.pixelSize: 13
             font.weight: Font.DemiBold
-            font.letterSpacing: 2.5
+            font.letterSpacing: 0.6
         }
 
         onClicked: Qt.quit()

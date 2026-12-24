@@ -53,8 +53,8 @@ QQC2.AbstractButton {
                 textFormat: Text.PlainText
                 color: action.lit ? Taller.text : Taller.sub
                 font.family: Taller.fontMono
-                font.pixelSize: 11
-                font.letterSpacing: 1.5
+                font.pixelSize: 12
+                font.letterSpacing: 0.4
             }
         }
     }

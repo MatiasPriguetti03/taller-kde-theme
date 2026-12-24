@@ -163,8 +163,8 @@ FocusScope {
                         elide: Text.ElideRight
                         color: Taller.dim
                         font.family: Taller.fontMono
-                        font.pixelSize: 10
-                        font.letterSpacing: 2
+                        font.pixelSize: 12
+                        font.letterSpacing: 0.6
                     }
                 }
             }
@@ -282,8 +282,8 @@ FocusScope {
                 wrapMode: Text.WordWrap
                 color: Taller.mustard
                 font.family: Taller.fontMono
-                font.pixelSize: 11
-                font.letterSpacing: 0.5
+                font.pixelSize: 12
+                font.letterSpacing: 0.1
 
                 SequentialAnimation {
                     id: bounceAnimation
@@ -346,7 +346,7 @@ FocusScope {
         wrapMode: Text.WordWrap
         color: Taller.sub
         font.family: Taller.fontMono
-        font.pixelSize: 11
+        font.pixelSize: 12
 
         RejectPasswordAnimation {
             id: _rejectAnimation

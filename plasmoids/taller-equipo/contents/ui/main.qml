@@ -10,13 +10,13 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation
 
-    readonly property color cBg: "#E6131615"
-    readonly property color cInset: "#B30F1211"
-    readonly property color cLine: "#2C3330"
+    readonly property color cBg: "#E61A201D"
+    readonly property color cInset: "#B30E1211"
+    readonly property color cLine: "#39443E"
     readonly property color cText: "#F5EDDB"
-    readonly property color cDim: "#8E968F"
-    readonly property color cPlum: "#C4569A"
-    readonly property color cSage: "#6BA77C"
+    readonly property color cDim: "#A3ADA6"
+    readonly property color cAccent: Kirigami.Theme.hoverColor
+    readonly property color cHot: "#F08A78"   // cerca del límite
     readonly property string fontFamily: Kirigami.Theme.defaultFont.family
 
     // ── Sensores ────────────────────────────────────────────────
@@ -77,7 +77,7 @@ PlasmoidItem {
                 anchors.fill: parent
                 value: gauge.usage
                 trackColor: root.cLine
-                fillColor: gauge.usage >= 85 ? root.cPlum : root.cSage
+                fillColor: gauge.usage >= 85 ? root.cHot : root.cAccent
             }
             ColumnLayout {
                 anchors.centerIn: parent
@@ -94,9 +94,9 @@ PlasmoidItem {
                 Text {
                     Layout.alignment: Qt.AlignHCenter
                     text: gauge.temp > 0 ? Math.round(gauge.temp) + " °C" : "— °C"
-                    color: gauge.temp >= gauge.hotAt ? root.cPlum : root.cDim
+                    color: gauge.temp >= gauge.hotAt ? root.cHot : root.cDim
                     font.family: root.fontFamily
-                    font.pixelSize: 11
+                    font.pixelSize: 12
                     font.features: ({ "tnum": 1 })
                 }
             }
@@ -106,17 +106,17 @@ PlasmoidItem {
             text: gauge.title
             color: root.cText
             font.family: root.fontFamily
-            font.pixelSize: 12
+            font.pixelSize: 13
             font.weight: Font.DemiBold
-            font.letterSpacing: 2
+            font.letterSpacing: 0.6
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
             text: gauge.subtitle
             color: root.cDim
             font.family: root.fontFamily
-            font.pixelSize: 9
-            font.letterSpacing: 1
+            font.pixelSize: 11
+            font.letterSpacing: 0.3
         }
         LineChart {
             Layout.fillWidth: true
@@ -126,7 +126,7 @@ PlasmoidItem {
             lineWidth: 1.1
             showDot: false
             fixedRange: [0, 100]
-            lineColor: gauge.usage >= 85 ? root.cPlum : root.cSage
+            lineColor: gauge.usage >= 85 ? root.cHot : root.cAccent
         }
     }
 
@@ -139,9 +139,9 @@ PlasmoidItem {
         Layout.fillWidth: true
         RowLayout {
             Layout.fillWidth: true
-            Text { text: bar.label; color: root.cDim; font.family: root.fontFamily; font.pixelSize: 10; font.letterSpacing: 1.5 }
+            Text { text: bar.label; color: root.cDim; font.family: root.fontFamily; font.pixelSize: 12; font.letterSpacing: 0.4 }
             Item { Layout.fillWidth: true }
-            Text { text: bar.valueText; color: root.cText; font.family: root.fontFamily; font.pixelSize: 11; font.features: ({ "tnum": 1 }) }
+            Text { text: bar.valueText; color: root.cText; font.family: root.fontFamily; font.pixelSize: 12; font.features: ({ "tnum": 1 }) }
         }
         Item {
             Layout.fillWidth: true
@@ -150,7 +150,7 @@ PlasmoidItem {
             Rectangle {
                 height: parent.height
                 width: parent.width * Math.max(0, Math.min(1, bar.fraction))
-                color: bar.fraction >= 0.9 ? root.cPlum : root.cSage
+                color: bar.fraction >= 0.9 ? root.cHot : root.cAccent
                 Behavior on width { NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
             }
         }
@@ -164,7 +164,7 @@ PlasmoidItem {
         spacing: 1
         Layout.fillWidth: true
         Layout.preferredWidth: 1
-        Text { text: stat.label; color: root.cDim; font.family: root.fontFamily; font.pixelSize: 9; font.letterSpacing: 1.5 }
+        Text { text: stat.label; color: root.cDim; font.family: root.fontFamily; font.pixelSize: 11; font.letterSpacing: 0.4 }
         Text { text: stat.valueText; color: stat.valueColor; font.family: root.fontFamily; font.pixelSize: 13; font.features: ({ "tnum": 1 }) }
     }
 
@@ -177,7 +177,7 @@ PlasmoidItem {
         padding: 18
         fillColor: root.cBg
         strokeColor: root.cLine
-        accent: Math.max(root.num(cpuTemp), root.num(gpuHot) - 10) >= 85 ? root.cPlum : root.cSage
+        accent: Math.max(root.num(cpuTemp), root.num(gpuHot) - 10) >= 85 ? root.cHot : root.cAccent
         accentSize: 30
 
         ColumnLayout {
@@ -191,17 +191,17 @@ PlasmoidItem {
                     text: "EQUIPO"
                     color: root.cDim
                     font.family: root.fontFamily
-                    font.pixelSize: 11
+                    font.pixelSize: 12
                     font.weight: Font.DemiBold
-                    font.letterSpacing: 3
+                    font.letterSpacing: 0.6
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: "i5-11400F  ·  " + root.gpuLabel
                     color: root.cDim
                     font.family: root.fontFamily
-                    font.pixelSize: 10
-                    font.letterSpacing: 1
+                    font.pixelSize: 12
+                    font.letterSpacing: 0.3
                 }
             }
 

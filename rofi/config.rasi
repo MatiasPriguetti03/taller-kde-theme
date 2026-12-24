@@ -1,5 +1,5 @@
 /* Taller Facetado — Rofi Launcher Theme (CachyOS KDE Plasma 6)
- * Identidad: Obsidiana mineral, verde esmeralda (#4f7b5c) y ciruela (#a33d7c)
+ * Identidad: Obsidiana mineral, verde esmeralda (#47714f) y ciruela (#a33d7c)
  * Tipografia: Archivo + JetBrainsMono Nerd Font
  */
 
@@ -11,23 +11,23 @@ configuration {
     display-window: "◆ WIN";
     drun-display-format: "{name}";
     font: "JetBrainsMono Nerd Font 11";
-    icon-theme: "YAMIS";
+    icon-theme: "TallerIcons";
     terminal: "konsole";
 }
 
 * {
-    obsidian:       #111413;
-    surface:        #1c211e;
-    hairline:       #39413d;
-    emerald:        #4f7b5c;
-    emerald-soft:   rgba(79, 123, 92, 24%);
-    emerald-bright: #68a078;
+    obsidian:       #1a201d;
+    surface:        #0e1211;
+    hairline:       #4a564f;
+    emerald:        #47714f;
+    emerald-soft:   rgba(71, 113, 79, 34%);
+    emerald-bright: #7dbb90;
     plum:           #a33d7c;
-    plum-soft:      rgba(163, 61, 124, 24%);
-    plum-bright:    #c4569a;
+    plum-soft:      rgba(163, 61, 124, 34%);
+    plum-bright:    #e285bf;
     paper:          #eef0ec;
     cream:          #f5eddb;
-    muted:          #848d87;
+    muted:          #a3ada6;
 
     background-color: transparent;
     text-color:       @paper;
@@ -37,8 +37,8 @@ window {
     width:            560px;
     background-color: @obsidian;
     border:           1px solid;
-    border-color:     @emerald;
-    border-radius:    2px;
+    border-color:     @hairline;
+    border-radius:    0px;
     padding:          0px;
 }
 
@@ -52,7 +52,7 @@ inputbar {
     background-color: @surface;
     border:           1px solid;
     border-color:     @hairline;
-    border-radius:    2px;
+    border-radius:    0px;
     padding:          10px 14px;
     spacing:          10px;
     children:         [ "prompt", "entry" ];
@@ -82,15 +82,15 @@ scrollbar {
     width:            3px;
     handle-width:     3px;
     handle-color:     @emerald;
-    background-color: rgba(57, 65, 61, 35%);
+    background-color: rgba(14, 18, 17, 90%);
     margin:           0px 0px 0px 8px;
 }
 
 element {
     padding:          10px 12px;
     spacing:          12px;
-    border-radius:    2px;
-    border:           1px solid;
+    border-radius:    0px;
+    border:           0px 0px 0px 3px solid;
     border-color:     transparent;
     children:         [ "element-icon", "element-text" ];
 }
@@ -103,7 +103,8 @@ element alternate.normal {
 
 element selected.normal {
     background-color: @emerald-soft;
-    border-color:     @emerald;
+    border:           0px 0px 0px 3px solid;
+    border-color:     @emerald-bright;
     text-color:       @cream;
 }
 
@@ -123,10 +124,10 @@ mode-switcher {
 
 button {
     padding:          7px 10px;
-    background-color: @surface;
+    background-color: #28302c;
     border:           1px solid;
     border-color:     @hairline;
-    border-radius:    2px;
+    border-radius:    0px;
     text-color:       @muted;
     font:             "Archivo SemiBold 10";
 }

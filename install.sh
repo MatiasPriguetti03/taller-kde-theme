@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 # Taller Facetado — Instalador para CachyOS / Arch Linux (KDE Plasma 6)
-# Identidad visual: Obsidiana mineral, Verde Esmeralda (#4f7b5c) y Ciruela (#a33d7c)
+# Identidad visual: Obsidiana mineral, Verde Esmeralda (#47714f) y Ciruela (#a33d7c)
 # =============================================================================
 set -euo pipefail
 
@@ -54,6 +54,9 @@ ask_yn() {
     [[ "$ans" =~ ^[YySs]$ ]]
 }
 
+# Sin -q: con pipefail, grep -q corta la tubería y el resultado sale siempre negativo.
+has_font() { fc-list | grep -i "$1" >/dev/null; }
+
 backup_file() {
     local target="$1"
     if [[ -f "$target" ]]; then
@@ -82,7 +85,7 @@ if ! $SKIP_DEPS && command -v pacman >/dev/null 2>&1; then
     command -v rofi >/dev/null 2>&1           || PKGS_TO_INSTALL+=(rofi)
     command -v fastfetch >/dev/null 2>&1      || PKGS_TO_INSTALL+=(fastfetch)
     command -v starship >/dev/null 2>&1       || PKGS_TO_INSTALL+=(starship)
-    fc-list | grep -qi "JetBrainsMono"        || PKGS_TO_INSTALL+=(ttf-jetbrains-mono-nerd)
+    has_font "JetBrainsMono"                  || PKGS_TO_INSTALL+=(ttf-jetbrains-mono-nerd)
     # Widgets de escritorio y barra: precios en vivo, agenda, avisos del panda y visualizador cava
     command -v curl >/dev/null 2>&1           || PKGS_TO_INSTALL+=(curl)
     command -v notify-send >/dev/null 2>&1    || PKGS_TO_INSTALL+=(libnotify)
@@ -105,7 +108,7 @@ fi
 step "2. Tipografía Archivo + JetBrainsMono"
 FONT_DIR="$HOME/.local/share/fonts"
 mkdir -p "$FONT_DIR/Archivo"
-if ! fc-list | grep -qi "Archivo"; then
+if ! has_font "Archivo"; then
     info "Descargando tipografía Archivo Variable..."
     TMP_FONT="$(mktemp -d)"
     if curl -fsSL "https://github.com/Omnibus-Type/Archivo/raw/master/fonts/variable/Archivo%5Bwdth%2Cwght%5D.ttf" -o "$TMP_FONT/Archivo-Variable.ttf" 2>/dev/null; then
@@ -146,7 +149,7 @@ info "Estilo de escritorio Plasma instalado: TallerPlasma (caché SVG refrescada
 rm -rf "$KVANTUM_DIR/TallerKvantum"
 cp -r "$BASE_DIR/kvantum/TallerKvantum" "$KVANTUM_DIR/"
 "$BASE_DIR/scripts/make-plum-kvantum.sh" "$BASE_DIR/kvantum/TallerKvantum" "$KVANTUM_DIR" >/dev/null
-info "Tema Kvantum translúcido instalado: TallerKvantum + TallerKvantumPlum"
+info "Tema Kvantum instalado: TallerKvantum + TallerKvantumPlum, con variante propia para Dolphin"
 
 cp "$BASE_DIR/wallpapers/"* "$WALLPAPER_DIR/"
 info "Wallpapers instalados en $WALLPAPER_DIR"
@@ -188,6 +191,24 @@ cp "$BASE_DIR/scripts/make-plum-kvantum.sh" "$BIN_DIR/make-plum-kvantum.sh"
 chmod +x "$BIN_DIR/taller-switch-accent" "$BIN_DIR/make-plum-kvantum.sh"
 cp "$BASE_DIR/apps/taller-switch-accent.desktop" "$APP_DIR/"
 info "Íconos geométricos Panda + botón 1-clic 'Taller: Alternar Carril' instalados"
+
+# Tema de íconos: carpetas y archivos propios; todo lo demás sale de YAMIS, que
+# TallerIcons incluye por enlace (icons/TallerIcons/yamis).
+rm -rf "$HOME/.local/share/icons/TallerIcons"
+cp -a "$BASE_DIR/icons/TallerIcons" "$HOME/.local/share/icons/"
+YAMIS_DIR=""
+for d in "$HOME/.local/share/icons" "$HOME/.icons" /usr/share/icons; do
+    if [[ -z "$YAMIS_DIR" && -f "$d/yet-another-monochrome-icon-set/index.theme" ]]; then
+        YAMIS_DIR="$d/yet-another-monochrome-icon-set"
+    fi
+done
+if [[ -n "$YAMIS_DIR" ]]; then
+    ln -sfn "$YAMIS_DIR" "$HOME/.local/share/icons/TallerIcons/yamis"
+    info "Tema de íconos instalado: TallerIcons (sigue el color del carril)"
+else
+    warn "TallerIcons copiado, pero no se activa: necesita el tema YAMIS (yet-another-monochrome-icon-set)."
+    muted "Instalalo desde Preferencias del sistema → Iconos → Obtener novedades y volvé a correr este script."
+fi
 
 # Cursores minimalistas Taller Facetado (24/32/48 px, Esmeralda + Ciruela)
 # Se enlazan también en ~/.icons/ porque plasma-apply-cursortheme/libxcursor busca allí por defecto
@@ -259,6 +280,9 @@ fi
 step "5. Aplicando tema en KDE Plasma 6"
 
 if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
+    # Si TallerFacetado ya estaba activo, KDE no relee el archivo: pasar por el otro
+    # carril obliga a copiar los colores nuevos a kdeglobals.
+    plasma-apply-colorscheme TallerPlum >/dev/null 2>&1 || true
     plasma-apply-colorscheme TallerFacetado && info "Color scheme activo: TallerFacetado"
 fi
 
@@ -275,23 +299,51 @@ fi
 
 if command -v kvantummanager >/dev/null 2>&1; then
     kvantummanager --set TallerKvantum >/dev/null 2>&1 || true
-    info "Kvantum activo: TallerKvantum"
+    if command -v kwriteconfig6 >/dev/null 2>&1; then
+        kwriteconfig6 --file "$KVANTUM_DIR/kvantum.kvconfig" --group Applications --key TallerDolphinPlum --delete ""
+        kwriteconfig6 --file "$KVANTUM_DIR/kvantum.kvconfig" --group Applications --key TallerDolphin dolphin
+    fi
+    info "Kvantum activo: TallerKvantum (Dolphin: TallerDolphin)"
+fi
+
+if [[ -n "$YAMIS_DIR" ]]; then
+    if [[ -x /usr/lib/plasma-changeicons ]]; then
+        /usr/lib/plasma-changeicons TallerIcons >/dev/null 2>&1 || true
+    elif command -v kwriteconfig6 >/dev/null 2>&1; then
+        kwriteconfig6 --file kdeglobals --group Icons --key Theme TallerIcons
+    fi
+    info "Tema de íconos activo: TallerIcons"
 fi
 
 if command -v kwriteconfig6 >/dev/null 2>&1; then
     # Estilo de aplicaciones = kvantum
     kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle kvantum
     # Decoración de ventanas = Aurorae TallerDeco
-    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
+    # (motor v2 si está; al actualizar, pasar por Breeze hace que KWin relea los SVG)
+    AURORAE_LIB="org.kde.kwin.aurorae"
+    [[ -f /usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.kwin.aurorae.v2.so ]] && AURORAE_LIB="org.kde.kwin.aurorae.v2"
+    if command -v qdbus6 >/dev/null 2>&1; then
+        kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.breeze
+        kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Breeze
+        qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+        sleep 1
+    fi
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "$AURORAE_LIB"
     kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__TallerDeco
     kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft ""
     kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX"
+    # Borde mínimo: el marco lo dibuja TallerDeco y no queda costura junto a la barra
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize Tiny
+    # Dolphin: barra de estado completa con tamaño de íconos y espacio libre
+    kwriteconfig6 --file dolphinrc --group General --key ShowStatusBar FullWidth
+    kwriteconfig6 --file dolphinrc --group General --key ShowZoomSlider true
     # Tipografías: Archivo para UI + JetBrainsMono para código/terminal
     kwriteconfig6 --file kdeglobals --group General --key font "Archivo,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
     kwriteconfig6 --file kdeglobals --group General --key menuFont "Archivo,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1"
     kwriteconfig6 --file kdeglobals --group General --key toolBarFont "Archivo,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1"
     kwriteconfig6 --file kdeglobals --group General --key fixed "JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-    kwriteconfig6 --file kdeglobals --group WM --key activeFont "JetBrainsMono Nerd Font,9,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group WM --key activeFont "Archivo,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
     # Script KWin: esquina superior derecha abre el Centro de control
     kwriteconfig6 --file kwinrc --group Plugins --key taller-control-edgeEnabled true
     # Perfil por defecto de Konsole

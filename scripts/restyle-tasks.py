@@ -6,6 +6,9 @@ and replaces the drawing per state: no boxes, a 2 px line on the edge that
 faces the screen edge, a soft tint only on hover / focus / attention.
 Edit the ST table to tune colours and opacities.
 
+Superseded: tasks.svgz is now drawn by scripts/build-tallado.py, which overwrites
+any change made here. Kept for reference (2 px line style).
+
 Usage (tasks.svgz is gzip-compressed SVG):
   zcat plasma/TallerPlasma/widgets/tasks.svgz > /tmp/tasks.svg
   python3 scripts/restyle-tasks.py /tmp/tasks.svg /tmp/tasks-new.svg

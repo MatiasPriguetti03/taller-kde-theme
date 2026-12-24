@@ -13,9 +13,9 @@
   "display": {
     "separator": "  ◆  ",
     "color": {
-      "keys": "#68a078",
+      "keys": "#7dbb90",
       "title": "#c4569a",
-      "separator": "#4f7b5c"
+      "separator": "#47714f"
     }
   },
   "modules": [

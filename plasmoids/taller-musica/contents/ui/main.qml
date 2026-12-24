@@ -10,11 +10,11 @@ PlasmoidItem {
     id: root
 
     // ── Paleta Taller (sigue automáticamente el carril Esmeralda / Ciruela) ──
-    readonly property color cBg: "#EB131615"
-    readonly property color cInset: "#B80F1211"
-    readonly property color cLine: "#2C3330"
+    readonly property color cBg: "#EB1A201D"
+    readonly property color cInset: "#B80E1211"
+    readonly property color cLine: "#39443E"
     readonly property color cText: "#F5EDDB"
-    readonly property color cDim: "#8E968F"
+    readonly property color cDim: "#A3ADA6"
     readonly property color cAccent: Kirigami.Theme.hoverColor
     readonly property color cAccentSoft: Qt.rgba(cAccent.r, cAccent.g, cAccent.b, 0.22)
     readonly property string fontUI: Kirigami.Theme.defaultFont.family
@@ -216,7 +216,7 @@ PlasmoidItem {
                     : "♪"
                 color: root.isPlaying ? root.cText : root.cDim
                 font.family: root.fontUI
-                font.pixelSize: 12
+                font.pixelSize: 13
                 font.weight: root.isPlaying ? Font.DemiBold : Font.Normal
                 elide: Text.ElideRight
             }
@@ -304,21 +304,21 @@ PlasmoidItem {
                         text: "MÚSICA"
                         color: root.cDim
                         font.family: root.fontMono
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                         font.weight: Font.Bold
-                        font.letterSpacing: 1.4
+                        font.letterSpacing: 0.4
                     }
                     Text {
                         text: "◆"
                         color: root.cAccent
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                     }
                     Text {
                         Layout.fillWidth: true
                         text: root.hasPlayer ? root.playerIdentity.toUpperCase() : "EN ESPERA"
                         color: root.cText
                         font.family: root.fontMono
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                         elide: Text.ElideRight
                     }
                     // Barras cava en cabecera del popup
@@ -352,7 +352,7 @@ PlasmoidItem {
                     text: "No hay ningún reproductor activo.\nIniciá Spotify, YouTube o cualquier audio para controlarlo acá."
                     color: root.cDim
                     font.family: root.fontUI
-                    font.pixelSize: 12
+                    font.pixelSize: 13
                     wrapMode: Text.WordWrap
                     verticalAlignment: Text.AlignVCenter
                 }
@@ -410,7 +410,7 @@ PlasmoidItem {
                             text: root.trackArtist
                             color: root.cDim
                             font.family: root.fontUI
-                            font.pixelSize: 12
+                            font.pixelSize: 13
                             elide: Text.ElideRight
                         }
                         Text {
@@ -419,7 +419,7 @@ PlasmoidItem {
                             text: root.trackAlbum
                             color: Qt.rgba(root.cDim.r, root.cDim.g, root.cDim.b, 0.72)
                             font.family: root.fontUI
-                            font.pixelSize: 11
+                            font.pixelSize: 12
                             elide: Text.ElideRight
                         }
                     }
@@ -468,14 +468,14 @@ PlasmoidItem {
                             text: root.fmtTime(root.trackPos)
                             color: root.cDim
                             font.family: root.fontMono
-                            font.pixelSize: 10
+                            font.pixelSize: 12
                         }
                         Item { Layout.fillWidth: true }
                         Text {
                             text: root.fmtTime(root.trackLength)
                             color: root.cDim
                             font.family: root.fontMono
-                            font.pixelSize: 10
+                            font.pixelSize: 12
                         }
                     }
                 }
@@ -604,7 +604,7 @@ PlasmoidItem {
                                 text: model.identity || ("Player " + (index + 1))
                                 color: active ? root.cText : root.cDim
                                 font.family: root.fontMono
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                             }
                             MouseArea {
                                 anchors.fill: parent
