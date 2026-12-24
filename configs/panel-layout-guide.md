@@ -28,7 +28,7 @@ Si preferís un único panel superior continuo simulando 3 islas rectangulares, 
 
 ---
 
-## 2. Dock Flotante — "Placa del Taller" (52 px)
+## 2. Dock Flotante — "Placa del Taller" (56 px)
 
 El dock abandona por completo el rectángulo redondeado genérico: **usa directamente el `panel-background.svgz` biselado de `TallerPlasma`**, que corta a 45° las esquinas arriba-izquierda y abajo-derecha (exactamente como las ventanas `TallerDeco`), tiene cantos neutros de `1 px` y en `tasks.svgz` reserva el acento para la app activa:
 - **App con foco:** placa biselada en relieve con la faceta encendida del carril (`ButtonHover`: `#7dbb90` / `#e285bf`).
@@ -39,7 +39,7 @@ El dock abandona por completo el rectángulo redondeado genérico: **usa directa
 
 1. Clic derecho en el escritorio → **Añadir panel → Panel vacío** (Abajo):
    - **Alineación**: Centro · **Ancho**: `Ajustar al contenido` (`Fit content`)
-   - **Altura**: `52 px` · **Flotante**: `Activado`
+   - **Altura**: `56 px` (con menos de 56, Plasma baja los íconos de 32 a 22 px) · **Flotante**: `Activado`
    - **Visibilidad**: `Esquivar ventanas` (`Dodge windows`)
    - **Opacidad**: `Translúcida` (dejar el fondo nativo de `TallerPlasma` activo — **no** taparlo con bordes redondeados).
 2. **Estructura con separador de margen:**
