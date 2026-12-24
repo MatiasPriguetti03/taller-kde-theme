@@ -2,9 +2,9 @@
 
 Identidad visual moderna para **KDE Plasma 6 en CachyOS**, nacida del sistema de diseño **"El taller facetado"** de [Panda Designs](https://github.com/MatiasPriguetti03/panda-designs) e inspirada en la estética translúcida minimalista de [Mystical Blue Theme](https://github.com/juxtopposed/Mystical-Blue-Theme).
 
-> **Geometría:** biseles a 45°, rombos (`◆`) y filetes de 1 px.  
-> **Paleta:** obsidiana mineral (`#0d0f0e` / `#161a18`), verde esmeralda (`#4f7b5c` / `#68a078`), ciruela (`#a33d7c` / `#c4569a`), mostaza (`#e2b13c`) y papel crema (`#eef0ec` / `#f5eddb`).  
-> **Tipografía:** **Archivo** (interfaz) + **JetBrainsMono Nerd Font** (terminal, barra y títulos).
+> **Geometría:** biseles a 45° arriba-izquierda y abajo-derecha, rombos (`◆`) y cantos de 1 px con luz desde arriba a la izquierda. Lo activo lleva una *faceta encendida* en el bisel.  
+> **Paleta:** obsidiana mineral (`#0e1211` hueco / `#1a201d` ventana / `#28302c` relieve), verde esmeralda (`#47714f` relleno / `#7dbb90` encendido), ciruela (`#a33d7c` / `#e285bf`), mostaza (`#e2b13c`) y papel crema (`#eef0ec` / `#f5eddb`).  
+> **Tipografía:** **Archivo** (interfaz y títulos de ventana) + **JetBrainsMono Nerd Font** (terminal y datos).
 
 ---
 
@@ -46,6 +46,8 @@ El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema
 | **Decoración de ventanas (Aurorae)** | `aurorae/TallerDeco/` (`dist/TallerDeco.tar.gz`) | `~/.local/share/aurorae/themes/` |
 | **Plasma Desktop Theme (biselado + rombos)** | `plasma/TallerPlasma/` (`dist/TallerPlasma.tar.gz`) | `~/.local/share/plasma/desktoptheme/` |
 | **Kvantum Glassmorphism** | `kvantum/TallerKvantum/` (`dist/TallerKvantum.tar.gz`) + `TallerKvantumPlum` | `~/.config/Kvantum/` |
+| **Kvantum para Dolphin** | lo genera `scripts/make-plum-kvantum.sh` | `~/.config/Kvantum/TallerDolphin{,Plum}/` |
+| **Tema de íconos (carpetas y archivos)** | `icons/TallerIcons/` | `~/.local/share/icons/TallerIcons/` |
 | **Cursores minimalistas (24/32/48 px + animación)** | `cursors/TallerCursor/` y `TallerCursorPlum/` (`dist/`) | `~/.local/share/icons/` |
 | **Íconos vectoriales Panda + Switcher 1-clic** | `icons/taller-*.svg` + `apps/taller-switch-accent.desktop` | `~/.local/share/icons/TallerFacetado/` y `applications/` |
 | **Presets Barra 3 Islas + Placa Dock** | `configs/panel-colorizer-{topbar,dock}.json` | Panel Colorizer + `configs/panel-layout-guide.md` |
@@ -57,6 +59,20 @@ El cambio alcanza al esquema de color, al panel y los widgets de Plasma (el tema
 | **Wallpapers 16:9 + TopBlur** | `wallpapers/` | `~/.local/share/wallpapers/TallerFacetado/` |
 | **Widgets de escritorio facetados** | `plasmoids/taller-{mercados,equipo,panda,reloj}/` | `~/.local/share/plasma/plasmoids/` (con `scripts/install-widgets.sh`) |
 | **Script Progressive Blur** | `scripts/apply-progressive-blur.py` | Procesa cualquier wallpaper futuro para barra transparente |
+
+---
+
+## Modificar el estilo
+
+Los controles, el tema de Plasma, la decoración y los íconos salen de un solo script con la paleta y la geometría arriba de todo:
+
+```bash
+python3 scripts/build-tallado.py                 # regenera todo (requiere python-lxml)
+python3 scripts/build-tallado.py icons plasma    # o solo una parte: kvantum, plasma, deco, icons
+./scripts/build-dist.sh                          # rehace los .tar.gz de dist/
+```
+
+Dolphin usa su propia variante de Kvantum (Lugares hundido, archivos al frente). Los íconos siguen el esquema de color activo, así que un mismo tema sirve para los dos carriles.
 
 ---
 
@@ -104,10 +120,10 @@ Después: clic derecho en el escritorio → **Agregar widgets** → «Taller · 
 
 Seguí la guía en [`configs/panel-layout-guide.md`](configs/panel-layout-guide.md) para dejar:
 1. **Barra superior en 3 islas nativas biseladas (34 px):** 3 paneles superiores flotantes (`Izquierda`, `Centro`, `Derecha`, *Ajustar al contenido*) que usan directamente los biseles a 45° y el borde dinámico de `TallerPlasma` (sin depender de plugins externos): Panda + `TALLER` + Menú Global · Paginador + Reloj `ddd d MMM ◆ HH:mm` · Bandeja del sistema. *(Alternativa con un solo panel: presets `configs/panel-colorizer-*.json` con Panel Colorizer).*
-2. **Dock flotante "Placa del Taller" (52 px):** usa el fondo biselado a 45° de `TallerPlasma` (incluye variantes `translucent/` y `solid/` para evitar el fallback a Breeze en Plasma 6), indicadores de tarea limpios en `tasks.svgz` (línea de `2 px` sin cajas; acento del carril en la app con foco), botón 1-clic `◈` de cambio de carril y *Dodge Windows*.
+2. **Dock flotante "Placa del Taller" (52 px):** usa el fondo biselado a 45° de `TallerPlasma` (incluye variantes `translucent/` y `solid/` para evitar el fallback a Breeze en Plasma 6), indicadores de tarea limpios en `tasks.svgz` (placa con faceta para la app activa y un rombo para las abiertas; acento del carril en la app con foco), botón 1-clic `◈` de cambio de carril y *Dodge Windows*.
 3. **Better Blur (`kwin-effects-forceblur` / `better-blur-dx`)** usando la lista de clases de [`configs/better-blur-classes.txt`](configs/better-blur-classes.txt).
 4. **Organización de ventanas:** ventanas flotantes con mouse usando las zonas nativas de Plasma 6 (`Shift + arrastrar`, editables con `Meta+T`), o **Krohnkite** en *Scripts de KWin* con gaps de `10 px` si preferís tiling dinámico por teclado.
-5. **Íconos monocromáticos**: [YAMIS (Yet Another Monochrome Icon Set)](https://store.kde.org/p/2105677).
+5. **Íconos:** `TallerIcons` trae carpetas y archivos propios y toma el resto de [YAMIS (Yet Another Monochrome Icon Set)](https://store.kde.org/p/2105677), que tiene que estar instalado: sin él, el instalador copia el tema pero no lo activa.
 
 ---
 

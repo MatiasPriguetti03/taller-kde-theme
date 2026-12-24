@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Genera la variante Ciruela de Kvantum (TallerKvantumPlum) a partir de
-# TallerKvantum, cambiando los tonos esmeralda por sus pares ciruela.
+# Genera las variantes de Kvantum a partir de TallerKvantum:
+#   TallerKvantumPlum                  carril Ciruela
+#   TallerDolphin, TallerDolphinPlum   solo Dolphin: Lugares hundido y archivos al frente
 # Uso: scripts/make-plum-kvantum.sh <dir TallerKvantum> <dir destino Kvantum>
 #   ej: scripts/make-plum-kvantum.sh kvantum/TallerKvantum ~/.config/Kvantum
 # =============================================================================
@@ -16,18 +17,30 @@ mkdir -p "$DEST"
 cp "$SRC/LICENSE" "$DEST/" 2>/dev/null || true
 
 # Esmeralda → Ciruela (el enlace visitado hace el camino inverso, como en TallerPlum.colors)
-#   #4f7b5c → #a33d7c   acento
-#   #68a078 → #c4569a   acento claro
-#   #5c8f6b → #b34a8b   intermedio
-#   #7ab88c → #d66eae   brillo
-#   #2f4737 → #5a2347   selección inactiva
-SWAP='s/#c4569a/@@VISITED@@/gI;
-      s/#4f7b5c/#a33d7c/gI; s/#68a078/#c4569a/gI; s/#5c8f6b/#b34a8b/gI;
-      s/#7ab88c/#d66eae/gI; s/#2f4737/#5a2347/gI;
-      s/@@VISITED@@/#68a078/g'
+#   #47714f → #a33d7c   relleno
+#   #7dbb90 → #e285bf   acento encendido
+#   #243a2c → #43233a   selección suave
+#   #2f5b40 → #762054   selección
+SWAP='s/#e285bf/@@VISITED@@/gI;
+      s/#47714f/#a33d7c/gI; s/#7dbb90/#e285bf/gI;
+      s/#243a2c/#43233a/gI; s/#2f5b40/#762054/gI;
+      s/@@VISITED@@/#7dbb90/g'
 
 sed "$SWAP" "$SRC/TallerKvantum.svg" > "$DEST/TallerKvantumPlum.svg"
 sed -e "$SWAP" -e 's/Emerald & Plum/Plum \& Emerald/' \
     "$SRC/TallerKvantum.kvconfig" > "$DEST/TallerKvantumPlum.kvconfig"
 
-echo "TallerKvantumPlum generado en $DEST"
+# Dolphin: la ventana (Lugares, barra de estado) pasa a ser el fondo hundido y
+# la vista de archivos toma el color de ventana, así queda por delante.
+for lane in "" Plum; do
+    FROM="$SRC/TallerKvantum"; [[ -n "$lane" ]] && FROM="$DEST/TallerKvantumPlum"
+    OUT="$DEST_ROOT/TallerDolphin$lane"
+    rm -rf "$OUT"; mkdir -p "$OUT"
+    sed -E '/id="window-normal"/ s/#1a201d/#121715/g' "$FROM.svg" > "$OUT/TallerDolphin$lane.svg"
+    sed -e 's/^transparent_dolphin_view=true/transparent_dolphin_view=false/' \
+        -e 's/^window\.color=.*/window.color=#121715/' \
+        -e 's/^base\.color=.*/base.color=#1a201d/' \
+        "$FROM.kvconfig" > "$OUT/TallerDolphin$lane.kvconfig"
+done
+
+echo "TallerKvantumPlum, TallerDolphin y TallerDolphinPlum generados en $DEST_ROOT"

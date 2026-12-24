@@ -1,6 +1,6 @@
 /*
     Taller Facetado — forma base biselada (esquinas a 45° arriba-izquierda y
-    abajo-derecha, con una faceta opcional de acento arriba-derecha).
+    abajo-derecha, con una faceta encendida opcional en el bisel superior).
     Es la misma geometría que la FacetCard de los widgets del escritorio.
 
     SPDX-License-Identifier: GPL-2.0-or-later
@@ -20,6 +20,7 @@ Shape {
     property real accentSize: 0
 
     readonly property real _h: strokeWidth / 2
+    readonly property real _f: Math.min(9, accentSize * 0.4)
 
     layer.enabled: true
     layer.samples: 4
@@ -38,12 +39,14 @@ Shape {
         PathLine { x: facet.cut; y: facet._h }
     }
 
+    // faceta encendida sobre el bisel superior izquierdo
     ShapePath {
         fillColor: facet.accent
         strokeColor: "transparent"
-        startX: facet.width - facet.accentSize; startY: 0
-        PathLine { x: facet.width; y: 0 }
-        PathLine { x: facet.width; y: facet.accentSize }
-        PathLine { x: facet.width - facet.accentSize; y: 0 }
+        startX: facet.cut; startY: 0
+        PathLine { x: facet.cut + facet._f; y: 0 }
+        PathLine { x: 0; y: facet.cut + facet._f }
+        PathLine { x: 0; y: facet.cut }
+        PathLine { x: facet.cut; y: 0 }
     }
 }

@@ -11,8 +11,8 @@ Canvas {
     property real pulse: 1
     property color sage: "#6BA77C"
     property color plum: "#C4569A"
-    property color line: "#2C3330"
-    property color idle: "#1D2220"
+    property color line: "#39443E"
+    property color idle: "#28302C"
     renderStrategy: Canvas.Cooperative
     onLitChanged: requestPaint()
     onActiveChanged: requestPaint()

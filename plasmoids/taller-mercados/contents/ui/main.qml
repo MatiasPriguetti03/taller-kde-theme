@@ -13,13 +13,13 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
 
     // ── Paleta Taller ───────────────────────────────────────────
-    readonly property color cBg: "#E6131615"
-    readonly property color cInset: "#B30F1211"
-    readonly property color cLine: "#2C3330"
+    readonly property color cBg: "#E61A201D"
+    readonly property color cInset: "#B30E1211"
+    readonly property color cLine: "#39443E"
     readonly property color cText: "#F5EDDB"
-    readonly property color cDim: "#8E968F"
-    readonly property color cPlum: "#C4569A"
-    readonly property color cSage: "#6BA77C"
+    readonly property color cDim: "#A3ADA6"
+    readonly property color cPlum: "#E285BF"   // baja
+    readonly property color cSage: "#7DBB90"   // sube
     readonly property string fontFamily: Kirigami.Theme.defaultFont.family
 
     // ── Configuración ───────────────────────────────────────────
@@ -282,9 +282,9 @@ PlasmoidItem {
                     text: "MERCADOS"
                     color: root.cDim
                     font.family: root.fontFamily
-                    font.pixelSize: 11
+                    font.pixelSize: 12
                     font.weight: Font.DemiBold
-                    font.letterSpacing: 3
+                    font.letterSpacing: 0.6
                 }
                 Item { Layout.fillWidth: true }
                 Rectangle {
@@ -300,8 +300,8 @@ PlasmoidItem {
                     text: root.live ? "EN VIVO" : "CONECTANDO"
                     color: root.cDim
                     font.family: root.fontFamily
-                    font.pixelSize: 10
-                    font.letterSpacing: 2
+                    font.pixelSize: 12
+                    font.letterSpacing: 0.6
                 }
             }
 
@@ -322,7 +322,7 @@ PlasmoidItem {
                           + "   " + root.fmtPct(root.portfolio.pct) + "  hoy"
                     color: root.portfolio.chg >= 0 ? root.cSage : root.cPlum
                     font.family: root.fontFamily
-                    font.pixelSize: 12
+                    font.pixelSize: 13
                     font.features: ({ "tnum": 1 })
                 }
                 Text {
@@ -332,7 +332,7 @@ PlasmoidItem {
                           + "  " + root.fmtPct(root.portfolio.gainPct) + " total"
                     color: root.cDim
                     font.family: root.fontFamily
-                    font.pixelSize: 11
+                    font.pixelSize: 12
                     font.features: ({ "tnum": 1 })
                 }
             }
@@ -365,8 +365,8 @@ PlasmoidItem {
                                 text: root.sel ? (root.sel.kind === "crypto" ? "CRIPTO · USDT" : "ETF · USD") : ""
                                 color: root.cDim
                                 font.family: root.fontFamily
-                                font.pixelSize: 9
-                                font.letterSpacing: 1.5
+                                font.pixelSize: 11
+                                font.letterSpacing: 0.4
                             }
                         }
                         Item { Layout.fillWidth: true }
@@ -385,7 +385,7 @@ PlasmoidItem {
                                 text: root.sel && root.sel.price ? root.fmtPct(root.sel.pct) : ""
                                 color: root.sel && root.sel.pct >= 0 ? root.cSage : root.cPlum
                                 font.family: root.fontFamily
-                                font.pixelSize: 11
+                                font.pixelSize: 12
                                 font.features: ({ "tnum": 1 })
                             }
                         }
@@ -425,7 +425,7 @@ PlasmoidItem {
                             elide: Text.ElideRight
                             color: root.cDim
                             font.family: root.fontFamily
-                            font.pixelSize: 10
+                            font.pixelSize: 12
                             font.features: ({ "tnum": 1 })
                             text: {
                                 var p = big.points
@@ -453,7 +453,7 @@ PlasmoidItem {
                                     text: parent.modelData
                                     color: parent.active ? root.cText : root.cDim
                                     font.family: root.fontFamily
-                                    font.pixelSize: 10
+                                    font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                 }
                                 MouseArea {
@@ -500,7 +500,7 @@ PlasmoidItem {
 
                     Rectangle {
                         anchors.fill: parent
-                        color: rowItem.isSel ? "#1B211F" : (hover.containsMouse ? "#161B19" : "transparent")
+                        color: rowItem.isSel ? "#28302C" : (hover.containsMouse ? "#222925" : "transparent")
                     }
                     Rectangle {
                         visible: rowItem.isSel
@@ -529,8 +529,8 @@ PlasmoidItem {
                                       + (rowItem.qty > 0 ? " · " + rowItem.qty : "")
                                 color: root.cDim
                                 font.family: root.fontFamily
-                                font.pixelSize: 9
-                                font.letterSpacing: 1.2
+                                font.pixelSize: 11
+                                font.letterSpacing: 0.4
                             }
                         }
 
@@ -566,7 +566,7 @@ PlasmoidItem {
                                 text: rowItem.price ? root.fmtPct(rowItem.pct) : ""
                                 color: rowItem.pct >= 0 ? root.cSage : root.cPlum
                                 font.family: root.fontFamily
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                                 font.features: ({ "tnum": 1 })
                             }
                         }
@@ -588,8 +588,8 @@ PlasmoidItem {
                 text: "Binance · Yahoo Finance  —  act. " + root.updatedAt
                 color: Qt.rgba(root.cDim.r, root.cDim.g, root.cDim.b, 0.6)
                 font.family: root.fontFamily
-                font.pixelSize: 9
-                font.letterSpacing: 0.5
+                font.pixelSize: 11
+                font.letterSpacing: 0.1
             }
         }
     }

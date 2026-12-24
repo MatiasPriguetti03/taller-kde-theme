@@ -15,16 +15,15 @@ PlasmoidItem {
     id: root
 
     // ── Paleta Taller Facetado (sigue automáticamente Esmeralda / Ciruela) ───
-    readonly property color cBg: "#F7131615"
-    readonly property color cCard: "#1B201E"
-    readonly property color cInset: "#111513"
-    readonly property color cLine: "#313935"
+    readonly property color cBg: "#F71A201D"
+    readonly property color cCard: "#28302C"
+    readonly property color cInset: "#121715"
+    readonly property color cLine: "#39443E"
     readonly property color cText: "#F5EDDB"
-    readonly property color cSub: "#B8C0BA"
-    readonly property color cDim: "#8E968F"
-    readonly property color cSage: "#6BA77C"
-    readonly property color cDanger: "#E05A66"
-    readonly property color cDangerSoft: "#33E05A66"
+    readonly property color cSub: "#C9D1CB"
+    readonly property color cDim: "#A3ADA6"
+    readonly property color cDanger: "#F08A78"
+    readonly property color cDangerSoft: "#33F08A78"
     readonly property color cAccent: Kirigami.Theme.hoverColor
     readonly property color cAccentSoft: Qt.rgba(cAccent.r, cAccent.g, cAccent.b, 0.22)
     readonly property color cAccentTile: Qt.rgba(cAccent.r, cAccent.g, cAccent.b, 0.16)
@@ -521,7 +520,7 @@ PlasmoidItem {
                     text: tile.subtitle
                     color: tile.active ? root.cSub : root.cDim
                     font.family: root.fontUI
-                    font.pixelSize: 11
+                    font.pixelSize: 12
                     elide: Text.ElideRight
                 }
             }
@@ -538,7 +537,7 @@ PlasmoidItem {
                     anchors.centerIn: parent
                     text: tile.expandedList ? "▴" : "▾"
                     color: secMa.containsMouse ? root.cAccent : root.cSub
-                    font.pixelSize: 12
+                    font.pixelSize: 13
                 }
                 MouseArea {
                     id: secMa
@@ -598,17 +597,17 @@ PlasmoidItem {
                         text: "CONTROL"
                         color: root.cSub
                         font.family: root.fontMono
-                        font.pixelSize: 11
+                        font.pixelSize: 12
                         font.weight: Font.Bold
-                        font.letterSpacing: 1.5
+                        font.letterSpacing: 0.4
                     }
-                    Text { text: "◆"; color: root.cAccent; font.pixelSize: 10 }
+                    Text { text: "◆"; color: root.cAccent; font.pixelSize: 12 }
                     Text {
                         text: "TALLER"
                         color: root.cText
                         font.family: root.fontMono
-                        font.pixelSize: 11
-                        font.letterSpacing: 1.1
+                        font.pixelSize: 12
+                        font.letterSpacing: 0.3
                     }
 
                     Item { Layout.fillWidth: true }
@@ -696,15 +695,15 @@ PlasmoidItem {
                                 text: "DISPOSITIVOS BLUETOOTH"
                                 color: root.cSub
                                 font.family: root.fontMono
-                                font.pixelSize: 10
-                                font.letterSpacing: 1.0
+                                font.pixelSize: 12
+                                font.letterSpacing: 0.3
                             }
                             Item { Layout.fillWidth: true }
                             Text {
                                 text: "Ajustes ↗"
                                 color: root.cAccent
                                 font.family: root.fontMono
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                                 MouseArea {
                                     anchors.fill: parent
                                     cursorShape: Qt.PointingHandCursor
@@ -742,7 +741,7 @@ PlasmoidItem {
                                         text: modelData ? modelData.name : ""
                                         color: (modelData && modelData.connected) ? root.cText : root.cSub
                                         font.family: root.fontUI
-                                        font.pixelSize: 12
+                                        font.pixelSize: 13
                                         elide: Text.ElideRight
                                     }
                                     Text {
@@ -750,14 +749,14 @@ PlasmoidItem {
                                         text: (modelData && modelData.battery) ? (modelData.battery.percentage + "%") : ""
                                         color: root.cAccent
                                         font.family: root.fontMono
-                                        font.pixelSize: 11
+                                        font.pixelSize: 12
                                         font.weight: Font.Bold
                                     }
                                     Text {
                                         text: (modelData && modelData.connected) ? "Conectado" : "Conectar"
-                                        color: (modelData && modelData.connected) ? root.cSage : root.cDim
+                                        color: (modelData && modelData.connected) ? root.cAccent : root.cDim
                                         font.family: root.fontMono
-                                        font.pixelSize: 10
+                                        font.pixelSize: 12
                                     }
                                 }
                                 MouseArea {
@@ -779,7 +778,7 @@ PlasmoidItem {
                             text: "No hay dispositivos emparejados."
                             color: root.cDim
                             font.family: root.fontUI
-                            font.pixelSize: 11
+                            font.pixelSize: 12
                             Layout.leftMargin: 4
                         }
                     }
@@ -838,7 +837,7 @@ PlasmoidItem {
                                 text: root.sinkPercent + "%"
                                 color: root.sinkMuted ? root.cDim : root.cText
                                 font.family: root.fontMono
-                                font.pixelSize: 12
+                                font.pixelSize: 13
                                 font.weight: Font.Bold
                             }
 
@@ -851,7 +850,7 @@ PlasmoidItem {
                                     anchors.centerIn: parent
                                     text: root.showSinks ? "▴" : "▾"
                                     color: root.showSinks ? root.cAccent : root.cSub
-                                    font.pixelSize: 12
+                                    font.pixelSize: 13
                                 }
                                 MouseArea {
                                     id: soMa
@@ -872,14 +871,14 @@ PlasmoidItem {
                                 text: "SALIDA"
                                 color: root.cDim
                                 font.family: root.fontMono
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                             }
                             Text {
                                 Layout.fillWidth: true
                                 text: root.sink ? root.sink.description : ""
                                 color: root.cSub
                                 font.family: root.fontUI
-                                font.pixelSize: 11
+                                font.pixelSize: 12
                                 elide: Text.ElideRight
                                 MouseArea {
                                     anchors.fill: parent
@@ -899,8 +898,8 @@ PlasmoidItem {
                                 text: "SALIDA DE AUDIO"
                                 color: root.cSub
                                 font.family: root.fontMono
-                                font.pixelSize: 10
-                                font.letterSpacing: 1.0
+                                font.pixelSize: 12
+                                font.letterSpacing: 0.3
                             }
 
                             Repeater {
@@ -922,14 +921,14 @@ PlasmoidItem {
                                         Text {
                                             text: isDefault ? "◆" : "◇"
                                             color: isDefault ? root.cAccent : root.cDim
-                                            font.pixelSize: 10
+                                            font.pixelSize: 12
                                         }
                                         Text {
                                             Layout.fillWidth: true
                                             text: dev ? dev.description : ""
                                             color: isDefault ? root.cText : root.cSub
                                             font.family: root.fontUI
-                                            font.pixelSize: 12
+                                            font.pixelSize: 13
                                             font.weight: isDefault ? Font.DemiBold : Font.Normal
                                             elide: Text.ElideRight
                                         }
@@ -986,7 +985,7 @@ PlasmoidItem {
                             TallerSlider {
                                 Layout.fillWidth: true
                                 value: root.micPercent / 100.0
-                                fillColor: root.micInUse ? root.cDanger : root.cSage
+                                fillColor: root.micInUse ? root.cDanger : root.cAccent
                                 muted: root.micMuted
                                 onMoved: function (v) { root.setMicRatio(v) }
                             }
@@ -997,7 +996,7 @@ PlasmoidItem {
                                 text: root.micMuted ? "MUTE" : (root.micPercent + "%")
                                 color: root.micMuted ? root.cDanger : root.cSub
                                 font.family: root.fontMono
-                                font.pixelSize: 11
+                                font.pixelSize: 12
                                 font.weight: Font.DemiBold
                             }
                         }
@@ -1050,7 +1049,7 @@ PlasmoidItem {
                             text: root.brightState.percent + "%"
                             color: root.cText
                             font.family: root.fontMono
-                            font.pixelSize: 12
+                            font.pixelSize: 13
                             font.weight: Font.Bold
                         }
 
@@ -1060,7 +1059,7 @@ PlasmoidItem {
                             text: "Luz nocturna"
                             color: root.cText
                             font.family: root.fontUI
-                            font.pixelSize: 12
+                            font.pixelSize: 13
                             font.weight: Font.DemiBold
                         }
 
@@ -1086,7 +1085,7 @@ PlasmoidItem {
                                     text: "Noche"
                                     color: parent.parent.nightOn ? root.cText : root.cDim
                                     font.family: root.fontMono
-                                    font.pixelSize: 10
+                                    font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -1117,8 +1116,8 @@ PlasmoidItem {
                             text: "VPN"
                             color: root.cSub
                             font.family: root.fontMono
-                            font.pixelSize: 10
-                            font.letterSpacing: 1.0
+                            font.pixelSize: 12
+                            font.letterSpacing: 0.3
                         }
                         Repeater {
                             model: root.netState.vpns || []
@@ -1128,14 +1127,14 @@ PlasmoidItem {
                                 Text {
                                     text: modelData.active ? "◆" : "◇"
                                     color: modelData.active ? root.cAccent : root.cDim
-                                    font.pixelSize: 10
+                                    font.pixelSize: 12
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: modelData.name
                                     color: modelData.active ? root.cText : root.cSub
                                     font.family: root.fontUI
-                                    font.pixelSize: 12
+                                    font.pixelSize: 13
                                     elide: Text.ElideRight
                                 }
                                 Rectangle {
@@ -1148,7 +1147,7 @@ PlasmoidItem {
                                         text: modelData.active ? "Activa" : "Conectar"
                                         color: modelData.active ? root.cText : root.cSub
                                         font.family: root.fontMono
-                                        font.pixelSize: 10
+                                        font.pixelSize: 12
                                     }
                                     MouseArea {
                                         anchors.fill: parent
@@ -1176,16 +1175,16 @@ PlasmoidItem {
                             text: "ATAJOS"
                             color: root.cSub
                             font.family: root.fontMono
-                            font.pixelSize: 10
+                            font.pixelSize: 12
                             font.weight: Font.Bold
-                            font.letterSpacing: 1.2
+                            font.letterSpacing: 0.4
                         }
                         Item { Layout.fillWidth: true }
                         Text {
                             text: "✎ Editar"
                             color: editScMa.containsMouse ? root.cAccent : root.cDim
                             font.family: root.fontMono
-                            font.pixelSize: 10
+                            font.pixelSize: 12
                             MouseArea {
                                 id: editScMa
                                 anchors.fill: parent
@@ -1234,7 +1233,7 @@ PlasmoidItem {
                                         text: modelData.label || ""
                                         color: root.cText
                                         font.family: root.fontUI
-                                        font.pixelSize: 12
+                                        font.pixelSize: 13
                                         font.weight: Font.DemiBold
                                         elide: Text.ElideRight
                                     }
@@ -1277,7 +1276,7 @@ PlasmoidItem {
                                     text: modelData.short
                                     color: active ? root.cText : root.cSub
                                     font.family: root.fontMono
-                                    font.pixelSize: 11
+                                    font.pixelSize: 12
                                     font.weight: active ? Font.Bold : Font.Normal
                                 }
                                 MouseArea {
@@ -1319,9 +1318,9 @@ PlasmoidItem {
                                 text: "AJUSTES"
                                 color: cfgFootMa.containsMouse ? root.cInset : root.cText
                                 font.family: root.fontMono
-                                font.pixelSize: 11
+                                font.pixelSize: 12
                                 font.weight: Font.Bold
-                                font.letterSpacing: 0.9
+                                font.letterSpacing: 0.3
                             }
                         }
 
@@ -1395,9 +1394,9 @@ PlasmoidItem {
                                 text: "APAGAR"
                                 color: pwrFootMa.containsMouse ? root.cInset : root.cText
                                 font.family: root.fontMono
-                                font.pixelSize: 11
+                                font.pixelSize: 12
                                 font.weight: Font.Bold
-                                font.letterSpacing: 0.9
+                                font.letterSpacing: 0.3
                             }
                         }
 

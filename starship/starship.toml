@@ -6,7 +6,7 @@ $character"""
 add_newline = true
 
 [directory]
-style = "bold #68a078"
+style = "bold #7dbb90"
 truncation_length = 3
 truncation_symbol = "…/"
 read_only = " 󰌾"
@@ -15,7 +15,7 @@ read_only_style = "#c44d56"
 [git_branch]
 symbol = "◇ "
 format = "on [$symbol$branch]($style) "
-style = "bold #c4569a"
+style = "bold #e285bf"
 
 [git_status]
 format = '([\[$all_status$ahead_behind\]]($style) )'
@@ -24,7 +24,7 @@ style = "#e2b13c"
 [nodejs]
 symbol = "⬡ "
 format = "via [$symbol($version )]($style)"
-style = "#68a078"
+style = "#7dbb90"
 
 [python]
 symbol = "◆ "
@@ -34,7 +34,7 @@ style = "#e2b13c"
 [rust]
 symbol = "◈ "
 format = "via [$symbol$version ]($style)"
-style = "#c4569a"
+style = "#e285bf"
 
 [cmd_duration]
 min_time = 1500
@@ -42,6 +42,6 @@ format = "took [$duration]($style) "
 style = "#848d87"
 
 [character]
-success_symbol = "[▸](bold #68a078)"
+success_symbol = "[▸](bold #7dbb90)"
 error_symbol = "[▸](bold #c44d56)"
 vicmd_symbol = "[◂](bold #e2b13c)"

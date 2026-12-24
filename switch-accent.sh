@@ -26,7 +26,7 @@ fi
 # Kvantum no lee el esquema de color de KDE: cada carril tiene su propio tema.
 set_kvantum() {
     command -v kvantummanager >/dev/null 2>&1 || return 0
-    if [[ "$1" == "TallerKvantumPlum" && ! -d "$KVANTUM_DIR/TallerKvantumPlum" ]]; then
+    if [[ ! -d "$KVANTUM_DIR/TallerKvantumPlum" || ! -d "$KVANTUM_DIR/TallerDolphinPlum" ]]; then
         if [[ -x "$BASE_DIR/scripts/make-plum-kvantum.sh" && -d "$BASE_DIR/kvantum/TallerKvantum" ]]; then
             "$BASE_DIR/scripts/make-plum-kvantum.sh" "$BASE_DIR/kvantum/TallerKvantum" "$KVANTUM_DIR" >/dev/null
         elif [[ -d "$KVANTUM_DIR/TallerKvantum" && -x "$BASE_DIR/make-plum-kvantum.sh" ]]; then
@@ -34,6 +34,13 @@ set_kvantum() {
         fi
     fi
     kvantummanager --set "$1" >/dev/null 2>&1 || true
+    # Dolphin usa su propia variante (Lugares hundido), también por carril
+    if command -v kwriteconfig6 >/dev/null 2>&1; then
+        local on="TallerDolphin" off="TallerDolphinPlum"
+        [[ "$1" == "TallerKvantumPlum" ]] && { on="TallerDolphinPlum"; off="TallerDolphin"; }
+        kwriteconfig6 --file "$KVANTUM_DIR/kvantum.kvconfig" --group Applications --key "$off" --delete ""
+        kwriteconfig6 --file "$KVANTUM_DIR/kvantum.kvconfig" --group Applications --key "$on" dolphin
+    fi
 }
 
 set_cursor() {
@@ -58,7 +65,7 @@ set_rofi_lane() {
     else
         # Garantizar que exista @plum-soft si es un config.rasi anterior
         if ! grep -q "plum-soft:" "$ROFI_CFG"; then
-            sed -i '/plum:/a\    plum-soft:      rgba(163, 61, 124, 24%);' "$ROFI_CFG"
+            sed -i '/plum:/a\    plum-soft:      rgba(163, 61, 124, 34%);' "$ROFI_CFG"
         fi
         sed -i \
             -e 's/border-color:[[:space:]]*@emerald;/border-color:     @plum;/g' \
@@ -81,15 +88,15 @@ case "$MODE" in
         set_rofi_lane emerald
         if [[ -f "$FF_CFG" ]]; then
             sed -i 's/panda-emblem-plum\.png/panda-emblem.png/g' "$FF_CFG"
-            sed -i 's/"keys": "#c4569a"/"keys": "#68a078"/g' "$FF_CFG"
-            sed -i 's/"separator": "#a33d7c"/"separator": "#4f7b5c"/g' "$FF_CFG"
+            sed -i -E 's/"keys": "#(c4569a|e285bf|68a078)"/"keys": "#7dbb90"/g' "$FF_CFG"
+            sed -i -E 's/"separator": "#(a33d7c|4f7b5c)"/"separator": "#47714f"/g' "$FF_CFG"
         fi
         if [[ -f "$ICON_DIR/taller-panda-launcher.svg" ]]; then
             ln -sf "$ICON_DIR/taller-panda-launcher.svg" "$ICON_DIR/taller-panda-active.svg"
         fi
         echo "emerald" > "$STATE_FILE"
-        command -v notify-send >/dev/null 2>&1 && notify-send -i "$ICON_DIR/taller-panda-launcher.svg" "Taller Facetado" "Carril Esmeralda (#4f7b5c) activo" 2>/dev/null || true
-        echo "✓ Carril Esmeralda (#4f7b5c) activo. Reabrí las apps abiertas para ver el cambio de Kvantum."
+        command -v notify-send >/dev/null 2>&1 && notify-send -i "$ICON_DIR/taller-panda-launcher.svg" "Taller Facetado" "Carril Esmeralda (#47714f) activo" 2>/dev/null || true
+        echo "✓ Carril Esmeralda (#47714f) activo. Reabrí las apps abiertas para ver el cambio de Kvantum."
         ;;
     plum|purpura|purple)
         echo "◆ Activando carril Ciruela (Creativo / A tu manera)..."
@@ -99,8 +106,8 @@ case "$MODE" in
         set_rofi_lane plum
         if [[ -f "$FF_CFG" ]]; then
             sed -i 's/panda-emblem\.png/panda-emblem-plum.png/g' "$FF_CFG"
-            sed -i 's/"keys": "#68a078"/"keys": "#c4569a"/g' "$FF_CFG"
-            sed -i 's/"separator": "#4f7b5c"/"separator": "#a33d7c"/g' "$FF_CFG"
+            sed -i -E 's/"keys": "#(68a078|7dbb90|c4569a)"/"keys": "#e285bf"/g' "$FF_CFG"
+            sed -i -E 's/"separator": "#(4f7b5c|47714f)"/"separator": "#a33d7c"/g' "$FF_CFG"
         fi
         if [[ -f "$ICON_DIR/taller-panda-launcher-plum.svg" ]]; then
             ln -sf "$ICON_DIR/taller-panda-launcher-plum.svg" "$ICON_DIR/taller-panda-active.svg"

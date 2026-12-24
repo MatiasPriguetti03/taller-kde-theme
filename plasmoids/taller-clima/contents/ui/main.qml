@@ -8,12 +8,11 @@ import org.kde.kirigami as Kirigami
 PlasmoidItem {
     id: root
 
-    readonly property color cBg: "#EB131615"
-    readonly property color cInset: "#B80F1211"
-    readonly property color cLine: "#2C3330"
+    readonly property color cBg: "#EB1A201D"
+    readonly property color cInset: "#B80E1211"
+    readonly property color cLine: "#39443E"
     readonly property color cText: "#F5EDDB"
-    readonly property color cDim: "#8E968F"
-    readonly property color cSage: "#6BA77C"
+    readonly property color cDim: "#A3ADA6"
     readonly property color cAccent: Kirigami.Theme.hoverColor
     readonly property color cAccentSoft: Qt.rgba(cAccent.r, cAccent.g, cAccent.b, 0.20)
     readonly property string fontUI: Kirigami.Theme.defaultFont.family
@@ -104,13 +103,13 @@ PlasmoidItem {
                 text: root.weather ? (root.weather.temp + "°") : "–°"
                 color: root.cText
                 font.family: root.fontUI
-                font.pixelSize: 12
+                font.pixelSize: 13
                 font.weight: Font.DemiBold
             }
             Text {
                 text: "◆"
                 color: root.cAccent
-                font.pixelSize: 8
+                font.pixelSize: 11
                 Layout.leftMargin: 3
             }
         }
@@ -152,17 +151,17 @@ PlasmoidItem {
                         text: "CLIMA"
                         color: root.cDim
                         font.family: root.fontMono
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                         font.weight: Font.Bold
-                        font.letterSpacing: 1.4
+                        font.letterSpacing: 0.4
                     }
-                    Text { text: "◆"; color: root.cAccent; font.pixelSize: 9 }
+                    Text { text: "◆"; color: root.cAccent; font.pixelSize: 11 }
                     Text {
                         Layout.fillWidth: true
                         text: root.weather ? root.weather.city.toUpperCase() : "CARGANDO"
                         color: root.cText
                         font.family: root.fontMono
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                         elide: Text.ElideRight
                     }
                     Text {
@@ -170,7 +169,7 @@ PlasmoidItem {
                         text: root.weather ? root.weather.updated : ""
                         color: root.cDim
                         font.family: root.fontMono
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                     }
                     Rectangle {
                         Layout.preferredWidth: 22
@@ -202,7 +201,7 @@ PlasmoidItem {
                     text: root.loading ? "Consultando Open-Meteo…" : "No se pudo obtener el clima. Hacé click en actualizar."
                     color: root.cDim
                     font.family: root.fontUI
-                    font.pixelSize: 12
+                    font.pixelSize: 13
                     verticalAlignment: Text.AlignVCenter
                 }
 
@@ -234,7 +233,7 @@ PlasmoidItem {
                             text: root.weather ? root.weather.desc : ""
                             color: root.cDim
                             font.family: root.fontUI
-                            font.pixelSize: 12
+                            font.pixelSize: 13
                         }
                     }
 
@@ -248,21 +247,21 @@ PlasmoidItem {
                             text: root.weather ? ("ST " + root.weather.feels + "°") : ""
                             color: root.cText
                             font.family: root.fontMono
-                            font.pixelSize: 11
+                            font.pixelSize: 12
                         }
                         Text {
                             Layout.alignment: Qt.AlignRight
                             text: root.weather ? ("HUM " + root.weather.humidity + "%") : ""
                             color: root.cDim
                             font.family: root.fontMono
-                            font.pixelSize: 10
+                            font.pixelSize: 12
                         }
                         Text {
                             Layout.alignment: Qt.AlignRight
                             text: root.weather ? ("VTO " + root.weather.wind + " km/h") : ""
                             color: root.cDim
                             font.family: root.fontMono
-                            font.pixelSize: 10
+                            font.pixelSize: 12
                         }
                     }
                 }
@@ -277,8 +276,8 @@ PlasmoidItem {
                         text: "PRÓXIMAS HORAS"
                         color: root.cDim
                         font.family: root.fontMono
-                        font.pixelSize: 10
-                        font.letterSpacing: 1.1
+                        font.pixelSize: 12
+                        font.letterSpacing: 0.3
                     }
 
                     RowLayout {
@@ -288,7 +287,7 @@ PlasmoidItem {
                             model: root.weather ? (root.weather.hourly || []) : []
                             Rectangle {
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: 68
+                                Layout.preferredHeight: 84
                                 color: root.cInset
                                 border.color: root.cLine
                                 border.width: 1
@@ -302,7 +301,7 @@ PlasmoidItem {
                                         text: modelData.hour
                                         color: root.cDim
                                         font.family: root.fontMono
-                                        font.pixelSize: 10
+                                        font.pixelSize: 12
                                     }
                                     Kirigami.Icon {
                                         Layout.alignment: Qt.AlignHCenter
@@ -317,7 +316,7 @@ PlasmoidItem {
                                         text: modelData.temp + "°"
                                         color: root.cText
                                         font.family: root.fontUI
-                                        font.pixelSize: 12
+                                        font.pixelSize: 13
                                         font.weight: Font.DemiBold
                                     }
                                     Text {
@@ -325,7 +324,7 @@ PlasmoidItem {
                                         text: modelData.rain >= 15 ? (modelData.rain + "%") : ""
                                         color: root.cAccent
                                         font.family: root.fontMono
-                                        font.pixelSize: 9
+                                        font.pixelSize: 11
                                     }
                                 }
                             }
@@ -344,8 +343,8 @@ PlasmoidItem {
                         text: "PRÓXIMOS 5 DÍAS"
                         color: root.cDim
                         font.family: root.fontMono
-                        font.pixelSize: 10
-                        font.letterSpacing: 1.1
+                        font.pixelSize: 12
+                        font.letterSpacing: 0.3
                     }
 
                     Repeater {
@@ -362,7 +361,7 @@ PlasmoidItem {
                                 text: modelData.day
                                 color: index === 0 ? root.cText : root.cDim
                                 font.family: root.fontUI
-                                font.pixelSize: 12
+                                font.pixelSize: 13
                                 font.weight: index === 0 ? Font.DemiBold : Font.Normal
                             }
                             Kirigami.Icon {
@@ -377,7 +376,7 @@ PlasmoidItem {
                                 text: modelData.rain >= 15 ? (modelData.rain + "%") : ""
                                 color: root.cAccent
                                 font.family: root.fontMono
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                                 horizontalAlignment: Text.AlignRight
                             }
                             Text {
@@ -385,7 +384,7 @@ PlasmoidItem {
                                 text: modelData.min + "°"
                                 color: root.cDim
                                 font.family: root.fontMono
-                                font.pixelSize: 11
+                                font.pixelSize: 12
                                 horizontalAlignment: Text.AlignRight
                             }
                             Item {
@@ -401,7 +400,7 @@ PlasmoidItem {
                                     height: parent.height
                                     gradient: Gradient {
                                         orientation: Gradient.Horizontal
-                                        GradientStop { position: 0.0; color: root.cSage }
+                                        GradientStop { position: 0.0; color: root.cAccent }
                                         GradientStop { position: 1.0; color: root.cAccent }
                                     }
                                 }
@@ -411,7 +410,7 @@ PlasmoidItem {
                                 text: modelData.max + "°"
                                 color: root.cText
                                 font.family: root.fontMono
-                                font.pixelSize: 11
+                                font.pixelSize: 12
                                 font.weight: Font.DemiBold
                                 horizontalAlignment: Text.AlignRight
                             }

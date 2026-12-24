@@ -13,15 +13,15 @@ import org.kde.kirigami as Kirigami
 
 QtObject {
     readonly property color obsidian: "#0D0F0E"
-    readonly property color card: "#E6131615"
+    readonly property color card: "#E61A201D"
     readonly property color inset: "#CC0D0F0E"
-    readonly property color line: "#313935"
-    readonly property color lineSoft: "#5C313935"
+    readonly property color line: "#39443E"
+    readonly property color lineSoft: "#5C39443E"
     readonly property color text: "#F5EDDB"
-    readonly property color sub: "#B8C0BA"
-    readonly property color dim: "#8E968F"
+    readonly property color sub: "#C9D1CB"
+    readonly property color dim: "#A3ADA6"
     readonly property color mustard: "#E2B13C"
-    readonly property color danger: "#E05A66"
+    readonly property color danger: "#F08A78"
 
     readonly property string fontUI: Kirigami.Theme.defaultFont.family
     readonly property string fontMono: "JetBrainsMono Nerd Font"

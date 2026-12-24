@@ -4,7 +4,7 @@ import QtQuick
 Canvas {
     id: g
     property real value: 0
-    property color trackColor: "#2C3330"
+    property color trackColor: "#39443E"
     property color fillColor: "#6BA77C"
     property real stroke: 5
     renderStrategy: Canvas.Cooperative

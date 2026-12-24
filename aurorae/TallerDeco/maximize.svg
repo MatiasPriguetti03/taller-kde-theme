@@ -1,33 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="100" viewBox="0 0 36 100">
-  <g id="active-center" transform="translate(0,0)">
-    <rect x="0" y="0" width="36" height="16" fill="none"/>
-    <polygon points="4,1 35,1 35,12 32,15 1,15 1,4" fill="#4f7b5c" stroke="#68a078" stroke-width="0.9"/>
-    <polygon points="4.6,1.6 34.4,1.6 34.4,11.6 31.6,14.4 1.6,14.4 1.6,4.4" fill="none" stroke="#eef0ec" stroke-opacity="0.14" stroke-width="0.5"/>
-    <g opacity="0.7"><polygon points="15,5 21,5 21,11 15,11" fill="none" stroke="#f5eddb" stroke-width="1.25"/></g>
-  </g>
-  <g id="hover-center" transform="translate(0,20)">
-    <rect x="0" y="0" width="36" height="16" fill="none"/>
-    <polygon points="4,1 35,1 35,12 32,15 1,15 1,4" fill="#68a078" stroke="#e3ebe4" stroke-width="0.9"/>
-    <polygon points="4.6,1.6 34.4,1.6 34.4,11.6 31.6,14.4 1.6,14.4 1.6,4.4" fill="none" stroke="#eef0ec" stroke-opacity="0.35" stroke-width="0.5"/>
-    <g opacity="1"><polygon points="15,5 21,5 21,11 15,11" fill="none" stroke="#f5eddb" stroke-width="1.25"/></g>
-  </g>
-  <g id="pressed-center" transform="translate(0,40)">
-    <rect x="0" y="0" width="36" height="16" fill="none"/>
-    <polygon points="4,1 35,1 35,12 32,15 1,15 1,4" fill="#2f5b40" stroke="#4f7b5c" stroke-width="0.9"/>
-    <polygon points="4.6,1.6 34.4,1.6 34.4,11.6 31.6,14.4 1.6,14.4 1.6,4.4" fill="none" stroke="#eef0ec" stroke-opacity="0.08" stroke-width="0.5"/>
-    <g opacity="1"><polygon points="15,5 21,5 21,11 15,11" fill="none" stroke="#f5eddb" stroke-width="1.25"/></g>
-  </g>
-  <g id="inactive-center" transform="translate(0,60)">
-    <rect x="0" y="0" width="36" height="16" fill="none"/>
-    <polygon points="4,1 35,1 35,12 32,15 1,15 1,4" fill="#232b26" stroke="#35423a" stroke-width="0.9"/>
-    <polygon points="4.6,1.6 34.4,1.6 34.4,11.6 31.6,14.4 1.6,14.4 1.6,4.4" fill="none" stroke="#eef0ec" stroke-opacity="0.06" stroke-width="0.5"/>
-    <g opacity="0.35"><polygon points="15,5 21,5 21,11 15,11" fill="none" stroke="#f5eddb" stroke-width="1.25"/></g>
-  </g>
-  <g id="deactivated-center" transform="translate(0,80)">
-    <rect x="0" y="0" width="36" height="16" fill="none"/>
-    <polygon points="4,1 35,1 35,12 32,15 1,15 1,4" fill="#2a302d" stroke="#39413d" stroke-width="0.9"/>
-    <polygon points="4.6,1.6 34.4,1.6 34.4,11.6 31.6,14.4 1.6,14.4 1.6,4.4" fill="none" stroke="#eef0ec" stroke-opacity="0.04" stroke-width="0.5"/>
-    <g opacity="0.2"><polygon points="15,5 21,5 21,11 15,11" fill="none" stroke="#f5eddb" stroke-width="1.25"/></g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="100" viewBox="0 0 22 100">
+<g id="active-center" transform="translate(0,0)"><rect x="0" y="0" width="22" height="16" fill="#000000" fill-opacity="0"/><polygon points="5,0 22,0 22,11 17,16 0,16 0,5" fill="#47714f"/><polygon points="5,0 15,0 7,16 0,16 0,5" fill="#6ba77c"/><path d="M8,5 H14 V11 H8 Z" fill="none" stroke="#f5eddb" stroke-opacity="0.95" stroke-width="1.4"/></g>
+<g id="hover-center" transform="translate(0,20)"><rect x="0" y="0" width="22" height="16" fill="#000000" fill-opacity="0"/><polygon points="5,0 22,0 22,11 17,16 0,16 0,5" fill="#5c9068"/><polygon points="5,0 15,0 7,16 0,16 0,5" fill="#7dbb90"/><path d="M8,5 H14 V11 H8 Z" fill="none" stroke="#f5eddb" stroke-opacity="1" stroke-width="1.4"/></g>
+<g id="pressed-center" transform="translate(0,40)"><rect x="0" y="0" width="22" height="16" fill="#000000" fill-opacity="0"/><polygon points="5,0 22,0 22,11 17,16 0,16 0,5" fill="#2f5b40"/><polygon points="5,0 15,0 7,16 0,16 0,5" fill="#47714f"/><path d="M8,5 H14 V11 H8 Z" fill="none" stroke="#f5eddb" stroke-opacity="1" stroke-width="1.4"/></g>
+<g id="inactive-center" transform="translate(0,60)"><rect x="0" y="0" width="22" height="16" fill="#000000" fill-opacity="0"/><polygon points="5,0 22,0 22,11 17,16 0,16 0,5" fill="#28302c"/><polygon points="5,0 15,0 7,16 0,16 0,5" fill="#39443e"/><path d="M8,5 H14 V11 H8 Z" fill="none" stroke="#f5eddb" stroke-opacity="0.6" stroke-width="1.4"/></g>
+<g id="deactivated-center" transform="translate(0,80)"><rect x="0" y="0" width="22" height="16" fill="#000000" fill-opacity="0"/><polygon points="5,0 22,0 22,11 17,16 0,16 0,5" fill="#1a201d"/><polygon points="5,0 15,0 7,16 0,16 0,5" fill="#28302c"/><path d="M8,5 H14 V11 H8 Z" fill="none" stroke="#f5eddb" stroke-opacity="0.25" stroke-width="1.4"/></g>
 </svg>

@@ -1,9 +1,10 @@
 import QtQuick
+import QtQuick.Shapes
 
 Item {
     id: slider
     property real value: 0.5   // 0.0 .. 1.0
-    property color trackColor: "#2C3330"
+    property color trackColor: "#0E1211"
     property color fillColor: "#C4569A"
     property color handleColor: "#F5EDDB"
     property bool muted: false
@@ -28,17 +29,32 @@ Item {
         }
     }
 
-    // Thumb facetado (rombo/cuadrado fino)
-    Rectangle {
-        width: ma.containsMouse || ma.pressed ? 11 : 9
+    // Perilla: rombo de dos caras, siempre por encima del surco
+    Shape {
+        id: thumb
+        z: 2
+        width: ma.containsMouse || ma.pressed ? 18 : 16
         height: width
-        rotation: 45
         anchors.verticalCenter: parent.verticalCenter
         x: Math.max(0, Math.min(parent.width - width, parent.width * slider.clamped - width / 2))
-        color: slider.muted ? "#8E968F" : slider.handleColor
-        border.color: slider.muted ? "#2C3330" : slider.fillColor
-        border.width: 1.5
+        layer.enabled: true
+        layer.samples: 4
         Behavior on width { NumberAnimation { duration: 80 } }
+        ShapePath {
+            strokeColor: "transparent"
+            fillColor: slider.muted ? "#A3ADA6" : slider.handleColor
+            startX: thumb.width / 2; startY: 0
+            PathLine { x: thumb.width; y: thumb.height / 2 }
+            PathLine { x: thumb.width / 2; y: thumb.height }
+            PathLine { x: 0; y: thumb.height / 2 }
+        }
+        ShapePath {
+            strokeColor: "transparent"
+            fillColor: slider.muted ? "#7B8980" : "#C3C7BE"
+            startX: thumb.width / 2; startY: 0
+            PathLine { x: thumb.width; y: thumb.height / 2 }
+            PathLine { x: thumb.width / 2; y: thumb.height }
+        }
     }
 
     MouseArea {
