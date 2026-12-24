@@ -1,6 +1,6 @@
 # Barra Superior y Dock — Identidad "Taller Facetado" (CachyOS KDE Plasma 6)
 
-Para que la barra superior y el dock no se vean genéricos sino parte directa del sistema de **Panda Designs** (*biseles a 45°, rombos `◆`, filetes de 1 px y doble carril Esmeralda/Ciruela*), `TallerPlasma` ya trae biseles reales en `panel-background.svgz`, popups con filete de acento en `dialogs/background.svgz` e indicadores de tarea limpios (línea de `2 px` sin cajas) en `tasks.svgz`.
+Para que la barra superior y el dock no se vean genéricos sino parte directa del sistema de **Panda Designs** (*biseles a 45°, rombos `◆`, filetes de 1 px y doble carril Esmeralda/Ciruela*), `TallerPlasma` ya trae biseles reales en `panel-background.svgz`, popups con filete de acento en `dialogs/background.svgz` e indicadores de tarea limpios (barra a 45° sin cajas) en `tasks.svgz`.
 
 ---
 
@@ -31,11 +31,20 @@ Si preferís un único panel superior continuo simulando 3 islas rectangulares, 
 ## 2. Dock Flotante — "Placa del Taller" (56 px)
 
 El dock abandona por completo el rectángulo redondeado genérico: **usa directamente el `panel-background.svgz` biselado de `TallerPlasma`**, que corta a 45° las esquinas arriba-izquierda y abajo-derecha (exactamente como las ventanas `TallerDeco`), tiene cantos neutros de `1 px` y en `tasks.svgz` reserva el acento para la app activa:
-- **App con foco:** placa biselada en relieve con la faceta encendida del carril (`ButtonHover`: `#7dbb90` / `#e285bf`).
-- **App abierta sin foco:** un rombo papel debajo del ícono.
-- **Hover:** tinte papel muy leve con el bisel a 45°.
-- **Minimizada:** el mismo rombo, atenuado.
-- **Atención:** placa y faceta en mostaza (`#e2b13c`).
+- **App con foco:** barra larga a 45° con el acento del carril (`ButtonHover`: `#7dbb90` / `#e285bf`).
+- **App abierta sin foco:** barra corta papel; con varias ventanas suma marcas a los lados.
+- **Hover:** fondo papel muy leve en toda la sección, sin cambiar la barra.
+- **Minimizada:** la misma barra corta, atenuada.
+- **Atención:** barra en mostaza (`#e2b13c`).
+
+**Selector animado (opcional):** el widget invisible **Taller · Selector del dock** hace que la barra viaje de una app a otra, muestra un segmento por ventana (hasta 3), atenúa el ícono de las minimizadas y hace latir tres veces la que pide atención. Con el dock ya armado:
+
+```bash
+./scripts/apply-dock-selector.sh            # lo agrega (guarda un respaldo de los paneles)
+./scripts/apply-dock-selector.sh --remove   # lo quita; quedan los indicadores fijos del tema
+```
+
+Funciona en paneles inferiores. Se apoya en partes internas del gestor de tareas (probado en Plasma 6.8): si una actualización las cambia, quedan los indicadores fijos.
 
 1. Clic derecho en el escritorio → **Añadir panel → Panel vacío** (Abajo):
    - **Alineación**: Centro · **Ancho**: `Ajustar al contenido` (`Fit content`)

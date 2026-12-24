@@ -451,25 +451,40 @@ def plasma():
         sh.margins(s, 6, 6, 6, 6)
     save(W + 'frame.svgz', sh)
 
-    # Indicadores de tareas: el enfocado es una placa con faceta; el resto, un rombo
+    # Indicadores de tareas: una barra a 45°, corta si está abierta y larga si está activa.
+    # Es el respaldo fijo de plasmoids/taller-selector, que dibuja lo mismo con animación.
     sh = Sheet()
-    dot = lambda paint: (lambda w, h: poly([(w / 2, h - 5), (w / 2 + 2.5, h - 2.5), (w / 2, h), (w / 2 - 2.5, h - 2.5)], paint))
-    T = {'normal': (None, None, None, p(PAPEL, .6)), 'hover': (p(PAPEL, .09), None, None, p(PAPEL, .9)),
-         'focus': (p(REALCE), edge, L, None), 'minimized': (None, None, None, p(PAPEL, .28)),
-         'attention': (k('NeutralText', .18), k('NeutralText'), k('NeutralText'), None),
-         'progress': (k('ButtonHover', .22), None, None, None)}
-    for pre in ('', 'north-', 'south-', 'west-', 'east-'):
-        for st, (fill, e, lit, d) in T.items():
-            pl = plate(11, 7, fill, e, e, lit, M=48)
-            if d:
-                side = {'': 'bottom', 'south-': 'bottom', 'north-': 'top', 'west-': 'left', 'east-': 'right'}[pre]
+    SIDE = {'': 'bottom', 'south-': 'bottom', 'north-': 'top', 'west-': 'left', 'east-': 'right'}
+
+    def bar(side, w, h, n, paint, off=0):
+        """Barra de n px de largo, a 3 px del borde de la pantalla."""
+        if side in ('top', 'bottom'):
+            x, y = w / 2 - n / 2 + off, (h - 6 if side == 'bottom' else 3)
+            return poly([(x + 3, y), (x + n, y), (x + n - 3, y + 3), (x, y + 3)], paint)
+        x, y = (w - 6 if side == 'right' else 3), h / 2 - n / 2 + off
+        return poly([(x, y + 3), (x + 3, y), (x + 3, y + n - 3), (x, y + n)], paint)
+
+    W_, M_K = p(PAPEL, .08), k('NeutralText')
+    T = {'normal': (None, 8, p(PAPEL, .65)), 'hover': (W_, 8, p(PAPEL, .65)),
+         'focus': (None, 20, L), 'focus-hover': (W_, 20, L),
+         'minimized': (None, 8, p(PAPEL, .28)), 'minimized-hover': (W_, 8, p(PAPEL, .28)),
+         'attention': (None, 12, M_K), 'attention-hover': (W_, 12, M_K),
+         'launcher-hover': (W_, 0, None), 'progress': (k('ButtonHover', .22), 0, None)}
+    for pre, side in SIDE.items():
+        for st, (fill, n, paint) in T.items():
+            pl = plate(11, 7, fill, M=48)
+            if n:
                 w, h, s = pl[side]
-                cx, cy = {'bottom': (w / 2, h - 3), 'top': (w / 2, 3), 'left': (3, h / 2), 'right': (w - 3, h / 2)}[side]
-                pl[side] = (w, h, s + poly([(cx, cy - 2.5), (cx + 3, cy), (cx, cy + 2.5), (cx - 3, cy)], d))
+                pl[side] = (w, h, s + bar(side, w, h, n, paint))
             sh.frame(f'{pre}{st}', pl)
+    # Varias ventanas: una marca a cada lado de la barra
+    for side in ('top', 'bottom', 'left', 'right'):
+        w, h = (40, 6) if side in ('top', 'bottom') else (6, 40)
+        sh.add(f'group-expander-{side}', w, h, rect(0, 0, w, h, NONE)
+               + ''.join(bar(side, w, h, 6, p(PAPEL, .65), o) for o in (-17, 17)))
     sh.margins('', 5, 7, 7, 7)
     sh.margins('', 5, 7, 7, 7, kind='thick-hint')
-    # el borde se estira (no se repite) para que haya un solo rombo por app
+    # el borde se estira (no se repite) para que haya una sola barra por app
     sh.add('hint-stretch-borders', 4, 4, rect(0, 0, 4, 4, NONE))
     for d in ('', 'translucent/', 'solid/'):
         save(d + W + 'tasks.svgz', sh)

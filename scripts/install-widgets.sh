@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 # Taller Facetado — Instala o actualiza los widgets de escritorio y barra (plasmoides)
-#   Mercados · Equipo · Panda de foco · Reloj · Vista general · Música · Clima · Centro de control
+#   Mercados · Equipo · Panda de foco · Reloj · Vista general · Música · Clima · Centro de control · Selector del dock
 # Uso: ./scripts/install-widgets.sh [--restart]
 #   --restart  reinicia plasmashell para cargar de inmediato una versión nueva
 # =============================================================================
@@ -32,5 +32,6 @@ if $RESTART && command -v systemctl >/dev/null 2>&1; then
     echo "◆ plasmashell reiniciado"
 else
     echo "  Agregalos con clic derecho en el escritorio → Agregar widgets → «Taller · …»."
+    echo "  El selector del dock se activa con ./scripts/apply-dock-selector.sh"
     echo "  Si ya estaban en el escritorio, la versión nueva carga al reiniciar sesión o con --restart."
 fi

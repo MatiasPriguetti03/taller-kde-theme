@@ -398,5 +398,6 @@ echo -e "  ${C_CREAM}Taller Facetado instalado correctamente en CachyOS KDE${C_R
 echo -e "${C_EMERALD}════════════════════════════════════════════════════════════${C_RESET}"
 echo -e "  ${C_EMERALD}◆${C_RESET} Cambiar acento rápido: ${C_CREAM}./switch-accent.sh emerald${C_RESET} | ${C_PLUM}./switch-accent.sh plum${C_RESET}"
 echo -e "  ${C_EMERALD}◆${C_RESET} Guía de barra superior + dock flotante: ${C_CREAM}configs/panel-layout-guide.md${C_RESET}"
+echo -e "  ${C_EMERALD}◆${C_RESET} Selector animado del dock: ${C_CREAM}./scripts/apply-dock-selector.sh${C_RESET}"
 echo -e "  ${C_EMERALD}◆${C_RESET} Clases para Better Blur: ${C_CREAM}configs/better-blur-classes.txt${C_RESET}"
 echo -e "  ${C_MUSTARD}◇${C_RESET} Tip: si algún icono/ventana no refresca al instante, cerrá sesión y volvé a entrar."
